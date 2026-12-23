@@ -134,7 +134,7 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 - **Whole people only.** Every cutout, development and held-out, must show one whole person, standing or walking, with nothing attached. Seated people are rejected because they would float without their seat.
 - **Turns.** Donors take turns within a zone. One who fails at 20 spots, for example by walking out of the zone, loses that turn.
 - **Placements.** 30 per zone, or as many as fit when a zone is almost never empty (G421 2,2 has 22 and 3,2 has 26).
-- **Usable zones are settled before scoring.** A zone whose placements come from fewer than 5 distinct donors is dropped and listed. Held-out: 62 usable zones; G421 1,3 (3 donors) and G331 2,3 (2 donors) are dropped. That is above 60, so the reserve cameras are not used.
+- **Usable zones are settled before scoring.** A zone whose placements come from fewer than 5 distinct donors is dropped and listed. After the changes below: 29 of 32 development zones (G419 2,2 and 3,2 and G420 4,2 are nearly all closed door) and **56 of 64 held-out zones**. Dropped held-out zones: G341 3,1, 3,2, 4,1 and 5,0 (3 donors), G638 1,3 (2) and 3,2 (4), G421 1,3 (2) and G331 2,3 (4). **56 is below 60, so the rule above calls for the two reserve cameras.** That is not done yet.
 
 ### Compositor changes, each for a visible defect
 
@@ -189,11 +189,13 @@ Donor clips keep their old marks, because their cutouts were already chosen and 
 
 You saw people taller than the door beside them, feet above the floor and rough cutouts. I had looked at the same sheet and missed them. This again came after the development correlation was known, so the results before it are kept in `results/development_before_scale_fix.json`.
 
-**Audit.** Every placement on all 14 cameras was compared with real labelled people whose feet were close by (rows within 5% of the person's height, widened to 10% and 15% until 5 tracks were found; otherwise the fitted line below). Labels only, no detector. The list is `audit_sizes.json`.
+**Audit.** Every placement on all 14 cameras was compared with real labelled people whose feet were close by: at most 160 pixels (half a zone) to the side, and rows within 5% of the person's height, widened to 10% and 15% until 5 tracks were found. Where that gave fewer than 5, the fitted line below was used. Labels only, no detector. A placement passes at 0.8 to 1.25 times the real height. Before: 131 of 2,838 outside. After: 14 of 2,826, listed in `audit_sizes.json` with all 131. Nine of the 14 are on the G330 bleachers, where most neighbours sit. `python -m proofofsight.audit` repeats it.
+
+The first version of the audit looked up to 480 pixels to the side. On G419, which is tilted, those people stand at another depth, so the reach was cut to 160 pixels for every camera. That was decided by looking at real people at the same spots, before any new detection.
 
 | Seen | Cause | Change, the same on every camera |
 |---|---|---|
-| Pasted people too tall, up to 1.5 times on G340 | Size was taken from the median of the 15 nearest labelled people. Where labels are few or all lie to one side of the spot, that median belongs to another depth. The error at the place where a donor was filmed was carried into every paste of that donor | Height grows in a straight line with the foot row on flat ground, so a robust line is fitted through the 50 nearest labelled people and read at the spot. Chosen by predicting real heights with one track left out at a time |
+| Pasted people too tall, up to 1.5 times on G340 | Two parts. Size was taken from the median of the 15 nearest labelled people; where labels are few or lie to one side of the spot, that median belongs to another depth. And how tall a donor looked against the people around them where they were filmed was carried into every paste, with any error in that median | Height grows in a straight line with the foot row on flat ground, so a robust line is fitted through the 50 nearest labelled people and read at the spot. It was chosen by predicting real heights with one track left out at a time: errors beyond the range fell from 5.1% to 3.1%. Every pasted person now gets exactly that height, whatever they looked like where they were filmed |
 | Feet slightly above the floor | Labels are drawn a little loose, and each donor hung by their own label | Soles are put where real soles usually are on that camera |
 | Someone standing on a closed door on G419 | Real people were labelled in the open doorway | The doors are marked "no standing", as on G420 and G421. The rule now looks at the soles in all three scored frames |
 | Legs in front of the bins at the G340 shelter | The bins were missing from the masks | Bins, bench and centre post added |

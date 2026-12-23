@@ -222,10 +222,11 @@ def one_zone(tmp_path, monkeypatch, donors, heights, can_stand):
 
 
 def test_size_and_soles_follow_real_labels(tmp_path, monkeypatch):
-    donors = [{"donor": f"d{n}", "file": str(n), "gap": gap, "boxes": [(500, 400, 540, 600)] * 60}
-              for n, gap in enumerate([0.02, 0.02, 0.06])]
+    # Filmed at the same spot, where people are usually 200 tall: one is 200, one 200, one 260.
+    donors = [{"donor": f"d{n}", "file": str(n), "gap": gap, "boxes": [(500, top, 540, 600)] * 60}
+              for n, (gap, top) in enumerate([(0.02, 400), (0.02, 400), (0.06, 340)])]
     out, _ = one_zone(tmp_path, monkeypatch, donors, lambda y: y / 3.0, lambda *a: True)
-    assert {round(p["scale"] * 200, 3) for p in out} == {round(350 / 3, 3)}
+    assert {round(p["scale"] * p["donor_height"], 3) for p in out} == {round(350 / 3, 3)}
     lower = {p["donor"]: p["lower"] for p in out}
     assert lower["d0"] == 0 and lower["d2"] == pytest.approx(0.04 * 350 / 3)
 

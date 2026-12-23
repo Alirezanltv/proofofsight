@@ -1,0 +1,1625 @@
+{
+ "before": {
+  "G419": {
+   "placements": 180,
+   "outside": [
+    {
+     "unit": "G419/4,2/01",
+     "x": 1462,
+     "y": 680,
+     "pasted": 324,
+     "real": 254,
+     "nearby_people": 0,
+     "from": "fitted line",
+     "ratio": 1.275
+    },
+    {
+     "unit": "G419/4,2/10",
+     "x": 1510,
+     "y": 611,
+     "pasted": 313,
+     "real": 756,
+     "nearby_people": 0,
+     "from": "fitted line",
+     "ratio": 0.414
+    },
+    {
+     "unit": "G419/4,2/28",
+     "x": 1510,
+     "y": 611,
+     "pasted": 297,
+     "real": 756,
+     "nearby_people": 0,
+     "from": "fitted line",
+     "ratio": 0.393
+    }
+   ],
+   "by_fitted_line": 3
+  },
+  "G420": {
+   "placements": 150,
+   "outside": [],
+   "by_fitted_line": 26
+  },
+  "G423": {
+   "placements": 180,
+   "outside": [
+    {
+     "unit": "G423/2,1/22",
+     "x": 910,
+     "y": 457,
+     "pasted": 141,
+     "real": 112,
+     "nearby_people": 166,
+     "from": "nearby people",
+     "ratio": 1.253
+    },
+    {
+     "unit": "G423/3,1/16",
+     "x": 1030,
+     "y": 430,
+     "pasted": 119,
+     "real": 94,
+     "nearby_people": 100,
+     "from": "nearby people",
+     "ratio": 1.266
+    }
+   ],
+   "by_fitted_line": 0
+  },
+  "G424": {
+   "placements": 180,
+   "outside": [
+    {
+     "unit": "G424/2,1/16",
+     "x": 666,
+     "y": 296,
+     "pasted": 39,
+     "real": 49,
+     "nearby_people": 3,
+     "from": "fitted line",
+     "ratio": 0.795
+    }
+   ],
+   "by_fitted_line": 36
+  },
+  "G340": {
+   "placements": 60,
+   "outside": [
+    {
+     "unit": "G340/2,0/01",
+     "x": 748,
+     "y": 81,
+     "pasted": 60,
+     "real": 40,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.481
+    },
+    {
+     "unit": "G340/2,0/03",
+     "x": 813,
+     "y": 72,
+     "pasted": 47,
+     "real": 36,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.306
+    },
+    {
+     "unit": "G340/2,0/10",
+     "x": 934,
+     "y": 124,
+     "pasted": 80,
+     "real": 55,
+     "nearby_people": 8,
+     "from": "nearby people",
+     "ratio": 1.455
+    },
+    {
+     "unit": "G340/2,0/13",
+     "x": 954,
+     "y": 67,
+     "pasted": 60,
+     "real": 42,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.429
+    },
+    {
+     "unit": "G340/2,0/17",
+     "x": 744,
+     "y": 121,
+     "pasted": 78,
+     "real": 56,
+     "nearby_people": 8,
+     "from": "nearby people",
+     "ratio": 1.405
+    },
+    {
+     "unit": "G340/2,0/21",
+     "x": 842,
+     "y": 111,
+     "pasted": 81,
+     "real": 51,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.588
+    },
+    {
+     "unit": "G340/2,0/27",
+     "x": 802,
+     "y": 75,
+     "pasted": 47,
+     "real": 36,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.288
+    },
+    {
+     "unit": "G340/2,0/29",
+     "x": 836,
+     "y": 112,
+     "pasted": 81,
+     "real": 51,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.588
+    },
+    {
+     "unit": "G340/3,0/03",
+     "x": 1078,
+     "y": 113,
+     "pasted": 78,
+     "real": 46,
+     "nearby_people": 7,
+     "from": "nearby people",
+     "ratio": 1.696
+    },
+    {
+     "unit": "G340/3,0/07",
+     "x": 975,
+     "y": 57,
+     "pasted": 59,
+     "real": 40,
+     "nearby_people": 7,
+     "from": "nearby people",
+     "ratio": 1.475
+    },
+    {
+     "unit": "G340/3,0/11",
+     "x": 990,
+     "y": 260,
+     "pasted": 168,
+     "real": 107,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.57
+    },
+    {
+     "unit": "G340/3,0/15",
+     "x": 1178,
+     "y": 263,
+     "pasted": 168,
+     "real": 117,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.436
+    },
+    {
+     "unit": "G340/3,0/19",
+     "x": 987,
+     "y": 53,
+     "pasted": 47,
+     "real": 38,
+     "nearby_people": 10,
+     "from": "nearby people",
+     "ratio": 1.253
+    },
+    {
+     "unit": "G340/3,0/23",
+     "x": 1156,
+     "y": 267,
+     "pasted": 168,
+     "real": 117,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.436
+    },
+    {
+     "unit": "G340/3,0/26",
+     "x": 976,
+     "y": 59,
+     "pasted": 60,
+     "real": 40,
+     "nearby_people": 7,
+     "from": "nearby people",
+     "ratio": 1.5
+    }
+   ],
+   "by_fitted_line": 5
+  },
+  "G328": {
+   "placements": 180,
+   "outside": [
+    {
+     "unit": "G328/2,2/14",
+     "x": 730,
+     "y": 617,
+     "pasted": 34,
+     "real": 26,
+     "nearby_people": 13,
+     "from": "nearby people",
+     "ratio": 1.308
+    },
+    {
+     "unit": "G328/2,2/22",
+     "x": 726,
+     "y": 637,
+     "pasted": 25,
+     "real": 31,
+     "nearby_people": 0,
+     "from": "fitted line",
+     "ratio": 0.796
+    },
+    {
+     "unit": "G328/2,2/28",
+     "x": 722,
+     "y": 616,
+     "pasted": 33,
+     "real": 26,
+     "nearby_people": 15,
+     "from": "nearby people",
+     "ratio": 1.269
+    },
+    {
+     "unit": "G328/2,3/09",
+     "x": 816,
+     "y": 914,
+     "pasted": 100,
+     "real": 79,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.266
+    },
+    {
+     "unit": "G328/2,3/14",
+     "x": 855,
+     "y": 901,
+     "pasted": 100,
+     "real": 80,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.258
+    },
+    {
+     "unit": "G328/2,3/24",
+     "x": 789,
+     "y": 893,
+     "pasted": 100,
+     "real": 80,
+     "nearby_people": 8,
+     "from": "nearby people",
+     "ratio": 1.258
+    },
+    {
+     "unit": "G328/3,2/22",
+     "x": 1066,
+     "y": 655,
+     "pasted": 39,
+     "real": 30,
+     "nearby_people": 3,
+     "from": "fitted line",
+     "ratio": 1.299
+    },
+    {
+     "unit": "G328/3,2/25",
+     "x": 1056,
+     "y": 639,
+     "pasted": 34,
+     "real": 27,
+     "nearby_people": 0,
+     "from": "fitted line",
+     "ratio": 1.255
+    },
+    {
+     "unit": "G328/3,2/28",
+     "x": 990,
+     "y": 674,
+     "pasted": 45,
+     "real": 34,
+     "nearby_people": 0,
+     "from": "fitted line",
+     "ratio": 1.325
+    },
+    {
+     "unit": "G328/4,2/01",
+     "x": 1574,
+     "y": 633,
+     "pasted": 38,
+     "real": 21,
+     "nearby_people": 3,
+     "from": "fitted line",
+     "ratio": 1.78
+    },
+    {
+     "unit": "G328/4,2/02",
+     "x": 1501,
+     "y": 629,
+     "pasted": 42,
+     "real": 23,
+     "nearby_people": 2,
+     "from": "fitted line",
+     "ratio": 1.852
+    },
+    {
+     "unit": "G328/4,2/05",
+     "x": 1517,
+     "y": 630,
+     "pasted": 35,
+     "real": 23,
+     "nearby_people": 2,
+     "from": "fitted line",
+     "ratio": 1.553
+    },
+    {
+     "unit": "G328/4,2/08",
+     "x": 1518,
+     "y": 630,
+     "pasted": 33,
+     "real": 23,
+     "nearby_people": 2,
+     "from": "fitted line",
+     "ratio": 1.466
+    },
+    {
+     "unit": "G328/4,2/09",
+     "x": 1517,
+     "y": 630,
+     "pasted": 45,
+     "real": 23,
+     "nearby_people": 2,
+     "from": "fitted line",
+     "ratio": 1.996
+    },
+    {
+     "unit": "G328/4,2/10",
+     "x": 1600,
+     "y": 671,
+     "pasted": 37,
+     "real": 26,
+     "nearby_people": 0,
+     "from": "fitted line",
+     "ratio": 1.418
+    },
+    {
+     "unit": "G328/4,2/13",
+     "x": 1568,
+     "y": 632,
+     "pasted": 37,
+     "real": 21,
+     "nearby_people": 3,
+     "from": "fitted line",
+     "ratio": 1.731
+    },
+    {
+     "unit": "G328/4,3/10",
+     "x": 1434,
+     "y": 843,
+     "pasted": 93,
+     "real": 64,
+     "nearby_people": 0,
+     "from": "fitted line",
+     "ratio": 1.453
+    },
+    {
+     "unit": "G328/4,3/22",
+     "x": 1504,
+     "y": 852,
+     "pasted": 90,
+     "real": 66,
+     "nearby_people": 2,
+     "from": "fitted line",
+     "ratio": 1.366
+    }
+   ],
+   "by_fitted_line": 94
+  },
+  "G299": {
+   "placements": 300,
+   "outside": [
+    {
+     "unit": "G299/1,2/26",
+     "x": 460,
+     "y": 807,
+     "pasted": 305,
+     "real": 214,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.425
+    },
+    {
+     "unit": "G299/3,1/28",
+     "x": 1120,
+     "y": 315,
+     "pasted": 102,
+     "real": 81,
+     "nearby_people": 7,
+     "from": "nearby people",
+     "ratio": 1.259
+    },
+    {
+     "unit": "G299/5,1/14",
+     "x": 1702,
+     "y": 424,
+     "pasted": 95,
+     "real": 119,
+     "nearby_people": 26,
+     "from": "nearby people",
+     "ratio": 0.798
+    },
+    {
+     "unit": "G299/5,2/26",
+     "x": 1775,
+     "y": 711,
+     "pasted": 213,
+     "real": 269,
+     "nearby_people": 4,
+     "from": "fitted line",
+     "ratio": 0.791
+    }
+   ],
+   "by_fitted_line": 17
+  },
+  "G330": {
+   "placements": 420,
+   "outside": [
+    {
+     "unit": "G330/0,1/02",
+     "x": 64,
+     "y": 509,
+     "pasted": 127,
+     "real": 97,
+     "nearby_people": 14,
+     "from": "nearby people",
+     "ratio": 1.309
+    },
+    {
+     "unit": "G330/0,1/03",
+     "x": 56,
+     "y": 508,
+     "pasted": 141,
+     "real": 96,
+     "nearby_people": 11,
+     "from": "nearby people",
+     "ratio": 1.469
+    },
+    {
+     "unit": "G330/0,1/04",
+     "x": 66,
+     "y": 515,
+     "pasted": 167,
+     "real": 98,
+     "nearby_people": 35,
+     "from": "nearby people",
+     "ratio": 1.704
+    },
+    {
+     "unit": "G330/0,1/09",
+     "x": 62,
+     "y": 524,
+     "pasted": 148,
+     "real": 106,
+     "nearby_people": 31,
+     "from": "nearby people",
+     "ratio": 1.396
+    },
+    {
+     "unit": "G330/0,1/14",
+     "x": 66,
+     "y": 519,
+     "pasted": 142,
+     "real": 98,
+     "nearby_people": 43,
+     "from": "nearby people",
+     "ratio": 1.449
+    },
+    {
+     "unit": "G330/0,1/17",
+     "x": 46,
+     "y": 519,
+     "pasted": 142,
+     "real": 99,
+     "nearby_people": 29,
+     "from": "nearby people",
+     "ratio": 1.434
+    },
+    {
+     "unit": "G330/0,1/25",
+     "x": 62,
+     "y": 517,
+     "pasted": 146,
+     "real": 97,
+     "nearby_people": 37,
+     "from": "nearby people",
+     "ratio": 1.505
+    },
+    {
+     "unit": "G330/0,1/29",
+     "x": 110,
+     "y": 475,
+     "pasted": 123,
+     "real": 95,
+     "nearby_people": 3,
+     "from": "fitted line",
+     "ratio": 1.301
+    },
+    {
+     "unit": "G330/0,2/02",
+     "x": 187,
+     "y": 553,
+     "pasted": 174,
+     "real": 130,
+     "nearby_people": 29,
+     "from": "nearby people",
+     "ratio": 1.338
+    },
+    {
+     "unit": "G330/0,2/04",
+     "x": 120,
+     "y": 685,
+     "pasted": 198,
+     "real": 254,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 0.78
+    },
+    {
+     "unit": "G330/0,2/10",
+     "x": 212,
+     "y": 541,
+     "pasted": 155,
+     "real": 117,
+     "nearby_people": 29,
+     "from": "nearby people",
+     "ratio": 1.325
+    },
+    {
+     "unit": "G330/0,2/12",
+     "x": 195,
+     "y": 548,
+     "pasted": 167,
+     "real": 128,
+     "nearby_people": 34,
+     "from": "nearby people",
+     "ratio": 1.31
+    },
+    {
+     "unit": "G330/0,2/13",
+     "x": 195,
+     "y": 548,
+     "pasted": 167,
+     "real": 128,
+     "nearby_people": 34,
+     "from": "nearby people",
+     "ratio": 1.31
+    },
+    {
+     "unit": "G330/0,2/14",
+     "x": 109,
+     "y": 701,
+     "pasted": 176,
+     "real": 254,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 0.693
+    },
+    {
+     "unit": "G330/0,2/20",
+     "x": 114,
+     "y": 695,
+     "pasted": 160,
+     "real": 235,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 0.681
+    },
+    {
+     "unit": "G330/0,2/25",
+     "x": 186,
+     "y": 553,
+     "pasted": 174,
+     "real": 138,
+     "nearby_people": 26,
+     "from": "nearby people",
+     "ratio": 1.256
+    },
+    {
+     "unit": "G330/0,2/26",
+     "x": 267,
+     "y": 547,
+     "pasted": 98,
+     "real": 129,
+     "nearby_people": 29,
+     "from": "nearby people",
+     "ratio": 0.76
+    },
+    {
+     "unit": "G330/0,2/28",
+     "x": 100,
+     "y": 686,
+     "pasted": 198,
+     "real": 254,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 0.78
+    },
+    {
+     "unit": "G330/0,2/30",
+     "x": 186,
+     "y": 553,
+     "pasted": 176,
+     "real": 138,
+     "nearby_people": 26,
+     "from": "nearby people",
+     "ratio": 1.271
+    },
+    {
+     "unit": "G330/1,1/18",
+     "x": 532,
+     "y": 385,
+     "pasted": 92,
+     "real": 70,
+     "nearby_people": 2,
+     "from": "fitted line",
+     "ratio": 1.309
+    },
+    {
+     "unit": "G330/1,1/29",
+     "x": 520,
+     "y": 404,
+     "pasted": 93,
+     "real": 74,
+     "nearby_people": 1,
+     "from": "fitted line",
+     "ratio": 1.252
+    },
+    {
+     "unit": "G330/1,3/09",
+     "x": 558,
+     "y": 907,
+     "pasted": 267,
+     "real": 212,
+     "nearby_people": 9,
+     "from": "nearby people",
+     "ratio": 1.259
+    },
+    {
+     "unit": "G330/1,3/18",
+     "x": 556,
+     "y": 916,
+     "pasted": 267,
+     "real": 212,
+     "nearby_people": 8,
+     "from": "nearby people",
+     "ratio": 1.259
+    },
+    {
+     "unit": "G330/1,3/25",
+     "x": 468,
+     "y": 898,
+     "pasted": 272,
+     "real": 217,
+     "nearby_people": 11,
+     "from": "nearby people",
+     "ratio": 1.253
+    },
+    {
+     "unit": "G330/2,1/06",
+     "x": 780,
+     "y": 421,
+     "pasted": 65,
+     "real": 86,
+     "nearby_people": 11,
+     "from": "nearby people",
+     "ratio": 0.756
+    },
+    {
+     "unit": "G330/2,2/23",
+     "x": 750,
+     "y": 731,
+     "pasted": 230,
+     "real": 182,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.264
+    },
+    {
+     "unit": "G330/3,1/17",
+     "x": 1095,
+     "y": 535,
+     "pasted": 160,
+     "real": 125,
+     "nearby_people": 35,
+     "from": "nearby people",
+     "ratio": 1.28
+    },
+    {
+     "unit": "G330/3,2/02",
+     "x": 1004,
+     "y": 711,
+     "pasted": 251,
+     "real": 172,
+     "nearby_people": 10,
+     "from": "nearby people",
+     "ratio": 1.459
+    },
+    {
+     "unit": "G330/3,2/11",
+     "x": 1224,
+     "y": 611,
+     "pasted": 209,
+     "real": 151,
+     "nearby_people": 15,
+     "from": "nearby people",
+     "ratio": 1.384
+    },
+    {
+     "unit": "G330/4,1/01",
+     "x": 1480,
+     "y": 315,
+     "pasted": 107,
+     "real": 79,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.354
+    },
+    {
+     "unit": "G330/4,1/05",
+     "x": 1552,
+     "y": 318,
+     "pasted": 102,
+     "real": 80,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.275
+    },
+    {
+     "unit": "G330/4,2/05",
+     "x": 1567,
+     "y": 613,
+     "pasted": 236,
+     "real": 187,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.262
+    },
+    {
+     "unit": "G330/4,2/14",
+     "x": 1514,
+     "y": 576,
+     "pasted": 222,
+     "real": 178,
+     "nearby_people": 8,
+     "from": "nearby people",
+     "ratio": 1.251
+    },
+    {
+     "unit": "G330/5,1/16",
+     "x": 1734,
+     "y": 426,
+     "pasted": 132,
+     "real": 92,
+     "nearby_people": 7,
+     "from": "nearby people",
+     "ratio": 1.435
+    },
+    {
+     "unit": "G330/5,1/27",
+     "x": 1632,
+     "y": 369,
+     "pasted": 113,
+     "real": 86,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.306
+    }
+   ],
+   "by_fitted_line": 11
+  },
+  "G336": {
+   "placements": 240,
+   "outside": [
+    {
+     "unit": "G336/3,1/10",
+     "x": 1062,
+     "y": 315,
+     "pasted": 27,
+     "real": 36,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 0.761
+    },
+    {
+     "unit": "G336/3,1/13",
+     "x": 964,
+     "y": 405,
+     "pasted": 38,
+     "real": 50,
+     "nearby_people": 0,
+     "from": "fitted line",
+     "ratio": 0.76
+    },
+    {
+     "unit": "G336/3,1/15",
+     "x": 1089,
+     "y": 310,
+     "pasted": 26,
+     "real": 34,
+     "nearby_people": 2,
+     "from": "fitted line",
+     "ratio": 0.771
+    }
+   ],
+   "by_fitted_line": 47
+  },
+  "G341": {
+   "placements": 120,
+   "outside": [
+    {
+     "unit": "G341/3,2/02",
+     "x": 1232,
+     "y": 565,
+     "pasted": 106,
+     "real": 81,
+     "nearby_people": 19,
+     "from": "nearby people",
+     "ratio": 1.309
+    },
+    {
+     "unit": "G341/3,2/06",
+     "x": 1056,
+     "y": 558,
+     "pasted": 98,
+     "real": 75,
+     "nearby_people": 7,
+     "from": "nearby people",
+     "ratio": 1.307
+    },
+    {
+     "unit": "G341/3,2/07",
+     "x": 985,
+     "y": 572,
+     "pasted": 105,
+     "real": 83,
+     "nearby_people": 11,
+     "from": "nearby people",
+     "ratio": 1.265
+    },
+    {
+     "unit": "G341/3,2/09",
+     "x": 985,
+     "y": 572,
+     "pasted": 120,
+     "real": 83,
+     "nearby_people": 11,
+     "from": "nearby people",
+     "ratio": 1.446
+    },
+    {
+     "unit": "G341/3,2/13",
+     "x": 1232,
+     "y": 565,
+     "pasted": 106,
+     "real": 81,
+     "nearby_people": 19,
+     "from": "nearby people",
+     "ratio": 1.309
+    },
+    {
+     "unit": "G341/3,2/17",
+     "x": 1259,
+     "y": 563,
+     "pasted": 112,
+     "real": 77,
+     "nearby_people": 8,
+     "from": "nearby people",
+     "ratio": 1.455
+    },
+    {
+     "unit": "G341/3,2/28",
+     "x": 1262,
+     "y": 563,
+     "pasted": 106,
+     "real": 77,
+     "nearby_people": 8,
+     "from": "nearby people",
+     "ratio": 1.377
+    },
+    {
+     "unit": "G341/5,0/01",
+     "x": 1701,
+     "y": 159,
+     "pasted": 64,
+     "real": 48,
+     "nearby_people": 4,
+     "from": "fitted line",
+     "ratio": 1.343
+    },
+    {
+     "unit": "G341/5,0/07",
+     "x": 1698,
+     "y": 149,
+     "pasted": 68,
+     "real": 46,
+     "nearby_people": 3,
+     "from": "fitted line",
+     "ratio": 1.469
+    },
+    {
+     "unit": "G341/5,0/11",
+     "x": 1821,
+     "y": 145,
+     "pasted": 58,
+     "real": 45,
+     "nearby_people": 2,
+     "from": "fitted line",
+     "ratio": 1.292
+    },
+    {
+     "unit": "G341/5,0/18",
+     "x": 1892,
+     "y": 149,
+     "pasted": 68,
+     "real": 45,
+     "nearby_people": 0,
+     "from": "fitted line",
+     "ratio": 1.516
+    },
+    {
+     "unit": "G341/5,0/19",
+     "x": 1882,
+     "y": 143,
+     "pasted": 58,
+     "real": 44,
+     "nearby_people": 0,
+     "from": "fitted line",
+     "ratio": 1.314
+    },
+    {
+     "unit": "G341/5,0/23",
+     "x": 1648,
+     "y": 160,
+     "pasted": 64,
+     "real": 48,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.333
+    },
+    {
+     "unit": "G341/5,0/30",
+     "x": 1827,
+     "y": 147,
+     "pasted": 64,
+     "real": 45,
+     "nearby_people": 2,
+     "from": "fitted line",
+     "ratio": 1.419
+    }
+   ],
+   "by_fitted_line": 23
+  },
+  "G436": {
+   "placements": 270,
+   "outside": [
+    {
+     "unit": "G436/1,0/27",
+     "x": 512,
+     "y": 56,
+     "pasted": 29,
+     "real": 23,
+     "nearby_people": 4,
+     "from": "fitted line",
+     "ratio": 1.255
+    },
+    {
+     "unit": "G436/5,0/04",
+     "x": 1721,
+     "y": 177,
+     "pasted": 49,
+     "real": 33,
+     "nearby_people": 3,
+     "from": "fitted line",
+     "ratio": 1.476
+    },
+    {
+     "unit": "G436/5,0/07",
+     "x": 1722,
+     "y": 168,
+     "pasted": 48,
+     "real": 34,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.433
+    }
+   ],
+   "by_fitted_line": 53
+  },
+  "G421": {
+   "placements": 258,
+   "outside": [
+    {
+     "unit": "G421/1,3/19",
+     "x": 562,
+     "y": 852,
+     "pasted": 520,
+     "real": 401,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.297
+    },
+    {
+     "unit": "G421/2,2/11",
+     "x": 722,
+     "y": 802,
+     "pasted": 499,
+     "real": 386,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.294
+    }
+   ],
+   "by_fitted_line": 0
+  },
+  "G331": {
+   "placements": 150,
+   "outside": [
+    {
+     "unit": "G331/1,1/12",
+     "x": 498,
+     "y": 401,
+     "pasted": 233,
+     "real": 186,
+     "nearby_people": 28,
+     "from": "nearby people",
+     "ratio": 1.253
+    },
+    {
+     "unit": "G331/1,1/14",
+     "x": 492,
+     "y": 411,
+     "pasted": 243,
+     "real": 188,
+     "nearby_people": 37,
+     "from": "nearby people",
+     "ratio": 1.293
+    },
+    {
+     "unit": "G331/2,1/15",
+     "x": 766,
+     "y": 419,
+     "pasted": 258,
+     "real": 204,
+     "nearby_people": 21,
+     "from": "nearby people",
+     "ratio": 1.265
+    },
+    {
+     "unit": "G331/2,1/21",
+     "x": 672,
+     "y": 487,
+     "pasted": 317,
+     "real": 250,
+     "nearby_people": 9,
+     "from": "nearby people",
+     "ratio": 1.268
+    },
+    {
+     "unit": "G331/3,1/19",
+     "x": 1110,
+     "y": 275,
+     "pasted": 260,
+     "real": 205,
+     "nearby_people": 15,
+     "from": "nearby people",
+     "ratio": 1.268
+    },
+    {
+     "unit": "G331/3,1/28",
+     "x": 1169,
+     "y": 350,
+     "pasted": 273,
+     "real": 215,
+     "nearby_people": 8,
+     "from": "nearby people",
+     "ratio": 1.27
+    },
+    {
+     "unit": "G331/4,1/07",
+     "x": 1598,
+     "y": 533,
+     "pasted": 370,
+     "real": 292,
+     "nearby_people": 18,
+     "from": "nearby people",
+     "ratio": 1.265
+    },
+    {
+     "unit": "G331/4,1/27",
+     "x": 1401,
+     "y": 289,
+     "pasted": 251,
+     "real": 200,
+     "nearby_people": 9,
+     "from": "nearby people",
+     "ratio": 1.255
+    },
+    {
+     "unit": "G331/4,1/29",
+     "x": 1448,
+     "y": 472,
+     "pasted": 308,
+     "real": 234,
+     "nearby_people": 9,
+     "from": "nearby people",
+     "ratio": 1.316
+    }
+   ],
+   "by_fitted_line": 0
+  },
+  "G638": {
+   "placements": 150,
+   "outside": [
+    {
+     "unit": "G638/1,2/04",
+     "x": 502,
+     "y": 574,
+     "pasted": 156,
+     "real": 121,
+     "nearby_people": 15,
+     "from": "nearby people",
+     "ratio": 1.289
+    },
+    {
+     "unit": "G638/1,2/22",
+     "x": 493,
+     "y": 571,
+     "pasted": 156,
+     "real": 120,
+     "nearby_people": 14,
+     "from": "nearby people",
+     "ratio": 1.305
+    },
+    {
+     "unit": "G638/1,2/23",
+     "x": 460,
+     "y": 570,
+     "pasted": 143,
+     "real": 114,
+     "nearby_people": 13,
+     "from": "nearby people",
+     "ratio": 1.254
+    },
+    {
+     "unit": "G638/1,2/29",
+     "x": 568,
+     "y": 782,
+     "pasted": 172,
+     "real": 131,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.313
+    },
+    {
+     "unit": "G638/1,3/01",
+     "x": 634,
+     "y": 1003,
+     "pasted": 186,
+     "real": 137,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.358
+    },
+    {
+     "unit": "G638/1,3/03",
+     "x": 638,
+     "y": 1008,
+     "pasted": 186,
+     "real": 140,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.329
+    },
+    {
+     "unit": "G638/1,3/12",
+     "x": 634,
+     "y": 1007,
+     "pasted": 198,
+     "real": 140,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.414
+    },
+    {
+     "unit": "G638/1,3/13",
+     "x": 632,
+     "y": 987,
+     "pasted": 198,
+     "real": 154,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.286
+    },
+    {
+     "unit": "G638/1,3/14",
+     "x": 630,
+     "y": 1014,
+     "pasted": 188,
+     "real": 145,
+     "nearby_people": 7,
+     "from": "nearby people",
+     "ratio": 1.297
+    },
+    {
+     "unit": "G638/1,3/17",
+     "x": 628,
+     "y": 1014,
+     "pasted": 188,
+     "real": 145,
+     "nearby_people": 7,
+     "from": "nearby people",
+     "ratio": 1.297
+    },
+    {
+     "unit": "G638/1,3/19",
+     "x": 634,
+     "y": 1007,
+     "pasted": 198,
+     "real": 140,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.414
+    },
+    {
+     "unit": "G638/1,3/21",
+     "x": 628,
+     "y": 976,
+     "pasted": 197,
+     "real": 154,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.279
+    },
+    {
+     "unit": "G638/1,3/22",
+     "x": 626,
+     "y": 1016,
+     "pasted": 187,
+     "real": 145,
+     "nearby_people": 7,
+     "from": "nearby people",
+     "ratio": 1.29
+    },
+    {
+     "unit": "G638/1,3/27",
+     "x": 634,
+     "y": 1007,
+     "pasted": 198,
+     "real": 140,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.414
+    },
+    {
+     "unit": "G638/2,1/01",
+     "x": 687,
+     "y": 502,
+     "pasted": 130,
+     "real": 95,
+     "nearby_people": 0,
+     "from": "fitted line",
+     "ratio": 1.367
+    },
+    {
+     "unit": "G638/2,1/20",
+     "x": 710,
+     "y": 518,
+     "pasted": 139,
+     "real": 106,
+     "nearby_people": 6,
+     "from": "nearby people",
+     "ratio": 1.305
+    },
+    {
+     "unit": "G638/3,2/04",
+     "x": 1272,
+     "y": 660,
+     "pasted": 141,
+     "real": 112,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.259
+    },
+    {
+     "unit": "G638/3,2/06",
+     "x": 1100,
+     "y": 582,
+     "pasted": 145,
+     "real": 110,
+     "nearby_people": 10,
+     "from": "nearby people",
+     "ratio": 1.318
+    },
+    {
+     "unit": "G638/3,2/10",
+     "x": 1260,
+     "y": 629,
+     "pasted": 158,
+     "real": 123,
+     "nearby_people": 9,
+     "from": "nearby people",
+     "ratio": 1.285
+    },
+    {
+     "unit": "G638/3,2/15",
+     "x": 1036,
+     "y": 581,
+     "pasted": 151,
+     "real": 108,
+     "nearby_people": 7,
+     "from": "nearby people",
+     "ratio": 1.398
+    },
+    {
+     "unit": "G638/5,2/10",
+     "x": 1790,
+     "y": 560,
+     "pasted": 117,
+     "real": 89,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.315
+    },
+    {
+     "unit": "G638/5,2/17",
+     "x": 1790,
+     "y": 560,
+     "pasted": 125,
+     "real": 89,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 1.404
+    }
+   ],
+   "by_fitted_line": 13
+  }
+ },
+ "after": {
+  "G419": {
+   "placements": 180,
+   "outside": [],
+   "by_fitted_line": 1
+  },
+  "G420": {
+   "placements": 150,
+   "outside": [],
+   "by_fitted_line": 34
+  },
+  "G423": {
+   "placements": 180,
+   "outside": [],
+   "by_fitted_line": 0
+  },
+  "G424": {
+   "placements": 180,
+   "outside": [],
+   "by_fitted_line": 33
+  },
+  "G340": {
+   "placements": 60,
+   "outside": [],
+   "by_fitted_line": 10
+  },
+  "G328": {
+   "placements": 180,
+   "outside": [],
+   "by_fitted_line": 86
+  },
+  "G299": {
+   "placements": 300,
+   "outside": [],
+   "by_fitted_line": 12
+  },
+  "G330": {
+   "placements": 420,
+   "outside": [
+    {
+     "unit": "G330/0,1/02",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#12",
+     "x": 64,
+     "y": 509,
+     "pasted": 126,
+     "real": 97,
+     "nearby_people": 14,
+     "from": "nearby people",
+     "ratio": 1.301
+    },
+    {
+     "unit": "G330/0,1/03",
+     "donor": "2018-03-11.16-15-00.16-20-00.school.G330#95",
+     "x": 56,
+     "y": 508,
+     "pasted": 128,
+     "real": 96,
+     "nearby_people": 11,
+     "from": "nearby people",
+     "ratio": 1.338
+    },
+    {
+     "unit": "G330/0,1/04",
+     "donor": "2018-03-11.16-15-00.16-20-00.school.G330#112",
+     "x": 66,
+     "y": 515,
+     "pasted": 128,
+     "real": 98,
+     "nearby_people": 35,
+     "from": "nearby people",
+     "ratio": 1.301
+    },
+    {
+     "unit": "G330/0,1/13",
+     "donor": "2018-03-11.16-15-00.16-20-00.school.G330#0",
+     "x": 66,
+     "y": 519,
+     "pasted": 129,
+     "real": 98,
+     "nearby_people": 43,
+     "from": "nearby people",
+     "ratio": 1.313
+    },
+    {
+     "unit": "G330/0,1/15",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
+     "x": 68,
+     "y": 522,
+     "pasted": 129,
+     "real": 102,
+     "nearby_people": 39,
+     "from": "nearby people",
+     "ratio": 1.267
+    },
+    {
+     "unit": "G330/0,1/17",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#194",
+     "x": 46,
+     "y": 519,
+     "pasted": 136,
+     "real": 99,
+     "nearby_people": 29,
+     "from": "nearby people",
+     "ratio": 1.377
+    },
+    {
+     "unit": "G330/0,1/24",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#200",
+     "x": 46,
+     "y": 519,
+     "pasted": 136,
+     "real": 99,
+     "nearby_people": 29,
+     "from": "nearby people",
+     "ratio": 1.377
+    },
+    {
+     "unit": "G330/0,1/25",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#245",
+     "x": 55,
+     "y": 521,
+     "pasted": 134,
+     "real": 102,
+     "nearby_people": 33,
+     "from": "nearby people",
+     "ratio": 1.312
+    },
+    {
+     "unit": "G330/0,1/27",
+     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#203",
+     "x": 62,
+     "y": 517,
+     "pasted": 129,
+     "real": 97,
+     "nearby_people": 38,
+     "from": "nearby people",
+     "ratio": 1.333
+    },
+    {
+     "unit": "G330/3,1/15",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#34",
+     "x": 1080,
+     "y": 364,
+     "pasted": 66,
+     "real": 87,
+     "nearby_people": 5,
+     "from": "nearby people",
+     "ratio": 0.759
+    },
+    {
+     "unit": "G330/3,2/30",
+     "donor": "2018-03-11.16-15-00.16-20-00.school.G330#114",
+     "x": 1027,
+     "y": 707,
+     "pasted": 213,
+     "real": 170,
+     "nearby_people": 9,
+     "from": "nearby people",
+     "ratio": 1.254
+    }
+   ],
+   "by_fitted_line": 8
+  },
+  "G336": {
+   "placements": 240,
+   "outside": [],
+   "by_fitted_line": 48
+  },
+  "G341": {
+   "placements": 120,
+   "outside": [],
+   "by_fitted_line": 17
+  },
+  "G436": {
+   "placements": 270,
+   "outside": [
+    {
+     "unit": "G436/5,0/09",
+     "donor": "2018-03-07.17-00-01.17-05-01.hospital.G436#26",
+     "x": 1663,
+     "y": 153,
+     "pasted": 35,
+     "real": 45,
+     "nearby_people": 18,
+     "from": "nearby people",
+     "ratio": 0.784
+    },
+    {
+     "unit": "G436/5,0/11",
+     "donor": "2018-03-07.17-00-01.17-05-01.hospital.G436#34",
+     "x": 1661,
+     "y": 155,
+     "pasted": 35,
+     "real": 45,
+     "nearby_people": 12,
+     "from": "nearby people",
+     "ratio": 0.781
+    },
+    {
+     "unit": "G436/5,0/29",
+     "donor": "2018-03-07.17-00-01.17-05-01.hospital.G436#35",
+     "x": 1665,
+     "y": 153,
+     "pasted": 35,
+     "real": 45,
+     "nearby_people": 18,
+     "from": "nearby people",
+     "ratio": 0.786
+    }
+   ],
+   "by_fitted_line": 45
+  },
+  "G421": {
+   "placements": 246,
+   "outside": [],
+   "by_fitted_line": 0
+  },
+  "G331": {
+   "placements": 150,
+   "outside": [],
+   "by_fitted_line": 2
+  },
+  "G638": {
+   "placements": 150,
+   "outside": [],
+   "by_fitted_line": 11
+  }
+ }
+}

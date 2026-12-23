@@ -312,7 +312,6 @@ def plan(camera: str) -> tuple[list[dict], dict]:
     clips, frame_h = clips_of(camera, "scored"), cfg.frame_height(camera)
     lengths = json.loads((cfg.DATA / "footage.json").read_text())
     sizes = [d["boxes"][MIDDLE][3] - d["boxes"][MIDDLE][1] for d in donors]
-    normal = [heights.at(*foot(d["boxes"][MIDDLE])) for d in donors]
     usual = float(np.median([d["gap"] for d in donors]))  # real labels here end this far below soles
     out, notes, used = [], {}, set()
     for zone in usable_zones(camera):
@@ -330,12 +329,14 @@ def plan(camera: str) -> tuple[list[dict], dict]:
             if not order:
                 order, failed = list(rng.permutation(len(donors))), {}
             wanted = heights.at(x, y)
+            # Everyone gets the real height at the new spot. Whether they looked tall or short
+            # where they were filmed is not carried over: seated neighbours there distort it.
             # Next donor in the shuffled order who would be shrunk, never enlarged.
-            pick = next((d for d in order if wanted / normal[d] <= 1), None)
+            pick = next((d for d in order if wanted <= sizes[d]), None)
             if pick is None:
                 order = []
                 continue
-            scale = wanted / normal[pick]
+            scale = wanted / sizes[pick]
             failed[pick] = failed.get(pick, 0) + 1
             if failed[pick] >= TURN:  # e.g. someone who walks too far to stay inside this zone
                 order.remove(pick)
