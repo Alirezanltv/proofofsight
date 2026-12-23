@@ -344,14 +344,18 @@ def blend(image: np.ndarray, piece: dict, anchor, x: float, y: float, scale: flo
     """
     h, w = piece["mask"].shape
     size = (max(1, round(w * scale)), max(1, round(h * scale)))
-    solid = cv2.erode(piece["mask"].astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32)
+    whole, box3 = piece["mask"].astype(np.uint8), np.ones((3, 3), np.uint8)
+    inner = cv2.erode(whole, box3)
+    # Parts too thin to have an inside, such as a distant arm, keep their own colour.
+    solid = (inner | (whole & (1 - cv2.dilate(inner, box3)))).astype(np.float32)
     colour = piece["image"].astype(np.float32)
-    # Fill outside the outline with nearby person colour, so no donor scenery bleeds in.
+    # The outline's rim and everything outside it take nearby person colour, so that no donor
+    # scenery bleeds in. The outline itself is not trimmed: small people would lose their limbs.
     weight = cv2.GaussianBlur(solid, (0, 0), 3)[..., None]
     smooth = cv2.GaussianBlur(colour * solid[..., None], (0, 0), 3) / np.maximum(weight, 1e-3)
     colour = np.where(solid[..., None] > 0, colour, smooth)
     colour = cv2.resize(colour, size, interpolation=cv2.INTER_AREA)
-    alpha = cv2.resize(solid, size, interpolation=cv2.INTER_AREA)
+    alpha = cv2.resize(whole.astype(np.float32), size, interpolation=cv2.INTER_AREA)
     # Shrinking sharpens a picture; restore the camera's own softness.
     soft = 0.8 * max(0.0, 1 - scale * scale) ** 0.5
     if soft > 0.2:

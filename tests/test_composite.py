@@ -62,6 +62,15 @@ def test_no_donor_scenery_bleeds_in():
     assert np.abs(out.astype(int) - 100).max() <= 1
 
 
+@pytest.mark.parametrize("width", [2, 3, 6, 20])
+def test_small_people_keep_their_full_width(width):
+    piece, feet = person(h=50, w=width)
+    out, box = blend(SCENE, piece, feet, 400, 500, 1.0, 1.0, CLEAR)
+    assert box[2] - box[0] == width and box[3] - box[1] == 50
+    painted = (out[475, :, 0].astype(float) - 50).sum() / 150
+    assert painted == pytest.approx(width, abs=0.15)
+
+
 def test_original_image_is_not_changed():
     piece, feet = person()
     scene = SCENE.copy()

@@ -145,6 +145,7 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 | Stray specks around a G419 cutout | Only the largest piece of each outline is kept |
 | People standing on closed doors on G420, because real people were labelled through open doors | Closed doors and walls are marked "no standing" (G420, G421). Real people are scored as before |
 | The review before STOP 2 found zones with as few as 5 placements: one donor who walks too far used up every attempt (G420, G341) | Donors take turns, see above. Busy G421 zones ran out of attempts, so the limit was raised. Both fixed before any synthetic person was scored |
+| The identity control failed on development cameras: 94.7% agreement against 95%, with all 9 disagreements missed after pasting. Pasted people had lost a rim one pixel wide, which thins the limbs of small people | The outline is no longer trimmed; only the area that colours are taken from is. Placebo and identity were scored again. No synthetic person had been scored |
 | Seated people without their seat on held-out G331; none on development cameras | Rejected by eye, see above |
 | G423's table and coats moved between clips | Fixed-object marks now belong to a clip's own layout |
 
