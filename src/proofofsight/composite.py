@@ -22,6 +22,7 @@ DONORS = cfg.DATA / "donors"
 ACTIVITY = cfg.DATA / "activity"
 REJECTED = cfg.ROOT / "rejected_donors.json"
 PLACEMENTS = 30
+ATTEMPTS = 1000  # per placement; busy zones are rarely empty
 TURN = 20  # failed spots before a donor loses this turn
 DONORS_PER_ZONE = 15
 SCORE_AT = (15, 30, 45)  # frames of a 60-frame window that are scored
@@ -284,7 +285,7 @@ def plan(camera: str) -> tuple[list[dict], dict]:
                 spots.setdefault(r["unit"], []).append(foot(r["box"]))
         spots = list(spots.values())
         made, order, failed = 0, [], {}
-        for _ in range(PLACEMENTS * 60 if spots else 0):  # no spots: only closed doors here
+        for _ in range(PLACEMENTS * ATTEMPTS if spots else 0):  # no spots: only closed doors here
             if made == PLACEMENTS:
                 break
             options = spots[rng.integers(len(spots))]

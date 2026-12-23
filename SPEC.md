@@ -133,7 +133,8 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 - **Identity:** real people in scored clips who pass the donor rules. Each is cut out, replaced by the empty background, and pasted back in place. Agreement is the share of people whose hit or miss matches the unedited, re-encoded clip.
 - **Whole people only.** Every cutout, development and held-out, must show one whole person, standing or walking, with nothing attached. Seated people are rejected because they would float without their seat.
 - **Turns.** Donors take turns within a zone. One who fails at 20 spots, for example by walking out of the zone, loses that turn.
-- **Usable zones are settled before scoring.** A zone whose placements come from fewer than 5 distinct donors is dropped and listed.
+- **Placements.** 30 per zone, or as many as fit when a zone is almost never empty (G421 2,2 has 22 and 3,2 has 26).
+- **Usable zones are settled before scoring.** A zone whose placements come from fewer than 5 distinct donors is dropped and listed. Held-out: 62 usable zones; G421 1,3 (3 donors) and G331 2,3 (2 donors) are dropped. That is above 60, so the reserve cameras are not used.
 
 ### Compositor changes, each for a visible defect
 
@@ -143,7 +144,7 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 | Some development cutouts showed a car door, a wall fragment, dark blobs or a cyclist | Cutouts that do not show one whole person are rejected by eye, before any detection, and listed in `rejected_donors.json`. The same is done for held-out donors |
 | Stray specks around a G419 cutout | Only the largest piece of each outline is kept |
 | People standing on closed doors on G420, because real people were labelled through open doors | Closed doors and walls are marked "no standing" (G420, G421). Real people are scored as before |
-| The review before STOP 2 found zones with as few as 5 placements: one donor who walks too far used up every attempt (G420, G341) | Donors take turns, see above. Found and fixed before any synthetic person was scored |
+| The review before STOP 2 found zones with as few as 5 placements: one donor who walks too far used up every attempt (G420, G341) | Donors take turns, see above. Busy G421 zones ran out of attempts, so the limit was raised. Both fixed before any synthetic person was scored |
 | Seated people without their seat on held-out G331; none on development cameras | Rejected by eye, see above |
 | G423's table and coats moved between clips | Fixed-object marks now belong to a clip's own layout |
 
