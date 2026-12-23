@@ -1,0 +1,83 @@
+"""The frozen person detector, and the lock that keeps held-out cameras unscored."""
+
+import hashlib
+import json
+import subprocess
+from datetime import datetime, timezone
+
+import numpy as np
+
+from . import config as cfg
+from .labels import camera_of
+
+MODEL = "PekingU/rtdetr_v2_r18vd"  # Apache-2.0, trained on COCO
+REVISION = "5650961749fa93567c0d46fc7f43ea4f9e914107"
+CONFIDENCE = 0.5
+SAVE_ABOVE = 0.05  # raw detections below the threshold are kept for inspection only
+
+PREREGISTRATION = cfg.ROOT / "PREREGISTRATION.md"
+LEDGER = cfg.ROOT / "HELD_OUT_RUN.json"
+
+
+def _git(*args: str) -> str:
+    return subprocess.run(
+        ["git", "-C", str(cfg.ROOT), *args], capture_output=True, text=True, check=True
+    ).stdout
+
+
+def open_held_out() -> dict:
+    """Allows the single held-out run, or explains why not. Records it before any scoring."""
+    if LEDGER.exists():
+        raise PermissionError("held-out cameras were already scored once")
+    if not PREREGISTRATION.exists() or not _git("ls-files", PREREGISTRATION.name).strip():
+        raise PermissionError("PREREGISTRATION.md is not committed")
+    if _git("status", "--porcelain", "--untracked-files=no").strip():
+        raise PermissionError("there are uncommitted changes")
+    ledger = {
+        "commit": _git("rev-parse", "HEAD").strip(),
+        "preregistration_sha256": hashlib.sha256(PREREGISTRATION.read_bytes()).hexdigest(),
+        "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+    LEDGER.write_text(json.dumps(ledger, indent=1) + "\n")
+    return ledger
+
+
+def check_allowed(clip: str, held_out_open: bool) -> None:
+    split = cfg.SPLIT.get(camera_of(clip))
+    if split != "development" and not (held_out_open and split in ("held_out", "reserve")):
+        raise PermissionError(f"{clip} belongs to a {split} camera and must not be scored yet")
+
+
+class Detector:
+    def __init__(self, held_out_open: bool = False, batch: int = 16):
+        import torch
+        from transformers import AutoImageProcessor, RTDetrV2ForObjectDetection
+
+        self.torch, self.batch, self.held_out_open = torch, batch, held_out_open
+        self.processor = AutoImageProcessor.from_pretrained(MODEL, revision=REVISION)
+        model = RTDetrV2ForObjectDetection.from_pretrained(MODEL, revision=REVISION)
+        self.model = model.to("cuda").eval()
+        self.person = next(i for i, n in model.config.id2label.items() if n == "person")
+
+    def __call__(self, clip: str, frames: list[np.ndarray]) -> list[list[list[float]]]:
+        """Person boxes [x1, y1, x2, y2, score] for each BGR frame of a clip."""
+        check_allowed(clip, self.held_out_open)
+        torch, out = self.torch, []
+        for start in range(0, len(frames), self.batch):
+            chunk = [f[:, :, ::-1].copy() for f in frames[start : start + self.batch]]
+            inputs = self.processor(images=chunk, return_tensors="pt").to("cuda")
+            with torch.inference_mode():
+                raw = self.model(**inputs)
+            found = self.processor.post_process_object_detection(
+                raw, threshold=SAVE_ABOVE, target_sizes=[f.shape[:2] for f in chunk]
+            )
+            for f in found:
+                keep = f["labels"] == self.person
+                rows = torch.cat([f["boxes"][keep], f["scores"][keep, None]], 1).cpu().numpy()
+                out.append([[round(float(v), 3) for v in r] for r in rows])
+        return out
+
+
+def confident(detections) -> list:
+    """The detections that count, at the one threshold fixed in advance."""
+    return [d[:4] for d in detections if d[4] >= CONFIDENCE]
