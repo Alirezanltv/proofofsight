@@ -106,6 +106,11 @@ def interval(values) -> list[float]:
     return [float(v) for v in np.quantile(values, [0.025, 0.975])]
 
 
+def centred(draws, value: float) -> list[float]:
+    """The same interval moved onto the measured value. Reported only, never used for a rule."""
+    return interval(draws - np.median(draws) + value)
+
+
 def correlations(zones: list[Zone], n: int = RESAMPLES, seed: int = cfg.SEED) -> dict:
     real = np.array([z.real.mean() for z in zones])
     synthetic = np.array([z.synthetic.mean() for z in zones])
@@ -123,6 +128,11 @@ def correlations(zones: list[Zone], n: int = RESAMPLES, seed: int = cfg.SEED) ->
         "height": baseline,
         "advantage": pooled - baseline,
         "advantage_ci": interval(draws["advantage"]),
+        "centred_ci": {
+            "pooled": centred(draws["pooled"], pooled),
+            "within": centred(draws["within"], float(within_camera(synthetic, real, cameras))),
+            "advantage": centred(draws["advantage"], pooled - baseline),
+        },
         "leave_one_out": {
             c: float(spearman(synthetic[cameras != c], real[cameras != c]))
             for c in np.unique(cameras).tolist() if (cameras != c).sum() > 1

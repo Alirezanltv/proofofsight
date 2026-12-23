@@ -98,6 +98,7 @@ Tested on {m["zones"]} zones of {cameras} {where} cameras, scored once under the
 ## Also measured, not part of the verdict
 
 - **Leaving out one camera at a time:** pooled correlation {spread}.{apart}
+- **Re-centred intervals** (the approved ones run low when correlations are high): pooled {_ci(m["centred_ci"]["pooled"])}, inside cameras {_ci(m["centred_ci"]["within"])}, against height {_ci(m["centred_ci"]["advantage"])}.
 - **Best correlation the real data allows:** {n["ceiling"]["ceiling"]:.2f}.
 - **Without mostly hidden people:** {h["pooled_without"]:.2f} over {h["zones_left"]} zones. On average {dropped["real"]:.0%} of real and {dropped["synthetic"]:.0%} of pasted people per zone were more than half hidden by fixed objects.
 - **Average real recall:** {n["real_recall_iou_0.5"]:.0%}, or {n["real_recall_iou_0.3"]:.0%} with looser box matching (overlap 0.3). Re-encoding alone moved it from {r["original_recall"]:.0%} to {r["reencoded_recall"]:.0%} on {r["people"]} people.

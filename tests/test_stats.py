@@ -121,3 +121,10 @@ def test_ceiling_known_cases():
     noise = [np.random.default_rng(i).binomial(1, 0.5, 20).astype(float) for i in range(30)]
     assert stats.ceiling(sure, 200)["ceiling"] == pytest.approx(1)
     assert stats.ceiling(noise, 200)["ceiling"] < 0.6
+
+
+def test_centred_interval_keeps_its_width_and_moves_onto_the_value():
+    draws = np.random.default_rng(0).normal(0.5, 0.1, 20000)
+    low, high = stats.interval(draws)
+    a, b = stats.centred(draws, 0.7)
+    assert (a + b) / 2 == pytest.approx(0.7, abs=0.01) and b - a == pytest.approx(high - low)

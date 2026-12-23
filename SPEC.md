@@ -156,6 +156,7 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 - Real recall at IoU 0.3, to show the effect of loose labels.
 - Pooled correlation without heavily hidden people: anyone whose full-body box is more than half covered by the fixed-object masks is dropped, real and synthetic alike.
 - The share of people dropped this way in each zone, for real and synthetic separately.
+- The three intervals re-centred on the measured values. Simulations showed that the percentile intervals miss low when the true correlation is high (pooled coverage 0.89 at 0.68, 0.77 at 0.78, 0.30 at 0.89; within cameras lower still).
 
 ## Files
 
