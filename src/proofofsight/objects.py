@@ -1,0 +1,58 @@
+"""Fixed objects that can hide people, marked by hand on background images (objects.json).
+
+Every object has an outline and a base: the image row where it stands on the ground. It hides a
+person if its base is lower in the image than the person's feet. The same rule serves real and
+synthetic people. Nothing here comes from a detector.
+"""
+
+import functools
+import json
+
+import cv2
+import numpy as np
+
+from . import config as cfg
+from .footage import BACKGROUND
+from .labels import camera_of
+
+FILE = cfg.ROOT / "objects.json"
+
+
+def _bars(image: np.ndarray, region: np.ndarray) -> np.ndarray:
+    """Railing bars inside a region: thin upright lines that differ from what is beside them."""
+    grey = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    beside = cv2.medianBlur(grey, 31)
+    thin = (cv2.absdiff(grey, beside) > 9).astype(np.uint8)
+    upright = cv2.morphologyEx(thin, cv2.MORPH_OPEN, np.ones((15, 2), np.uint8))
+    return cv2.dilate(upright, np.ones((3, 3), np.uint8)).astype(bool) & region
+
+
+@functools.lru_cache(maxsize=4)
+def base_map(clip: str) -> np.ndarray:
+    """For each pixel, the base row of the nearest fixed object covering it (0 where none)."""
+    camera = camera_of(clip)
+    height = cfg.frame_height(camera)
+    marks = json.loads(FILE.read_text())[camera]
+    bases = np.zeros((height, cfg.WIDTH), np.int32)
+    for mark in marks:
+        if clip not in mark.get("clips", [clip]):
+            continue
+        region = np.zeros(bases.shape, np.uint8)
+        cv2.fillPoly(region, [np.array(mark["outline"], np.int32)], 1)
+        region = region.astype(bool)
+        if mark.get("bars"):
+            region = _bars(cv2.imread(str(BACKGROUND / f"{clip}.png")), region)
+        bases = np.where(region, np.maximum(bases, mark["base"]), bases)
+    return bases
+
+
+def hides(bases: np.ndarray, foot_y: float) -> np.ndarray:
+    """Pixels where a fixed object stands in front of someone whose feet are at row foot_y."""
+    return bases > foot_y
+
+
+def hidden_share(clip: str, box) -> float:
+    """Share of a full-body box covered by fixed objects in front of the person."""
+    x1, y1, x2, y2 = (int(round(v)) for v in box)
+    part = base_map(clip)[max(0, y1) : max(0, y2), max(0, x1) : max(0, x2)]
+    return float(hides(part, box[3]).mean()) if part.size else 0.0
