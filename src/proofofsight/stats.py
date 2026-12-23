@@ -125,7 +125,7 @@ def correlations(zones: list[Zone], n: int = RESAMPLES, seed: int = cfg.SEED) ->
         "advantage_ci": interval(draws["advantage"]),
         "leave_one_out": {
             c: float(spearman(synthetic[cameras != c], real[cameras != c]))
-            for c in np.unique(cameras).tolist()
+            for c in np.unique(cameras).tolist() if (cameras != c).sum() > 1
         },
     }
 

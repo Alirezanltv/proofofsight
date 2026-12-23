@@ -62,8 +62,12 @@ def _prefetch(items, size: int):
         yield item
 
 
-def detect_original(rows: list[dict], detector: Detector, change=None) -> list[dict]:
-    """Adds detections from the original video frames. `change` edits each frame first."""
+def detect_original(rows: list[dict], detector: Detector, changes=None) -> list[dict]:
+    """Adds detections from the original video frames.
+
+    `changes` maps a result name to an edit made just before detection (None for no edit).
+    """
+    changes = changes or {"detections": None}
     by_clip = defaultdict(lambda: defaultdict(list))
     for row in rows:
         by_clip[row["clip"]][row["frame"]].append(row)
@@ -71,10 +75,11 @@ def detect_original(rows: list[dict], detector: Detector, change=None) -> list[d
         batch = []
 
         def flush():
-            images = [change(i) if change else i for _, i in batch]
-            for (number, _), found in zip(batch, detector(clip, images)):
-                for row in wanted[number]:
-                    row["detections"] = found
+            for name, change in changes.items():
+                images = [change(i) if change else i for _, i in batch]
+                for (number, _), found in zip(batch, detector(clip, images)):
+                    for row in wanted[number]:
+                        row[name] = found
             batch.clear()
 
         for item in _prefetch(video.frames(clip, wanted), 32):
@@ -99,5 +104,5 @@ def load(split: str, name: str) -> list[dict]:
     return [json.loads(line) for line in (RAW / split / f"{name}.jsonl").open()]
 
 
-def with_hits(rows: list[dict], threshold: float = cfg.IOU_HIT) -> list[dict]:
-    return [r | {"hit": is_hit(r["box"], confident(r["detections"]), threshold)} for r in rows]
+def with_hits(rows: list[dict], threshold: float = cfg.IOU_HIT, name: str = "detections") -> list[dict]:
+    return [r | {"hit": is_hit(r["box"], confident(r[name]), threshold)} for r in rows]

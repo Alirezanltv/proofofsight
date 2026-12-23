@@ -43,3 +43,17 @@ def test_nearest_object_wins_where_two_overlap(marks):
     marks([WALL | {"base": 900}, WALL])
     assert objects.base_map(CLIP)[150, 150] == 900
     assert not objects.hides(np.array([300]), 300).any()
+
+
+def test_nobody_is_placed_on_a_closed_door(monkeypatch, tmp_path):
+    marks = {"G420": [{"name": "door", "outline": [[100, 0], [200, 0], [200, 300], [100, 300]],
+                       "base": 0, "no_standing": True}]}
+    path = tmp_path / "objects.json"
+    path.write_text(json.dumps(marks))
+    monkeypatch.setattr(objects, "FILE", path)
+    objects._walls.cache_clear()
+    objects.base_map.cache_clear()
+    assert not objects.can_stand("G420", 150, 290) and objects.can_stand("G420", 150, 310)
+    assert not objects.base_map("2018-03-11.11-00-00.11-05-00.school.G420").any()
+    objects._walls.cache_clear()
+    objects.base_map.cache_clear()

@@ -18,7 +18,7 @@ SOURCE_SETTINGS = {
     "scenecut": "40", "rc_lookahead": "40", "rc": "crf", "mbtree": "1", "crf": "25.0",
     "qcomp": "0.60", "aq": "1:1.00",
 }
-X264 = "cabac=0:weightp=0:weightb=0:keyint=60:min-keyint=6:open-gop=0:scenecut=40"
+X264 = "cabac=0:weightp=0:weightb=0:keyint=60:min-keyint=6:open-gop=0:scenecut=40:no-deblock=1"
 ENCODE = ["-c:v", "libx264", "-preset", "medium", "-profile:v", "high", "-crf", "25",
           "-pix_fmt", "yuv420p", "-x264-params", X264]
 
@@ -52,17 +52,27 @@ def frames(clip: str, wanted):
         video.release()
 
 
-def windows(clip: str, starts):
-    """Yields (start, 60 frames) for windows aligned to the source's keyframes."""
-    starts = sorted(set(starts))
-    if any(s % GOP for s in starts):
+def stretch(clip: str, start: int, n: int) -> list[np.ndarray]:
+    """n consecutive frames, read from the keyframe before them so that numbers are exact."""
+    before = start % GOP
+    video = cv2.VideoCapture(str(path_for(clip)))
+    video.set(cv2.CAP_PROP_POS_FRAMES, start - before)
+    out = []
+    for i in range(before + n):
+        ok, image = video.read()
+        if not ok:
+            raise OSError(f"{clip}: cannot read frame {start - before + i}")
+        if i >= before:
+            out.append(image)
+    video.release()
+    return out
+
+
+def window_at(clip: str, start: int) -> list[np.ndarray]:
+    """One 60-frame window. Windows start on a source keyframe, so re-encoding lines up."""
+    if start % GOP:
         raise ValueError("windows must start on a source keyframe")
-    held = []
-    for number, image in frames(clip, (s + i for s in starts for i in range(GOP))):
-        held.append(image)
-        if len(held) == GOP:
-            yield number - GOP + 1, held
-            held = []
+    return stretch(clip, start, GOP)
 
 
 def encode(images: list[np.ndarray], threads: int = 3) -> bytes:

@@ -35,7 +35,7 @@ def base_map(clip: str) -> np.ndarray:
     marks = json.loads(FILE.read_text())[camera]
     bases = np.zeros((height, cfg.WIDTH), np.int32)
     for mark in marks:
-        if clip not in mark.get("clips", [clip]):
+        if clip not in mark.get("clips", [clip]) or mark.get("no_standing"):
             continue
         region = np.zeros(bases.shape, np.uint8)
         cv2.fillPoly(region, [np.array(mark["outline"], np.int32)], 1)
@@ -56,3 +56,14 @@ def hidden_share(clip: str, box) -> float:
     x1, y1, x2, y2 = (int(round(v)) for v in box)
     part = base_map(clip)[max(0, y1) : max(0, y2), max(0, x1) : max(0, x2)]
     return float(hides(part, box[3]).mean()) if part.size else 0.0
+
+
+@functools.lru_cache(maxsize=None)
+def _walls(camera: str) -> tuple:
+    marks = json.loads(FILE.read_text())[camera]
+    return tuple(np.array(m["outline"], np.float32) for m in marks if m.get("no_standing"))
+
+
+def can_stand(camera: str, x: float, y: float) -> bool:
+    """False on closed doors and walls. Real labels fall there when a door was open."""
+    return all(cv2.pointPolygonTest(w, (float(x), float(y)), False) < 0 for w in _walls(camera))

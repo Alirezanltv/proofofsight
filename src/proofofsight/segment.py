@@ -24,7 +24,7 @@ class Segmenter:
         masks = self.processor.post_process_masks(out.pred_masks.float().cpu(), inputs["original_sizes"].cpu())
         return [m.numpy()[:, 0].astype(bool) for m in masks]
 
-    def people(self, crops: list[np.ndarray], boxes: list, batch: int = 16) -> list[np.ndarray]:
+    def people(self, crops: list[np.ndarray], boxes: list, batch: int = 8) -> list[np.ndarray]:
         """One mask per crop, from the person's labelled box inside that crop."""
         out = []
         for s in range(0, len(crops), batch):

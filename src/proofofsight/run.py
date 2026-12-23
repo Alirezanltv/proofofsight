@@ -1,33 +1,85 @@
-"""Runs the experiment's stages. Held-out cameras need an approved, committed preregistration."""
+"""Runs the experiment's stages. Held-out cameras need an approved, committed preregistration.
+
+Stages: donors (cut people out), plan (choose places), then the scored stages.
+"""
 
 import argparse
+import json
 import time
 
+from . import composite, controls, trials
 from . import config as cfg
-from . import trials
-from .detect import Detector
+
+PLANS = cfg.DATA / "plans"
+SCORED = ("real", "reencoded", "synthetic", "placebo", "identity")
 
 
 def cameras(split: str) -> tuple[str, ...]:
     return {"development": cfg.DEVELOPMENT, "held_out": cfg.HELD_OUT}[split]
 
 
-def real(split: str, detector: Detector) -> None:
-    rows = [r for camera in cameras(split) for r in trials.real_rows(camera)]
-    trials.save(trials.detect_original(rows, detector), split, "real")
+def cut_people(names) -> None:
+    """Donors and identity cutouts. Uses labels and the segmenter, never the detector."""
+    from .segment import Segmenter
+
+    tool = Segmenter()
+    for camera in names:
+        composite.prepare_donors(camera, tool)
+        controls.cut_identity(camera, tool)
 
 
-STAGES = {"real": real}
+def make_plan(split: str) -> None:
+    from concurrent.futures import ProcessPoolExecutor
+
+    PLANS.mkdir(parents=True, exist_ok=True)
+    with ProcessPoolExecutor(4) as pool:
+        placed = list(pool.map(composite.plan, cameras(split)))
+        placebo = [p for part in pool.map(controls.plan_placebo, cameras(split)) for p in part]
+    (PLANS / f"{split}.json").write_text(json.dumps({
+        "synthetic": [p for part, _ in placed for p in part],
+        "notes": {c: notes for c, (_, notes) in zip(cameras(split), placed)},
+        "placebo": placebo,
+        "reencoded": [r for c in cameras(split) for r in controls.plan_reencoded(c)],
+    }))
+    for camera, (_, notes) in zip(cameras(split), placed):
+        print(camera, notes)
+    print(len(placebo), "placebo patches")
+
+
+def score(split: str, stage: str, detector) -> None:
+    if stage == "real":
+        rows = [r for camera in cameras(split) for r in trials.real_rows(camera)]
+        rows = trials.detect_original(rows, detector, controls.CHANGES)
+    elif stage == "identity":
+        chosen = [p for c in cameras(split) for p in
+                  json.loads((cfg.DATA / "identity" / c / "chosen.json").read_text())]
+        rows = composite.run_placements(chosen, detector, controls.make_identity)
+    else:
+        work = {"synthetic": composite.synthesise, "placebo": controls.make_placebo,
+                "reencoded": controls.make_reencoded}[stage]
+        plan = json.loads((PLANS / f"{split}.json").read_text())[stage]
+        rows = composite.run_placements(
+            plan, detector, work, changes=controls.CHANGES if stage == "synthetic" else None)
+    trials.save(rows, split, stage)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stages", nargs="+", choices=STAGES)
-    detector = None
-    for stage in parser.parse_args().stages:
+    parser.add_argument("stages", nargs="+", choices=("donors", "plan", *SCORED))
+    parser.add_argument("--cameras", nargs="+", help="only for the donors stage")
+    detector, args = None, parser.parse_args()
+    for stage in args.stages:
         began = time.time()
-        detector = detector or Detector()
-        STAGES[stage]("development", detector)
+        if stage == "donors":
+            cut_people(args.cameras or cameras("development"))
+        elif stage == "plan":
+            make_plan("development")
+        else:
+            if detector is None:
+                from .detect import Detector
+
+                detector = Detector()
+            score("development", stage, detector)
         print(f"{stage}: {time.time() - began:.0f}s", flush=True)
 
 

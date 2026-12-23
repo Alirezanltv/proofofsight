@@ -110,7 +110,7 @@ Other assumptions: both controls hold; 10 donors per zone from 15 per camera, 3 
    *Verify:* recall varies between zones beyond chance (permutation test p < 0.05, and at least 10 points between the 25th and 75th percentile zones). **If not, I stop and tell you.**
 6. **Real-data ceiling, development cameras.** Split each zone's tracks into random halves many times, correlate the halves, correct for the halved sample (Spearman-Brown), and take the square root. That is the highest correlation real recall allows. **Below 0.75, I tell you at STOP 2.**
 7. **Compositor.**
-   - Donors are chosen from labels in donor clips, never from detector hits, and are at least as tall as the target, so never enlarged.
+   - Donors are chosen from labels in donor clips, never from detector hits, and are at least as tall as the target, so never enlarged. "Tall enough" compares the usual labelled height where the donor stood with the usual height at the target spot.
    - Paste a moving 2-second segment, scaled by foot position using labelled heights, with matched lighting and soft edges.
    - Hide the parts behind fixed foreground objects, using the fixed-object masks.
    - Labels are incomplete, so check that each spot is empty by background difference, not with the detector.
@@ -125,6 +125,23 @@ Other assumptions: both controls hold; 10 donors per zone from 15 per camera, 3 
 13. **After you approve:** commit PREREGISTRATION.md, then score the held-out cameras in one run covering real people, synthetic people, placebo, identity and the secondary test. Then write the one-page REPORT.md.
 
 Compositor fixes may respond only to visible defects or failed controls, never to the correlation. Each one is logged.
+
+## Details fixed while building, before any synthetic person was scored
+
+- **More donor clips.** With 2 donor clips per camera, 7 held-out zones had fewer than 5 people tall enough. `more_donors.py` added 29 donor clips (3.6 GB, about 18 GB in all) by a label-only rule. Scored clips did not change.
+- **Placebo:** person-sized rectangles of scenery from the same camera's donor clips, pasted with the same blending and re-encoding. A patch counts as triggered when a confident person detection overlaps it with IoU 0.5 or more. The same frame of the unedited, re-encoded clip is the comparison.
+- **Identity:** real people in scored clips who pass the donor rules. Each is cut out, replaced by the empty background, and pasted back in place. Agreement is the share of people whose hit or miss matches the unedited, re-encoded clip.
+- **Usable zones are settled before scoring.** A zone whose placements come from fewer than 5 distinct donors is dropped and listed.
+
+### Compositor changes, each for a visible defect
+
+| Seen | Change |
+|---|---|
+| Two G420 cutouts were shredded or had lost their legs | Outline must be solid and have all four quarters of the body |
+| Some development cutouts showed a car door, a wall fragment, dark blobs or a cyclist | Cutouts that do not show one whole person are rejected by eye, before any detection, and listed in `rejected_donors.json`. The same is done for held-out donors |
+| Stray specks around a G419 cutout | Only the largest piece of each outline is kept |
+| People standing on closed doors on G420, because real people were labelled through open doors | Closed doors and walls are marked "no standing" (G420, G421). Real people are scored as before |
+| G423's table and coats moved between clips | Fixed-object marks now belong to a clip's own layout |
 
 ## Also reported, never part of the verdict
 
@@ -141,7 +158,7 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 ## Safeguards
 
 - The detector refuses held-out clips until PREREGISTRATION.md is committed after your approval. The run is logged with the commit and file hash, and a second run is refused.
-- Before that, held-out footage is used only for label overlays, colour and viewpoint checks, never detection or tuning.
+- Before that, held-out footage is used only for label overlays, colour and viewpoint checks, fixed-object marks and donor cutouts, never detection or tuning.
 - Held-out fixed-object masks are finished and committed before the held-out run.
 - `verify` exits non-zero if a number differs, a donor clip is also scored, a held-out camera was used in development, or PREREGISTRATION.md changed after scoring. All four verdicts still exit 0.
 
