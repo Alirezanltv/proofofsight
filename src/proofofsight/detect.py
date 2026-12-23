@@ -25,21 +25,52 @@ def _git(*args: str) -> str:
     ).stdout
 
 
+def _hash() -> str:
+    return hashlib.sha256(PREREGISTRATION.read_bytes()).hexdigest()
+
+
 def open_held_out() -> dict:
-    """Allows the single held-out run, or explains why not. Records it before any scoring."""
-    if LEDGER.exists():
-        raise PermissionError("held-out cameras were already scored once")
+    """Allows the single held-out run, or explains why not. Records it before any scoring.
+
+    A run that was cut short may continue, on exactly the same code, with the stages it lacks.
+    """
     if not PREREGISTRATION.exists() or not _git("ls-files", PREREGISTRATION.name).strip():
         raise PermissionError("PREREGISTRATION.md is not committed")
     if _git("status", "--porcelain", "--untracked-files=no").strip():
         raise PermissionError("there are uncommitted changes")
+    commit = _git("rev-parse", "HEAD").strip()
+    if LEDGER.exists():
+        ledger = json.loads(LEDGER.read_text())
+        if ledger.get("completed"):
+            raise PermissionError("held-out cameras were already scored once")
+        if ledger["commit"] != commit or ledger["preregistration_sha256"] != _hash():
+            raise PermissionError("the code changed since the interrupted held-out run")
+        return ledger
     ledger = {
-        "commit": _git("rev-parse", "HEAD").strip(),
-        "preregistration_sha256": hashlib.sha256(PREREGISTRATION.read_bytes()).hexdigest(),
+        "commit": commit,
+        "preregistration_sha256": _hash(),
         "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "stages": [],
     }
     LEDGER.write_text(json.dumps(ledger, indent=1) + "\n")
     return ledger
+
+
+def record(ledger: dict, stage: str | None = None) -> None:
+    """Notes a finished stage, or the end of the run when no stage is given."""
+    if stage:
+        ledger["stages"].append(stage)
+    else:
+        ledger["completed"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    LEDGER.write_text(json.dumps(ledger, indent=1) + "\n")
+
+
+def open_rebuild() -> None:
+    """Allows scoring again only to reproduce a finished, published run."""
+    if not LEDGER.exists() or not json.loads(LEDGER.read_text()).get("completed"):
+        raise PermissionError("there is no finished held-out run to reproduce")
+    if json.loads(LEDGER.read_text())["preregistration_sha256"] != _hash():
+        raise PermissionError("PREREGISTRATION.md changed after scoring")
 
 
 def check_allowed(clip: str, held_out_open: bool) -> None:

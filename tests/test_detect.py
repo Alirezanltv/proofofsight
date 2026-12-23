@@ -49,6 +49,20 @@ def test_gate_opens_exactly_once_after_commit(repo):
     with pytest.raises(PermissionError, match="uncommitted"):
         detect.open_held_out()
     git("commit", "-am", "y")
-    assert detect.open_held_out()["commit"]
+    ledger = detect.open_held_out()
+    detect.record(ledger, "real")
+    assert detect.open_held_out()["stages"] == ["real"]  # cut short: may continue
+    (root / "code.py").write_text("3")
+    git("commit", "-am", "z")
+    with pytest.raises(PermissionError, match="code changed"):
+        detect.open_held_out()
+    git("reset", "--hard", "HEAD~1")
+    with pytest.raises(PermissionError, match="no finished"):
+        detect.open_rebuild()
+    detect.record(ledger)
     with pytest.raises(PermissionError, match="already"):
         detect.open_held_out()
+    detect.open_rebuild()
+    (root / "PREREGISTRATION.md").write_text("other rules")
+    with pytest.raises(PermissionError, match="changed after"):
+        detect.open_rebuild()

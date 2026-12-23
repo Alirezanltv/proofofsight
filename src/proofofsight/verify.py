@@ -9,7 +9,7 @@ import json
 import sys
 
 from . import config as cfg
-from . import detect, manifest, report, trials
+from . import detect, manifest, page, report, trials
 from .labels import camera_of
 
 SPLITS = ("development", "held_out")
@@ -38,7 +38,10 @@ def check_numbers(split: str) -> list[str]:
         return []  # scored but not yet reported
     if not (trials.RAW / split).exists():
         return [f"{split}: raw detections are missing, so the numbers cannot be checked"]
-    return differing(json.loads(path.read_text()), report.rounded(report.compute(split)), split)
+    problems = differing(json.loads(path.read_text()), report.rounded(report.compute(split)), split)
+    if split == "held_out" and (not page.REPORT.exists() or page.REPORT.read_text() != page.expected()):
+        problems.append("REPORT.md does not say what the numbers say")
+    return problems
 
 
 def check_donors() -> list[str]:

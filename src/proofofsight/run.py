@@ -63,17 +63,68 @@ def score(split: str, stage: str, detector) -> None:
     trials.save(rows, split, stage)
 
 
+def held_out_run() -> None:
+    """The single scoring run on held-out cameras, then the report."""
+    from . import detect, page
+
+    plan = PLANS / "held_out.json"
+    if not plan.exists():
+        raise SystemExit("run the plan stage for held_out first")
+    ledger = detect.open_held_out()
+    tool = detect.Detector(held_out_open=True)
+    for stage in SCORED:
+        if stage not in ledger["stages"]:
+            score("held_out", stage, tool)
+            detect.record(ledger, stage)
+            print(stage, "done", flush=True)
+    detect.record(ledger)
+    page.write("held_out")
+
+
+def rebuild() -> int:
+    """Recreates every held-out detection from the clips and compares with the published report."""
+    from . import detect, verify
+
+    detect.open_rebuild()
+    published = trials.RAW
+    trials.RAW = cfg.DATA / "rebuilt"
+    try:
+        cut_people(cameras("held_out"))
+        make_plan("held_out")
+        tool = detect.Detector(held_out_open=True)
+        for stage in SCORED:
+            score("held_out", stage, tool)
+        problems = verify.check_numbers("held_out")
+    finally:
+        trials.RAW = published
+    for p in problems[:20]:
+        print("differs:", p)
+    print("rebuilt report matches" if not problems else f"{len(problems)} numbers differ")
+    return int(bool(problems))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stages", nargs="+", choices=("donors", "plan", *SCORED))
+    parser.add_argument("stages", nargs="+",
+                        choices=("donors", "plan", *SCORED, "report", "held-out", "rebuild"))
+    parser.add_argument("--split", default="development", choices=("development", "held_out"),
+                        help="for the donors and plan stages; the others score development only")
     parser.add_argument("--cameras", nargs="+", help="only for the donors stage")
     detector, args = None, parser.parse_args()
     for stage in args.stages:
         began = time.time()
         if stage == "donors":
-            cut_people(args.cameras or cameras("development"))
+            cut_people(args.cameras or cameras(args.split))
         elif stage == "plan":
-            make_plan("development")
+            make_plan(args.split)
+        elif stage == "held-out":
+            held_out_run()
+        elif stage == "rebuild":
+            raise SystemExit(rebuild())
+        elif stage == "report":
+            from . import page
+
+            print(page.write("development"))
         else:
             if detector is None:
                 from .detect import Detector

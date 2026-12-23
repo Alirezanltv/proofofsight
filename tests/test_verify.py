@@ -6,7 +6,7 @@ import json
 import numpy as np
 import pytest
 
-from proofofsight import detect, manifest, report, stats, trials, verify
+from proofofsight import detect, manifest, page, report, stats, trials, verify
 
 DEV, HELD = "G420", "G330"
 
@@ -61,6 +61,8 @@ def world(monkeypatch, tmp_path):
     detect.LEDGER.write_text(json.dumps({"preregistration_sha256": hashlib.sha256(b"rules").hexdigest()}))
     for split in ("development", "held_out"):
         report.write(split)
+    monkeypatch.setattr(page, "REPORT", tmp_path / "REPORT.md")
+    page.REPORT.write_text(page.expected())
     return plan
 
 
@@ -76,6 +78,11 @@ def test_a_changed_number_fails(world, capsys):
     path.write_text(json.dumps(numbers))
     assert verify.main() != 0
     assert "pooled" in capsys.readouterr().out
+
+
+def test_an_edited_report_fails(world):
+    page.REPORT.write_text(page.REPORT.read_text().replace("INCONCLUSIVE", "PASS"))
+    assert verify.main() != 0
 
 
 def test_changed_raw_detections_fail(world):
