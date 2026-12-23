@@ -185,6 +185,28 @@ Counts are against the masks of the first development result. An object can have
 
 Donor clips keep their old marks, because their cutouts were already chosen and checked. Placements do not depend on these marks, so no zone or placement changed.
 
+### Sizes, feet, doors and cutouts, after you found defects in the 40 composites
+
+You saw people taller than the door beside them, feet above the floor and rough cutouts. I had looked at the same sheet and missed them. This again came after the development correlation was known, so the results before it are kept in `results/development_before_scale_fix.json`.
+
+**Audit.** Every placement on all 14 cameras was compared with real labelled people whose feet were close by (rows within 5% of the person's height, widened to 10% and 15% until 5 tracks were found; otherwise the fitted line below). Labels only, no detector. The list is `audit_sizes.json`.
+
+| Seen | Cause | Change, the same on every camera |
+|---|---|---|
+| Pasted people too tall, up to 1.5 times on G340 | Size was taken from the median of the 15 nearest labelled people. Where labels are few or all lie to one side of the spot, that median belongs to another depth. The error at the place where a donor was filmed was carried into every paste of that donor | Height grows in a straight line with the foot row on flat ground, so a robust line is fitted through the 50 nearest labelled people and read at the spot. Chosen by predicting real heights with one track left out at a time |
+| Feet slightly above the floor | Labels are drawn a little loose, and each donor hung by their own label | Soles are put where real soles usually are on that camera |
+| Someone standing on a closed door on G419 | Real people were labelled in the open doorway | The doors are marked "no standing", as on G420 and G421. The rule now looks at the soles in all three scored frames |
+| Legs in front of the bins at the G340 shelter | The bins were missing from the masks | Bins, bench and centre post added |
+
+**Standard for cutouts.** It judges the outline only. Every cutout, including those rejected before, was judged again in the three scored frames, brightened alike. Reject if in any of them:
+
+1. *Missing:* a head, arm, hand, leg or foot that the original shows is cut off, or a hole or bite takes away more than about one hand of the person.
+2. *Extra:* something that is not the person, or what they wear or carry, is included and is larger than about one hand. A thin rim of ground is allowed.
+3. *Torn:* the edge breaks into spikes, strips or shreds longer than about one hand.
+4. *Not one whole person standing or walking:* two people merged, someone seated, lying or riding, or no person.
+
+Nobody is rejected for being dark, small, blurred, low in contrast or hard to see, or for clothes, pose or things carried. If the picture is too small or blurred to tell whether 1 to 3 happened, the cutout stays. Every rejection is logged with its reason in `rejected_donors.json`; the donors in use are listed in `donors.json`.
+
 - **Identity on held-out cameras:** everyone whom the labels allow, at up to 2 moments per person at least 5 seconds apart, instead of 10 people per zone. This was your request for at least 500 pastes: with 171, chance alone could push a good result below 95%. One moment per person gives 473.
 - **Freeze:** `run freeze` writes `frozen.json` with the zones and a hash of each prepared input, including label tracks and background images. The held-out run stops if anything differs from it, or if PREREGISTRATION.md does not record the same hashes.
 

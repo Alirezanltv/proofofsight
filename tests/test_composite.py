@@ -9,10 +9,12 @@ from proofofsight.composite import (
     blend,
     clean_stretches,
     light_gain,
+    local_height,
     main_piece,
     mask_matches_label,
     moved_path,
     next_donor,
+    sole_gap,
 )
 
 
@@ -146,7 +148,7 @@ def test_short_stretches_play_back_and_forth_without_jumps(n):
 def test_a_donor_who_leaves_the_zone_does_not_use_up_the_attempts(tmp_path, monkeypatch):
     """Zone 2,1 is 320 px wide; donor 0 walks 900 px and can never stay inside it."""
     steps = [900, 0, 0, 0, 0, 0]
-    donors = [{"donor": f"d{n}", "file": str(n),
+    donors = [{"donor": f"d{n}", "file": str(n), "gap": 0.02,
                "boxes": [(500 + s * i / 60, 300, 540 + s * i / 60, 400) for i in range(60)]}
               for n, s in enumerate(steps)]
     (tmp_path / "donors" / "G420").mkdir(parents=True)
@@ -166,3 +168,70 @@ def test_a_donor_who_leaves_the_zone_does_not_use_up_the_attempts(tmp_path, monk
     monkeypatch.setattr(composite.cfg, "DATA", tmp_path)
     out, notes = composite.plan("G420")
     assert notes["2,1"] == {"placements": 30, "donors": 5}
+
+
+def ground(rows, noise=0.0):
+    """Labels on flat ground: height is 0.45 times the distance below the horizon at row 20."""
+    rng = np.random.default_rng(1)
+    heights = 0.45 * (np.array(rows, float) - 20) * (1 + noise * rng.standard_normal(len(rows)))
+    return np.c_[rng.uniform(800, 1100, len(rows)), rows, heights]
+
+
+def test_height_is_right_where_labels_are_few_and_lie_to_one_side():
+    """The case that made people on G340 1.5 times too tall: neighbours all far away in the scene."""
+    rows = [*np.linspace(50, 460, 140), *np.linspace(640, 1060, 5)]
+    labels = ground(rows, noise=0.05)
+    nearest = labels[np.argsort(abs(labels[:, 1] - 676))[:15], 2]
+    assert np.median(nearest) < 0.75 * 0.45 * 656  # the old rule
+    assert local_height(labels, 1000, 676, 50) == pytest.approx(0.45 * 656, rel=0.1)
+    assert local_height(labels, 1000, 60, 50) == pytest.approx(0.45 * 40, rel=0.1)
+
+
+def test_height_ignores_people_who_bend_and_stays_within_real_heights():
+    labels = ground(np.linspace(100, 400, 60), noise=0.03)
+    labels[::7, 2] *= 0.5
+    assert local_height(labels, 900, 250, 50) == pytest.approx(0.45 * 230, rel=0.06)
+    assert local_height(labels, 900, 5, 50) >= labels[:, 2].min()
+
+
+def test_sole_gap_is_the_loose_part_of_a_label_below_the_feet():
+    piece, (x, y) = person()
+    assert sole_gap([piece] * 3, [(x - 20, y - 100, x + 20, y)] * 3) == 0
+    assert sole_gap([piece] * 3, [(x - 20, y - 95, x + 20, y + 5)] * 3) == pytest.approx(0.05)
+    empty = piece | {"mask": np.zeros_like(piece["mask"])}
+    assert sole_gap([piece, empty, piece], [(x - 20, y - 100, x + 20, y)] * 3) == 0
+
+
+def one_zone(tmp_path, monkeypatch, donors, heights, can_stand):
+    (tmp_path / "donors" / "G420").mkdir(parents=True)
+    (tmp_path / "donors" / "G420" / "donors.json").write_text(json.dumps(donors))
+    (tmp_path / "footage.json").write_text(json.dumps({"c": {"frames": 9000}}))
+
+    class Known:
+        def __init__(self, camera): pass
+        def at(self, x, y): return heights(y)
+
+    for name, value in {
+        "DONORS": tmp_path / "donors", "Heights": Known, "usable_zones": lambda c: {"2,1": {}},
+        "real_rows": lambda c: [{"zone": "2,1", "unit": "a", "box": (780, 300, 820, 350)}],
+        "clips_of": lambda c, role: ["c"], "can_stand": can_stand, "is_empty": lambda *a: True,
+    }.items():
+        monkeypatch.setattr(composite, name, value)
+    monkeypatch.setattr(composite.cfg, "DATA", tmp_path)
+    return composite.plan("G420")
+
+
+def test_size_and_soles_follow_real_labels(tmp_path, monkeypatch):
+    donors = [{"donor": f"d{n}", "file": str(n), "gap": gap, "boxes": [(500, 400, 540, 600)] * 60}
+              for n, gap in enumerate([0.02, 0.02, 0.06])]
+    out, _ = one_zone(tmp_path, monkeypatch, donors, lambda y: y / 3.0, lambda *a: True)
+    assert {round(p["scale"] * 200, 3) for p in out} == {round(350 / 3, 3)}
+    lower = {p["donor"]: p["lower"] for p in out}
+    assert lower["d0"] == 0 and lower["d2"] == pytest.approx(0.04 * 350 / 3)
+
+
+def test_nobody_is_placed_with_their_soles_on_a_closed_door(tmp_path, monkeypatch):
+    donors = [{"donor": "d", "file": "0", "gap": 0.04, "boxes": [(500, 400, 540, 600)] * 60}]
+    door = lambda camera, x, y: y > 347  # the label ends at 350, the soles at about 345
+    out, notes = one_zone(tmp_path, monkeypatch, donors, lambda y: y / 3.0, door)
+    assert out == [] and notes["2,1"]["placements"] == 0

@@ -31,7 +31,14 @@ ACTIVITY_STEP = 15
 
 
 class Heights:
-    """Expected labelled height of a person standing at a given spot, from nearby labels."""
+    """Expected labelled height of a person standing at a given spot, from real labels.
+
+    On flat ground, height in pixels grows in a straight line with the foot row. So this fits a
+    line through the 50 nearest labelled people, near ones counting most, and reads it at the spot.
+    A plain median of neighbours is wrong where labels are few or all lie to one side.
+    """
+
+    NEAREST = 50
 
     def __init__(self, camera: str):
         points = []
@@ -41,12 +48,30 @@ class Heights:
                         if not is_cut_off(b := track["boxes"][t], cfg.frame_height(camera))]
                 if good:
                     points.append((*foot(good[len(good) // 2]), good[len(good) // 2][3] - good[len(good) // 2][1]))
-        self.points = np.array(points, float)
+        self.points, self.known = np.array(points, float), {}
 
-    def at(self, x: float, y: float, n: int = 15) -> float:
-        # Size changes with depth, so rows matter more than columns when choosing neighbours.
-        far = np.hypot((self.points[:, 0] - x) / 3, self.points[:, 1] - y)
-        return float(np.median(self.points[np.argsort(far)[:n], 2]))
+    def at(self, x: float, y: float) -> float:
+        if (x, y) not in self.known:
+            self.known[x, y] = local_height(self.points, x, y, self.NEAREST)
+        return self.known[x, y]
+
+
+def local_height(points: np.ndarray, x: float, y: float, nearest: int) -> float:
+    """Height at (x, y) from a robust local line through (foot x, foot y, height) points."""
+    # Size changes with depth, so rows matter more than columns when choosing neighbours.
+    far = np.hypot((points[:, 0] - x) / 3, points[:, 1] - y)
+    order = np.argsort(far, kind="stable")[:nearest]
+    near, far = points[order], far[order]
+    closeness = (1 - (far / (far[-1] * 1.001 + 1e-9)) ** 3) ** 3
+    sides = np.c_[np.ones(len(near)), (near[:, 0] - x) / 1000, (near[:, 1] - y) / 1000]
+    trust = np.ones(len(near))
+    for _ in range(8):  # people who bend or sit, and bad labels, lose their say
+        weight = np.sqrt(closeness * trust)[:, None]
+        line = np.linalg.lstsq(sides * weight, near[:, 2] * weight[:, 0], rcond=None)[0]
+        error = near[:, 2] - sides @ line
+        spread = 1.4826 * np.median(np.abs(error)) + 1e-6
+        trust = np.clip(1 - (error / spread / 4.7) ** 2, 0, None) ** 2
+    return float(np.clip(line[0], near[:, 2].min(), near[:, 2].max()))
 
 
 def back_and_forth(n: int) -> list[int]:
@@ -151,6 +176,16 @@ def cut(clip: str, start: int, boxes: list, segmenter) -> list[dict] | None:
     return [{"image": c, "mask": main_piece(m), "corner": a} for c, m, a in zip(crops, masks, areas)]
 
 
+def sole_gap(pieces: list[dict], boxes: list) -> float:
+    """How far a person's label reaches below their soles, as a share of its height.
+
+    Labels are drawn a little loose, some more than others.
+    """
+    found = [(p["corner"][1] + np.nonzero(p["mask"].any(1))[0][-1] + 1, b)
+             for p, b in zip(pieces, boxes) if p["mask"].any()]  # an unscored frame can be empty
+    return float(np.median([(b[3] - y) / (b[3] - b[1]) for y, b in found]))
+
+
 def target_heights(camera: str, heights: Heights) -> dict[str, float]:
     """Typical height in pixels at the places where each usable zone's real people stand."""
     rows = real_rows(camera)
@@ -196,6 +231,7 @@ def prepare_donors(camera: str, segmenter) -> dict:
             f"{k}{i}": p[k] for i, p in enumerate(pieces) for k in ("image", "mask", "corner")
         })
         item["boxes"] = [item["stretch"][i] for i in item["order"]]
+        item["gap"] = sole_gap(pieces, item["stretch"])
         kept.append(item)
         kept_suits.append(fits)
     (folder / "donors.json").write_text(json.dumps(kept))
@@ -277,6 +313,7 @@ def plan(camera: str) -> tuple[list[dict], dict]:
     lengths = json.loads((cfg.DATA / "footage.json").read_text())
     sizes = [d["boxes"][MIDDLE][3] - d["boxes"][MIDDLE][1] for d in donors]
     normal = [heights.at(*foot(d["boxes"][MIDDLE])) for d in donors]
+    usual = float(np.median([d["gap"] for d in donors]))  # real labels here end this far below soles
     out, notes, used = [], {}, set()
     for zone in usable_zones(camera):
         spots = {}
@@ -306,6 +343,10 @@ def plan(camera: str) -> tuple[list[dict], dict]:
             if any(is_cut_off(path[i], frame_h) or zone_of(*foot(path[i]), frame_h) != tuple(
                     map(int, zone.split(","))) for i in SCORE_AT):
                 continue
+            soles = [(foot(path[i])[0], path[i][3] - usual * (path[i][3] - path[i][1]))
+                     for i in SCORE_AT]
+            if not all(can_stand(camera, *s) for s in soles):
+                continue
             clip = clips[rng.integers(len(clips))]
             start = int(rng.integers(lengths[clip]["frames"] // video.GOP - 1)) * video.GOP
             if (clip, start) in used or not is_empty(clip, start, path):
@@ -317,6 +358,7 @@ def plan(camera: str) -> tuple[list[dict], dict]:
             out.append({"kind": "synthetic", "camera": camera, "zone": zone, "clip": clip,
                         "start": start, "donor": donors[pick]["donor"],
                         "file": donors[pick]["file"], "x": x, "y": y, "scale": scale,
+                        "lower": (donors[pick]["gap"] - usual) * sizes[pick] * scale,
                         "unit": f"{camera}/{zone}/{made:02}", "donor_height": sizes[pick]})
         mine = [p for p in out if p["zone"] == zone]
         notes[zone] = {"placements": made, "donors": len({p["donor"] for p in mine})}
@@ -393,7 +435,10 @@ def synthesise(placement: dict) -> tuple[list[dict], list[np.ndarray]]:
     gain = light_gain(_light(p["clip"], path[MIDDLE]), _light(donor["clip"], donor["boxes"][MIDDLE]))
     images, boxes = video.window_at(p["clip"], p["start"]), {}
     for i, piece in enumerate(pieces):
-        images[i], boxes[i] = blend(images[i], piece, foot(donor["boxes"][i]), *foot(path[i]),
+        # Puts the soles where real soles are, however loosely this donor's own label was drawn.
+        fx, fy = foot(donor["boxes"][i])
+        anchor = (fx, fy - p["lower"] / p["scale"])
+        images[i], boxes[i] = blend(images[i], piece, anchor, *foot(path[i]),
                                     p["scale"], gain, bases)
     keep = [i for i in SCORE_AT if boxes[i]]
     rows = [{k: p[k] for k in ("kind", "camera", "zone", "clip", "unit", "donor")}
