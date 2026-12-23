@@ -14,7 +14,6 @@ from .footage import BACKGROUND
 
 PLANS = cfg.DATA / "plans"
 FROZEN = cfg.ROOT / "frozen.json"
-DONOR_LIST = cfg.ROOT / "donors.json"
 SCORED = ("real", "reencoded", "synthetic", "placebo", "identity")
 
 
@@ -32,19 +31,9 @@ def cut_people(names) -> None:
         controls.cut_identity(camera, tool)
 
 
-def list_donors(split: str) -> None:
-    """Writes who is pasted on each camera to a small file that git keeps; the pictures stay in data/."""
-    known = json.loads(DONOR_LIST.read_text()) if DONOR_LIST.exists() else {}
-    for camera in cameras(split):
-        chosen = json.loads((composite.DONORS / camera / "donors.json").read_text())
-        known[camera] = {d["file"]: d["donor"] for d in chosen}
-    DONOR_LIST.write_text(json.dumps(known, indent=1, sort_keys=True) + "\n")
-
-
 def make_plan(split: str) -> None:
     from concurrent.futures import ProcessPoolExecutor
 
-    list_donors(split)
     PLANS.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(4) as pool:
         placed = list(pool.map(composite.plan, cameras(split)))

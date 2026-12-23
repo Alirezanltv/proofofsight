@@ -45,15 +45,19 @@ def test_nearest_object_wins_where_two_overlap(marks):
     assert not objects.hides(np.array([300]), 300).any()
 
 
+DOOR = "2018-03-05.10-00-00.10-05-00.school.G420"
+
+
 def test_nobody_is_placed_on_a_closed_door(monkeypatch, tmp_path):
     marks = {"G420": [{"name": "door", "outline": [[100, 0], [200, 0], [200, 300], [100, 300]],
-                       "base": 0, "no_standing": True}]}
+                       "base": 0, "no_standing": True, "clips": [DOOR]}]}
     path = tmp_path / "objects.json"
     path.write_text(json.dumps(marks))
     monkeypatch.setattr(objects, "FILE", path)
     objects._walls.cache_clear()
     objects.base_map.cache_clear()
-    assert not objects.can_stand("G420", 150, 290) and objects.can_stand("G420", 150, 310)
+    assert not objects.can_stand(DOOR, 150, 290) and objects.can_stand(DOOR, 150, 310)
+    assert objects.can_stand(DOOR.replace("10-00-00", "11-00-00"), 150, 290)  # the camera had moved
     assert not objects.base_map("2018-03-11.11-00-00.11-05-00.school.G420").any()
     objects._walls.cache_clear()
     objects.base_map.cache_clear()
@@ -76,3 +80,18 @@ def test_a_bar_counts_if_two_clips_show_it(marks, monkeypatch):
     marks([{"name": "railing", "outline": outline, "base": 900, "bars": True}])
     assert np.flatnonzero(objects.base_map(CLIP)[50]).tolist() == [10]
     assert np.flatnonzero(objects.base_map("b.G419")[50]).tolist() == [10, 20]
+
+
+def test_nobody_is_pasted_over_a_person_who_never_leaves(monkeypatch, tmp_path):
+    seated = {"name": "seated person", "outline": [[100, 100], [150, 100], [150, 200], [100, 200]],
+              "base": 0, "occupied": True, "clips": [CLIP]}
+    path = tmp_path / "objects.json"
+    path.write_text(json.dumps({"G419": [seated]}))
+    monkeypatch.setattr(objects, "FILE", path)
+    objects._staying.cache_clear()
+    objects.base_map.cache_clear()
+    assert objects.occupied(CLIP, (120, 80, 180, 220)) and not objects.occupied(CLIP, (300, 80, 360, 220))
+    assert not objects.occupied(CLIP.replace("10-00-00", "11-00-00"), (120, 80, 180, 220))
+    assert not objects.base_map(CLIP).any()
+    objects._staying.cache_clear()
+    objects.base_map.cache_clear()

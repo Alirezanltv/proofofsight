@@ -45,7 +45,7 @@ def base_map(clip: str) -> np.ndarray:
     marks = json.loads(FILE.read_text())[camera]
     bases = np.zeros((height, cfg.WIDTH), np.int32)
     for mark in marks:
-        if clip not in mark.get("clips", [clip]) or mark.get("no_standing"):
+        if clip not in mark.get("clips", [clip]) or mark.get("no_standing") or mark.get("occupied"):
             continue
         region = np.zeros(bases.shape, np.uint8)
         cv2.fillPoly(region, [np.array(mark["outline"], np.int32)], 1)
@@ -69,11 +69,30 @@ def hidden_share(clip: str, box) -> float:
 
 
 @functools.lru_cache(maxsize=None)
-def _walls(camera: str) -> tuple:
-    marks = json.loads(FILE.read_text())[camera]
-    return tuple(np.array(m["outline"], np.float32) for m in marks if m.get("no_standing"))
+def _staying(clip: str) -> np.ndarray:
+    """Pixels of real people who stay put for most of a clip, so that its background shows them."""
+    camera = camera_of(clip)
+    there = np.zeros((cfg.frame_height(camera), cfg.WIDTH), np.uint8)
+    for mark in json.loads(FILE.read_text())[camera]:
+        if mark.get("occupied") and clip in mark.get("clips", [clip]):
+            cv2.fillPoly(there, [np.array(mark["outline"], np.int32)], 1)
+    return there
 
 
-def can_stand(camera: str, x: float, y: float) -> bool:
+def occupied(clip: str, box) -> bool:
+    """Would someone with this box cover a real person who never leaves?"""
+    x1, y1, x2, y2 = (int(round(v)) for v in box)
+    part = _staying(clip)[max(0, y1) : max(0, y2), max(0, x1) : max(0, x2)]
+    return bool(part.size and part.mean() > 0.05)
+
+
+@functools.lru_cache(maxsize=None)
+def _walls(clip: str) -> tuple:
+    marks = json.loads(FILE.read_text())[camera_of(clip)]
+    return tuple(np.array(m["outline"], np.float32) for m in marks
+                 if m.get("no_standing") and clip in m.get("clips", [clip]))
+
+
+def can_stand(clip: str, x: float, y: float) -> bool:
     """False on closed doors and walls. Real labels fall there when a door was open."""
-    return all(cv2.pointPolygonTest(w, (float(x), float(y)), False) < 0 for w in _walls(camera))
+    return all(cv2.pointPolygonTest(w, (float(x), float(y)), False) < 0 for w in _walls(clip))

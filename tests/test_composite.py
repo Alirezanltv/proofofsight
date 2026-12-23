@@ -15,6 +15,8 @@ from proofofsight.composite import (
     moved_path,
     next_donor,
     sole_gap,
+    soles,
+    stands,
 )
 
 
@@ -148,7 +150,7 @@ def test_short_stretches_play_back_and_forth_without_jumps(n):
 def test_a_donor_who_leaves_the_zone_does_not_use_up_the_attempts(tmp_path, monkeypatch):
     """Zone 2,1 is 320 px wide; donor 0 walks 900 px and can never stay inside it."""
     steps = [900, 0, 0, 0, 0, 0]
-    donors = [{"donor": f"d{n}", "file": str(n), "gap": 0.02,
+    donors = [{"donor": f"d{n}", "file": str(n), "gap": 0.02, "soles": [(520, 398)] * 60,
                "boxes": [(500 + s * i / 60, 300, 540 + s * i / 60, 400) for i in range(60)]}
               for n, s in enumerate(steps)]
     (tmp_path / "donors" / "G420").mkdir(parents=True)
@@ -161,7 +163,7 @@ def test_a_donor_who_leaves_the_zone_does_not_use_up_the_attempts(tmp_path, monk
 
     for name, value in {
         "DONORS": tmp_path / "donors", "Heights": Flat, "usable_zones": lambda c: {"2,1": {}},
-        "real_rows": lambda c: [{"zone": "2,1", "unit": "a", "box": (780, 200, 820, 300)}],
+        "real_rows": lambda c: [{"zone": "2,1", "unit": "a", "clip": "c", "box": (780, 200, 820, 300)}],
         "clips_of": lambda c, role: ["c"], "can_stand": lambda *a: True, "is_empty": lambda *a: True,
     }.items():
         monkeypatch.setattr(composite, name, value)
@@ -196,10 +198,22 @@ def test_height_ignores_people_who_bend_and_stays_within_real_heights():
 
 def test_sole_gap_is_the_loose_part_of_a_label_below_the_feet():
     piece, (x, y) = person()
-    assert sole_gap([piece] * 3, [(x - 20, y - 100, x + 20, y)] * 3) == 0
-    assert sole_gap([piece] * 3, [(x - 20, y - 95, x + 20, y + 5)] * 3) == pytest.approx(0.05)
+    found = soles([piece] * 3)
+    assert found == [(x - 0.5, y)] * 3
+    assert sole_gap(found, [(x - 20, y - 100, x + 20, y)] * 3) == 0
+    assert sole_gap(found, [(x - 20, y - 95, x + 20, y + 5)] * 3) == pytest.approx(0.05)
     empty = piece | {"mask": np.zeros_like(piece["mask"])}
-    assert sole_gap([piece, empty, piece], [(x - 20, y - 100, x + 20, y)] * 3) == 0
+    found = soles([piece, empty, piece])
+    assert found[1] is None and sole_gap(found, [(x - 20, y - 100, x + 20, y)] * 3) == 0
+
+
+def test_someone_who_bends_down_in_a_scored_frame_is_not_a_donor():
+    class Usual:
+        def at(self, x, y): return 100
+
+    upright, bent = (0, 0, 40, 95), (0, 30, 60, 95)
+    assert stands({"boxes": [upright] * 60}, Usual())
+    assert not stands({"boxes": [upright] * 45 + [bent] * 15}, Usual())
 
 
 def one_zone(tmp_path, monkeypatch, donors, heights, can_stand):
@@ -213,7 +227,7 @@ def one_zone(tmp_path, monkeypatch, donors, heights, can_stand):
 
     for name, value in {
         "DONORS": tmp_path / "donors", "Heights": Known, "usable_zones": lambda c: {"2,1": {}},
-        "real_rows": lambda c: [{"zone": "2,1", "unit": "a", "box": (780, 300, 820, 350)}],
+        "real_rows": lambda c: [{"zone": "2,1", "unit": "a", "clip": "c", "box": (780, 300, 820, 350)}],
         "clips_of": lambda c, role: ["c"], "can_stand": can_stand, "is_empty": lambda *a: True,
     }.items():
         monkeypatch.setattr(composite, name, value)
@@ -223,7 +237,8 @@ def one_zone(tmp_path, monkeypatch, donors, heights, can_stand):
 
 def test_size_and_soles_follow_real_labels(tmp_path, monkeypatch):
     # Filmed at the same spot, where people are usually 200 tall: one is 200, one 200, one 260.
-    donors = [{"donor": f"d{n}", "file": str(n), "gap": gap, "boxes": [(500, top, 540, 600)] * 60}
+    donors = [{"donor": f"d{n}", "file": str(n), "gap": gap, "boxes": [(500, top, 540, 600)] * 60,
+               "soles": [(520, 600 - gap * (600 - top))] * 60}
               for n, (gap, top) in enumerate([(0.02, 400), (0.02, 400), (0.06, 340)])]
     out, _ = one_zone(tmp_path, monkeypatch, donors, lambda y: y / 3.0, lambda *a: True)
     assert {round(p["scale"] * p["donor_height"], 3) for p in out} == {round(350 / 3, 3)}
@@ -232,7 +247,16 @@ def test_size_and_soles_follow_real_labels(tmp_path, monkeypatch):
 
 
 def test_nobody_is_placed_with_their_soles_on_a_closed_door(tmp_path, monkeypatch):
-    donors = [{"donor": "d", "file": "0", "gap": 0.04, "boxes": [(500, 400, 540, 600)] * 60}]
-    door = lambda camera, x, y: y > 347  # the label ends at 350, the soles at about 345
+    donors = [{"donor": "d", "file": "0", "gap": 0.04, "boxes": [(500, 400, 540, 600)] * 60,
+               "soles": [(520, 592)] * 60}]
+    door = lambda clip, x, y: y > 347  # the label ends at 350, the soles at about 345
     out, notes = one_zone(tmp_path, monkeypatch, donors, lambda y: y / 3.0, door)
     assert out == [] and notes["2,1"]["placements"] == 0
+
+
+def test_listed_people_are_cut_from_exactly_the_judged_frames(monkeypatch):
+    tracks = [walker(), walker(500, n=200)]
+    monkeypatch.setattr(composite.manifest, "load_tracks", lambda clip: tracks)
+    found = composite.listed_windows({"00": {"donor": "clip#1", "start": 70, "frames": 45}})
+    assert found[0]["start"] == 70 and found[0]["clip"] == "clip"
+    assert found[0]["stretch"] == [tracks[1]["boxes"][70 + i] for i in range(45)]

@@ -14,13 +14,14 @@ from . import config as cfg
 from . import manifest, video
 from .footage import BACKGROUND
 from .labels import camera_of
-from .objects import base_map, can_stand, hidden_share, hides
+from .objects import base_map, can_stand, hidden_share, hides, occupied
 from .trials import clips_of, real_rows, usable_zones
 from .zones import foot, is_cut_off, zone_of
 
 DONORS = cfg.DATA / "donors"
 ACTIVITY = cfg.DATA / "activity"
 REJECTED = cfg.ROOT / "rejected_donors.json"
+LISTED = cfg.ROOT / "donors.json"
 PLACEMENTS = 30
 ATTEMPTS = 1000  # per placement; busy zones are rarely empty
 TURN = 20  # failed spots before a donor loses this turn
@@ -28,13 +29,16 @@ DONORS_PER_ZONE = 15
 SCORE_AT = (15, 30, 45)  # frames of a 60-frame window that are scored
 MIDDLE = 30
 ACTIVITY_STEP = 15
+UPRIGHT = 2.2  # label height over width from which someone counts as standing; best of 1.8 to 2.4
+STANDING = 0.8  # a donor's least height, as a share of standing people's height at that place
 
 
 class Heights:
     """Expected labelled height of a person standing at a given spot, from real labels.
 
     On flat ground, height in pixels grows in a straight line with the foot row. So this fits a
-    line through the 50 nearest labelled people, near ones counting most, and reads it at the spot.
+    line through the 50 nearest standing people, near ones counting most, and reads it at the spot.
+    Seated people are left out by the shape of their label; where many sit, they lower the line.
     A plain median of neighbours is wrong where labels are few or all lie to one side.
     """
 
@@ -45,7 +49,8 @@ class Heights:
         for clip in clips_of(camera, "scored") + clips_of(camera, "donor"):
             for track in manifest.load_tracks(clip):
                 good = [b for t in track["keyframes"]
-                        if not is_cut_off(b := track["boxes"][t], cfg.frame_height(camera))]
+                        if not is_cut_off(b := track["boxes"][t], cfg.frame_height(camera))
+                        and b[3] - b[1] >= UPRIGHT * (b[2] - b[0])]
                 if good:
                     points.append((*foot(good[len(good) // 2]), good[len(good) // 2][3] - good[len(good) // 2][1]))
         self.points, self.known = np.array(points, float), {}
@@ -125,6 +130,18 @@ def donor_windows(camera: str) -> list[dict]:
     return [found[i] for i in rng.permutation(len(found)) if found[i]["donor"] not in bad]
 
 
+def listed_windows(listed: dict) -> list[dict]:
+    """The exact stretches that were judged and accepted, whatever has changed in the marks since."""
+    found = []
+    for _, who in sorted(listed.items()):
+        clip, track = who["donor"].split("#")
+        boxes = manifest.load_tracks(clip)[int(track)]["boxes"]
+        found.append({"donor": who["donor"], "clip": clip, "start": who["start"],
+                      "order": back_and_forth(who["frames"]),
+                      "stretch": [boxes[who["start"] + i] for i in range(who["frames"])]})
+    return found
+
+
 def _covered(box, other) -> float:
     w = min(box[2], other[2]) - max(box[0], other[0])
     h = min(box[3], other[3]) - max(box[1], other[1])
@@ -176,14 +193,31 @@ def cut(clip: str, start: int, boxes: list, segmenter) -> list[dict] | None:
     return [{"image": c, "mask": main_piece(m), "corner": a} for c, m, a in zip(crops, masks, areas)]
 
 
-def sole_gap(pieces: list[dict], boxes: list) -> float:
+def soles(pieces: list[dict]) -> list[tuple[float, float] | None]:
+    """The lowest point of each outline: where that frame's lower shoe meets the ground."""
+    out = []
+    for p in pieces:
+        rows = np.nonzero(p["mask"].any(1))[0]
+        if not rows.size:
+            out.append(None)  # an unscored frame can be empty
+            continue
+        across = np.nonzero(p["mask"][max(0, rows[-1] - max(1, rows.size // 50)) :].any(0))[0]
+        out.append((float(p["corner"][0] + across.mean()), float(p["corner"][1] + rows[-1] + 1)))
+    return out
+
+
+def sole_gap(found: list, boxes: list) -> float:
     """How far a person's label reaches below their soles, as a share of its height.
 
     Labels are drawn a little loose, some more than others.
     """
-    found = [(p["corner"][1] + np.nonzero(p["mask"].any(1))[0][-1] + 1, b)
-             for p, b in zip(pieces, boxes) if p["mask"].any()]  # an unscored frame can be empty
-    return float(np.median([(b[3] - y) / (b[3] - b[1]) for y, b in found]))
+    return float(np.median([(b[3] - at[1]) / (b[3] - b[1]) for at, b in zip(found, boxes) if at]))
+
+
+def stands(donor: dict, heights: Heights) -> bool:
+    """Is this person at standing height in all scored frames? A crouching one would be stretched."""
+    return all(b[3] - b[1] >= STANDING * heights.at(*foot(b))
+               for b in (donor["boxes"][i] for i in SCORE_AT))
 
 
 def target_heights(camera: str, heights: Heights) -> dict[str, float]:
@@ -210,17 +244,22 @@ def next_donor(waiting: list[np.ndarray], kept: list[np.ndarray]) -> int | None:
 
 
 def prepare_donors(camera: str, segmenter) -> dict:
-    """Cuts out donors until every zone has enough who are tall enough, and stores them."""
+    """Cuts out the people listed in donors.json and stores them.
+
+    For a camera without a list, looks for people until every zone has enough who are tall enough.
+    Those are candidates: each must be judged by the outline standard before being listed.
+    """
+    listed = json.loads(LISTED.read_text()).get(camera) if LISTED.exists() else None
     folder, heights = DONORS / camera, Heights(camera)
     folder.mkdir(parents=True, exist_ok=True)
     for old in folder.glob("*.npz"):
         old.unlink()
     targets = target_heights(camera, heights)
-    waiting = donor_windows(camera)
+    waiting = listed_windows(listed) if listed else donor_windows(camera)
     suits = [np.array([heights.at(*foot(d["stretch"][d["order"][MIDDLE]])) >= h
                        for h in targets.values()]) for d in waiting]
     kept, kept_suits, tried = [], [], 0
-    while (n := next_donor(suits, kept_suits)) is not None:
+    while (n := (0 if waiting else None) if listed else next_donor(suits, kept_suits)) is not None:
         item, fits = waiting.pop(n), suits.pop(n)
         tried += 1
         pieces = cut(item["clip"], item["start"], item["stretch"], segmenter)
@@ -231,7 +270,8 @@ def prepare_donors(camera: str, segmenter) -> dict:
             f"{k}{i}": p[k] for i, p in enumerate(pieces) for k in ("image", "mask", "corner")
         })
         item["boxes"] = [item["stretch"][i] for i in item["order"]]
-        item["gap"] = sole_gap(pieces, item["stretch"])
+        found = soles(pieces)
+        item["gap"], item["soles"] = sole_gap(found, item["stretch"]), [found[i] for i in item["order"]]
         kept.append(item)
         kept_suits.append(fits)
     (folder / "donors.json").write_text(json.dumps(kept))
@@ -270,6 +310,8 @@ def activity(clip: str) -> np.ndarray:
 
 def is_empty(clip: str, start: int, boxes: list) -> bool:
     """No movement and no labelled person along the whole path during the window."""
+    if any(occupied(clip, boxes[i]) for i in SCORE_AT):
+        return False
     moving = activity(clip)
     for i in range(0, video.GOP + 1, ACTIVITY_STEP):
         n = (start + i) // ACTIVITY_STEP
@@ -304,11 +346,19 @@ def moved_path(donor: dict, x: float, y: float, scale: float) -> list[tuple]:
              (b[2] - fx) * scale + x, (b[3] - fy) * scale + y) for b in donor["boxes"]]
 
 
+def planted(donor: dict, x: float, y: float, scale: float, lower: float) -> list[tuple]:
+    """Where the pasted person's soles touch the ground in the scored frames."""
+    fx, fy = foot(donor["boxes"][MIDDLE])
+    return [((at[0] - fx) * scale + x, (at[1] - fy) * scale + y + lower)
+            for at in (donor["soles"][i] for i in SCORE_AT)]
+
+
 def plan(camera: str) -> tuple[list[dict], dict]:
     """30 placements per usable zone, spread over the zone's suitable donors."""
     rng = np.random.default_rng([cfg.SEED, int(camera[1:])])
-    donors = json.loads((DONORS / camera / "donors.json").read_text())
     heights, rows = Heights(camera), real_rows(camera)
+    donors = [d for d in json.loads((DONORS / camera / "donors.json").read_text())
+              if stands(d, heights)]
     clips, frame_h = clips_of(camera, "scored"), cfg.frame_height(camera)
     lengths = json.loads((cfg.DATA / "footage.json").read_text())
     sizes = [d["boxes"][MIDDLE][3] - d["boxes"][MIDDLE][1] for d in donors]
@@ -317,7 +367,7 @@ def plan(camera: str) -> tuple[list[dict], dict]:
     for zone in usable_zones(camera):
         spots = {}
         for r in rows:
-            if r["zone"] == zone and can_stand(camera, *foot(r["box"])):
+            if r["zone"] == zone and can_stand(r["clip"], *foot(r["box"])):
                 spots.setdefault(r["unit"], []).append(foot(r["box"]))
         spots = list(spots.values())
         made, order, failed = 0, [], {}
@@ -344,11 +394,10 @@ def plan(camera: str) -> tuple[list[dict], dict]:
             if any(is_cut_off(path[i], frame_h) or zone_of(*foot(path[i]), frame_h) != tuple(
                     map(int, zone.split(","))) for i in SCORE_AT):
                 continue
-            soles = [(foot(path[i])[0], path[i][3] - usual * (path[i][3] - path[i][1]))
-                     for i in SCORE_AT]
-            if not all(can_stand(camera, *s) for s in soles):
-                continue
             clip = clips[rng.integers(len(clips))]
+            lower = (donors[pick]["gap"] - usual) * sizes[pick] * scale
+            if not all(can_stand(clip, *at) for at in planted(donors[pick], x, y, scale, lower)):
+                continue
             start = int(rng.integers(lengths[clip]["frames"] // video.GOP - 1)) * video.GOP
             if (clip, start) in used or not is_empty(clip, start, path):
                 continue
@@ -359,7 +408,7 @@ def plan(camera: str) -> tuple[list[dict], dict]:
             out.append({"kind": "synthetic", "camera": camera, "zone": zone, "clip": clip,
                         "start": start, "donor": donors[pick]["donor"],
                         "file": donors[pick]["file"], "x": x, "y": y, "scale": scale,
-                        "lower": (donors[pick]["gap"] - usual) * sizes[pick] * scale,
+                        "lower": lower,
                         "unit": f"{camera}/{zone}/{made:02}", "donor_height": sizes[pick]})
         mine = [p for p in out if p["zone"] == zone]
         notes[zone] = {"placements": made, "donors": len({p["donor"] for p in mine})}
