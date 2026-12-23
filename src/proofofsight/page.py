@@ -74,7 +74,8 @@ def render(n: dict, camera: str) -> str:
     spread = f"{min(loo.values()):.2f} to {max(loo.values()):.2f}" if loo else "not possible with one camera"
     dropped = {k: np.mean(list(v.values())) for k, v in h["share_dropped"].items()}
     where = {"held_out": "held-out", "development": "development"}[n["split"]]
-    apart = f" Without G299 and G330, which film the same hall: {n['without_shared_view']:.2f}." if n["without_shared_view"] is not None else ""
+    apart = "".join(f" Without {', '.join(g.split())}, which film the same area: {v:.2f}."
+                    for g, v in n["without_shared_views"].items())
     lost = ", ".join(n["zones_without_enough_donors"]) or "none"
     return f"""# Do pasted people reveal a camera's blind zones?
 
@@ -110,7 +111,7 @@ Per-zone figures are in [results/{n["split"]}.json](results/{n["split"]}.json).
 - One detector (RT-DETRv2 R18), public daytime footage, {cameras} cameras at one site. This says nothing about live performance or other detectors.
 - Labels cover only people in labelled activities, and count tracks, not individuals. The same actors return.
 - Real people are sometimes hidden by other people; pasted people are placed at empty spots.
-- G299 and G330 film the same hall, so some real people may count in both.
+- G336, G341 and G436 film the same area, partly at the same time, so some real people count in more than one of them. G299 and G330 share a hall, but their scored clips are from different times.
 
 Footage and labels: Multiview Extended Video with Activities (MEVA), mevadata.org, licensed CC-BY-4.0. Rebuild from the clips with `uv run python -m proofofsight.run rebuild`.
 """

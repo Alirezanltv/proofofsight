@@ -33,6 +33,7 @@ def repo(tmp_path, monkeypatch):
     monkeypatch.setattr(cfg, "ROOT", tmp_path)
     monkeypatch.setattr(detect, "PREREGISTRATION", tmp_path / "PREREGISTRATION.md")
     monkeypatch.setattr(detect, "LEDGER", tmp_path / "HELD_OUT_RUN.json")
+    monkeypatch.setattr(detect, "RESULTS", tmp_path / "data")
     return tmp_path, git
 
 
@@ -66,3 +67,30 @@ def test_gate_opens_exactly_once_after_commit(repo):
     (root / "PREREGISTRATION.md").write_text("other rules")
     with pytest.raises(PermissionError, match="changed after"):
         detect.open_rebuild()
+
+
+def test_losing_the_log_does_not_allow_a_second_run(repo):
+    root, git = repo
+    (root / "PREREGISTRATION.md").write_text("rules")
+    git("add", ".")
+    git("commit", "-m", "rules")
+    detect.open_held_out("a")
+    with pytest.raises(PermissionError, match="plan or cutouts"):
+        detect.open_held_out("b")
+    git("add", ".")
+    git("commit", "-m", "log")
+    git("rm", "HELD_OUT_RUN.json")
+    git("commit", "-m", "gone")
+    with pytest.raises(PermissionError, match="log is gone"):
+        detect.open_held_out("a")
+
+
+def test_saved_results_without_a_log_block_the_run(repo):
+    root, git = repo
+    (root / "PREREGISTRATION.md").write_text("rules")
+    git("add", ".")
+    git("commit", "-m", "rules")
+    (root / "data").mkdir()
+    (root / "data" / "real.jsonl").write_text("{}")
+    with pytest.raises(PermissionError, match="log is gone"):
+        detect.open_held_out("a")

@@ -44,6 +44,7 @@ EDGE = 3  # a box this close to the frame edge is treated as cut off
 
 MIN_TRACKS = 20
 MIN_DONORS = 5
+MIN_HELD_OUT_ZONES = 45  # below this the held-out run does not start
 MAX_KEYFRAMES = 5
 IOU_HIT = 0.5
 

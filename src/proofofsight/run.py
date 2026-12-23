@@ -4,6 +4,7 @@ Stages: donors (cut people out), plan (choose places), then the scored stages.
 """
 
 import argparse
+import hashlib
 import json
 import time
 
@@ -43,7 +44,30 @@ def make_plan(split: str) -> None:
     }))
     for camera, (_, notes) in zip(cameras(split), placed):
         print(camera, notes)
+    print(len(settled(split)), "zones have enough donors")
     print(len(placebo), "placebo patches")
+
+
+def settled(split: str) -> list[str]:
+    """Zones that keep pasted people from enough donors. Known before any scoring."""
+    notes = json.loads((PLANS / f"{split}.json").read_text())["notes"]
+    return [f"{c}/{z}" for c, zones in notes.items() for z, n in zones.items()
+            if n["donors"] >= cfg.MIN_DONORS]
+
+
+def check_inputs(split: str) -> str:
+    """Confirms that the plan and the cutouts belong together, and returns their hash."""
+    plan = PLANS / f"{split}.json"
+    rejected, total = set(json.loads(composite.REJECTED.read_text())), hashlib.sha256()
+    donors = {(c, d["file"]): d["donor"] for c in cameras(split)
+              for d in json.loads((composite.DONORS / c / "donors.json").read_text())}
+    for p in json.loads(plan.read_text())["synthetic"]:
+        if donors.get((p["camera"], p["file"])) != p["donor"] or p["donor"] in rejected:
+            raise SystemExit(f"{p['unit']}: the plan does not match the cutouts; plan again")
+    folders = [f for c in cameras(split) for f in (composite.DONORS / c, cfg.DATA / "identity" / c)]
+    for path in [plan, *sorted(p for f in folders for p in f.iterdir())]:
+        total.update(path.name.encode() + hashlib.sha256(path.read_bytes()).digest())
+    return total.hexdigest()
 
 
 def score(split: str, stage: str, detector) -> None:
@@ -70,7 +94,10 @@ def held_out_run() -> None:
     plan = PLANS / "held_out.json"
     if not plan.exists():
         raise SystemExit("run the plan stage for held_out first")
-    ledger = detect.open_held_out()
+    zones = len(settled("held_out"))
+    if zones < cfg.MIN_HELD_OUT_ZONES:
+        raise SystemExit(f"only {zones} usable held-out zones; stop and tell the user")
+    ledger = detect.open_held_out(check_inputs("held_out"))
     tool = detect.Detector(held_out_open=True)
     for stage in SCORED:
         if stage not in ledger["stages"]:

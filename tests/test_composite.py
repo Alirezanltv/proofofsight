@@ -1,6 +1,9 @@
+import json
+
 import numpy as np
 import pytest
 
+from proofofsight import composite
 from proofofsight.composite import (
     back_and_forth,
     blend,
@@ -129,3 +132,28 @@ def test_short_stretches_play_back_and_forth_without_jumps(n):
     order = back_and_forth(n)
     assert len(order) == 60 and set(order) == set(range(n))
     assert all(abs(a - b) == 1 for a, b in zip(order, order[1:]))
+
+
+def test_a_donor_who_leaves_the_zone_does_not_use_up_the_attempts(tmp_path, monkeypatch):
+    """Zone 2,1 is 320 px wide; donor 0 walks 900 px and can never stay inside it."""
+    steps = [900, 0, 0, 0, 0, 0]
+    donors = [{"donor": f"d{n}", "file": str(n),
+               "boxes": [(500 + s * i / 60, 300, 540 + s * i / 60, 400) for i in range(60)]}
+              for n, s in enumerate(steps)]
+    (tmp_path / "donors" / "G420").mkdir(parents=True)
+    (tmp_path / "donors" / "G420" / "donors.json").write_text(json.dumps(donors))
+    (tmp_path / "footage.json").write_text(json.dumps({"c": {"frames": 9000}}))
+
+    class Flat:
+        def __init__(self, camera): pass
+        def at(self, x, y): return 100
+
+    for name, value in {
+        "DONORS": tmp_path / "donors", "Heights": Flat, "usable_zones": lambda c: {"2,1": {}},
+        "real_rows": lambda c: [{"zone": "2,1", "unit": "a", "box": (780, 200, 820, 300)}],
+        "clips_of": lambda c, role: ["c"], "can_stand": lambda *a: True, "is_empty": lambda *a: True,
+    }.items():
+        monkeypatch.setattr(composite, name, value)
+    monkeypatch.setattr(composite.cfg, "DATA", tmp_path)
+    out, notes = composite.plan("G420")
+    assert notes["2,1"] == {"placements": 30, "donors": 5}

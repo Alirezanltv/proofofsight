@@ -131,6 +131,8 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 - **More donor clips.** With 2 donor clips per camera, 7 held-out zones had fewer than 5 people tall enough. `more_donors.py` added 29 donor clips (3.6 GB, about 18 GB in all) by a label-only rule. Scored clips did not change.
 - **Placebo:** person-sized rectangles of scenery from the same camera's donor clips, pasted with the same blending and re-encoding. A patch counts as triggered when a confident person detection overlaps it with IoU 0.5 or more. The same frame of the unedited, re-encoded clip is the comparison.
 - **Identity:** real people in scored clips who pass the donor rules. Each is cut out, replaced by the empty background, and pasted back in place. Agreement is the share of people whose hit or miss matches the unedited, re-encoded clip.
+- **Whole people only.** Every cutout, development and held-out, must show one whole person, standing or walking, with nothing attached. Seated people are rejected because they would float without their seat.
+- **Turns.** Donors take turns within a zone. One who fails at 20 spots, for example by walking out of the zone, loses that turn.
 - **Usable zones are settled before scoring.** A zone whose placements come from fewer than 5 distinct donors is dropped and listed.
 
 ### Compositor changes, each for a visible defect
@@ -141,11 +143,13 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 | Some development cutouts showed a car door, a wall fragment, dark blobs or a cyclist | Cutouts that do not show one whole person are rejected by eye, before any detection, and listed in `rejected_donors.json`. The same is done for held-out donors |
 | Stray specks around a G419 cutout | Only the largest piece of each outline is kept |
 | People standing on closed doors on G420, because real people were labelled through open doors | Closed doors and walls are marked "no standing" (G420, G421). Real people are scored as before |
+| The review before STOP 2 found zones with as few as 5 placements: one donor who walks too far used up every attempt (G420, G341) | Donors take turns, see above. Found and fixed before any synthetic person was scored |
+| Seated people without their seat on held-out G331; none on development cameras | Rejected by eye, see above |
 | G423's table and coats moved between clips | Fixed-object marks now belong to a clip's own layout |
 
 ## Also reported, never part of the verdict
 
-- Pooled correlation with each held-out camera left out in turn, and with G299 and G330 left out together.
+- Pooled correlation with each held-out camera left out in turn, with G299 and G330 left out together, and with G336, G341 and G436 left out together.
 - Distinct donors per camera, and any zone that lacked suitable donors. By label counts none does so far; that can change once masks are checked.
 - Real recall at IoU 0.3, to show the effect of loose labels.
 - Pooled correlation without heavily hidden people: anyone whose full-body box is more than half covered by the fixed-object masks is dropped, real and synthetic alike.
@@ -157,7 +161,7 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 
 ## Safeguards
 
-- The detector refuses held-out clips until PREREGISTRATION.md is committed after your approval. The run is logged with the commit and file hash, and a second run is refused.
+- The detector refuses held-out clips until PREREGISTRATION.md is committed after your approval. The run is logged with the commit and file hash, and a second run is refused. A run that was cut short may finish its missing stages, on the same commit, plan and cutouts only.
 - Before that, held-out footage is used only for label overlays, colour and viewpoint checks, fixed-object marks and donor cutouts, never detection or tuning.
 - Held-out fixed-object masks are finished and committed before the held-out run.
 - `verify` exits non-zero if a number differs, a donor clip is also scored, a held-out camera was used in development, or PREREGISTRATION.md changed after scoring. All four verdicts still exit 0.
@@ -166,11 +170,11 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 
 - `uv run pytest`
 - `uv run python -m proofofsight.verify`, plus tests that break each of its four conditions and confirm it exits non-zero
-- `uv run python -m proofofsight.run` rebuilds the report from the downloaded clips
+- `uv run python -m proofofsight.run rebuild` rebuilds the report from the downloaded clips
 
 ## Known limits
 
-- G299 and G330 film the same area and supply 24 of the 64 held-out zones, so some real people may be counted once in each camera.
+- G336, G341 and G436 film the same area, and some of their scored clips are from the same minutes (2018-03-07 17:30 all three, 2018-03-13 16:15 G336 and G341). Some real people are therefore counted in more than one camera, and the intervals treat them as independent. G299 and G330 also share an area, but none of their scored clips overlap in time.
 - Labels identify tracks, not people. The same actors return in many clips.
 - Fixed-object masks come from background images, so objects that move, such as opening doors and cars that drive off, are only partly covered.
 - Real people are sometimes hidden by other people; pasted people mostly are not. This could weaken the correlation.

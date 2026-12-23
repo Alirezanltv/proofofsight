@@ -12,7 +12,7 @@ from .objects import hidden_share
 
 RESULTS = cfg.ROOT / "results"
 MOSTLY_HIDDEN = 0.5
-SHARED_VIEW = ("G299", "G330")
+SHARED_VIEWS = (("G299", "G330"), ("G336", "G341", "G436"))  # cameras that film the same area
 
 
 def _scores(rows, threshold=cfg.IOU_HIT, name="detections") -> dict:
@@ -120,7 +120,11 @@ def compute(split: str, resamples: int = stats.RESAMPLES) -> dict:
     identity = _pairs(raw["identity"], "identity")
     word, rules = stats.verdict(main, placebo["extra"], identity["agreement"])
     loose = _scores(real, 0.3)
-    apart = [z for z in zones if z.camera not in SHARED_VIEW]
+    apart = {}
+    for group in SHARED_VIEWS:
+        left = [z for z in zones if z.camera not in group]
+        if 1 < len(left) < len(zones):
+            apart[" ".join(group)] = _simple(left)
     donors = defaultdict(set)
     for r in synthetic:
         donors[r["camera"]].add(r["donor"])
@@ -138,7 +142,7 @@ def compute(split: str, resamples: int = stats.RESAMPLES) -> dict:
         "donors_per_camera": {c: len(d) for c, d in sorted(donors.items())},
         "zone_variation_p": stats.zone_variation_p([z.real for z in zones]),
         "ceiling": stats.ceiling([z.real for z in zones]),
-        "without_shared_view": _simple(apart) if len(apart) < len(zones) else None,
+        "without_shared_views": apart,
         "real_recall_iou_0.3": float(np.mean([np.mean(list(loose[k].values())) for k in keep])),
         "real_recall_iou_0.5": float(np.mean([z.real.mean() for z in zones])),
         "reencoded": _reencoded(raw["reencoded"], real, keep),

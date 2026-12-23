@@ -17,6 +17,7 @@ SAVE_ABOVE = 0.05  # raw detections below the threshold are kept for inspection 
 
 PREREGISTRATION = cfg.ROOT / "PREREGISTRATION.md"
 LEDGER = cfg.ROOT / "HELD_OUT_RUN.json"
+RESULTS = cfg.DATA / "raw" / "held_out"
 
 
 def _git(*args: str) -> str:
@@ -29,10 +30,11 @@ def _hash() -> str:
     return hashlib.sha256(PREREGISTRATION.read_bytes()).hexdigest()
 
 
-def open_held_out() -> dict:
+def open_held_out(inputs: str = "") -> dict:
     """Allows the single held-out run, or explains why not. Records it before any scoring.
 
-    A run that was cut short may continue, on exactly the same code, with the stages it lacks.
+    A run that was cut short may continue, on exactly the same code and the same prepared
+    `inputs` (a hash of the plan and cutouts), with the stages it lacks.
     """
     if not PREREGISTRATION.exists() or not _git("ls-files", PREREGISTRATION.name).strip():
         raise PermissionError("PREREGISTRATION.md is not committed")
@@ -45,10 +47,15 @@ def open_held_out() -> dict:
             raise PermissionError("held-out cameras were already scored once")
         if ledger["commit"] != commit or ledger["preregistration_sha256"] != _hash():
             raise PermissionError("the code changed since the interrupted held-out run")
+        if ledger["inputs_sha256"] != inputs:
+            raise PermissionError("the plan or cutouts changed since the interrupted held-out run")
         return ledger
+    if _git("log", "--all", "--oneline", "--", LEDGER.name).strip() or any(RESULTS.glob("*")):
+        raise PermissionError("held-out results exist but their log is gone; not scoring again")
     ledger = {
         "commit": commit,
         "preregistration_sha256": _hash(),
+        "inputs_sha256": inputs,
         "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "stages": [],
     }

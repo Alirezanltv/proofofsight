@@ -15,7 +15,7 @@ from .trials import usable_zones
 
 SPREAD = 2.2  # logit scale; gives quartiles near the development ones (0.12, 0.47, 0.81)
 BETWEEN_CAMERAS = 0.3
-DONORS = 25  # per camera
+DONORS = 16  # per camera, as cut from the held-out cameras
 DONOR_EFFECT = 1.0
 PLACEMENTS = 30
 

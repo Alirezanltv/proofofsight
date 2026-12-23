@@ -22,6 +22,7 @@ DONORS = cfg.DATA / "donors"
 ACTIVITY = cfg.DATA / "activity"
 REJECTED = cfg.ROOT / "rejected_donors.json"
 PLACEMENTS = 30
+TURN = 20  # failed spots before a donor loses this turn
 DONORS_PER_ZONE = 15
 SCORE_AT = (15, 30, 45)  # frames of a 60-frame window that are scored
 MIDDLE = 30
@@ -282,14 +283,14 @@ def plan(camera: str) -> tuple[list[dict], dict]:
             if r["zone"] == zone and can_stand(camera, *foot(r["box"])):
                 spots.setdefault(r["unit"], []).append(foot(r["box"]))
         spots = list(spots.values())
-        made, suitable, order = 0, set(), []
+        made, order, failed = 0, [], {}
         for _ in range(PLACEMENTS * 60 if spots else 0):  # no spots: only closed doors here
             if made == PLACEMENTS:
                 break
             options = spots[rng.integers(len(spots))]
             x, y = options[rng.integers(len(options))]
             if not order:
-                order = list(rng.permutation(len(donors)))
+                order, failed = list(rng.permutation(len(donors))), {}
             wanted = heights.at(x, y)
             # Next donor in the shuffled order who would be shrunk, never enlarged.
             pick = next((d for d in order if wanted / normal[d] <= 1), None)
@@ -297,7 +298,9 @@ def plan(camera: str) -> tuple[list[dict], dict]:
                 order = []
                 continue
             scale = wanted / normal[pick]
-            suitable.add(int(pick))
+            failed[pick] = failed.get(pick, 0) + 1
+            if failed[pick] >= TURN:  # e.g. someone who walks too far to stay inside this zone
+                order.remove(pick)
             path = moved_path(donors[pick], x, y, scale)
             if any(is_cut_off(path[i], frame_h) or zone_of(*foot(path[i]), frame_h) != tuple(
                     map(int, zone.split(","))) for i in SCORE_AT):
@@ -307,7 +310,8 @@ def plan(camera: str) -> tuple[list[dict], dict]:
             if (clip, start) in used or not is_empty(clip, start, path):
                 continue
             used.add((clip, start))
-            order.remove(pick)
+            if pick in order:
+                order.remove(pick)
             made += 1
             out.append({"kind": "synthetic", "camera": camera, "zone": zone, "clip": clip,
                         "start": start, "donor": donors[pick]["donor"],
@@ -377,6 +381,8 @@ def synthesise(placement: dict) -> tuple[list[dict], list[np.ndarray]]:
     p, camera = placement, placement["camera"]
     donor = next(d for d in json.loads((DONORS / camera / "donors.json").read_text())
                  if d["file"] == p["file"])
+    if donor["donor"] != p["donor"]:
+        raise ValueError(f"{p['unit']}: the donors were cut again after this plan was made")
     pieces, bases = load_donor(camera, donor), base_map(p["clip"])
     path = moved_path(donor, p["x"], p["y"], p["scale"])
     gain = light_gain(_light(p["clip"], path[MIDDLE]), _light(donor["clip"], donor["boxes"][MIDDLE]))
