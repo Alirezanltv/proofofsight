@@ -27,6 +27,16 @@ def _bars(image: np.ndarray, region: np.ndarray) -> np.ndarray:
     return cv2.dilate(upright, np.ones((3, 3), np.uint8)).astype(bool) & region
 
 
+def _railing(mark: dict, clip: str, region: np.ndarray) -> np.ndarray:
+    """Bars found in this clip, or, where `bars` lists clips, bars found in at least two of them.
+
+    The railing never moves, but light changes which bars stand out in a single clip.
+    """
+    clips = [clip] if mark["bars"] is True else mark["bars"]
+    found = [_bars(cv2.imread(str(BACKGROUND / f"{c}.png")), region) for c in clips]
+    return np.sum(found, axis=0) >= min(2, len(clips))
+
+
 @functools.lru_cache(maxsize=4)
 def base_map(clip: str) -> np.ndarray:
     """For each pixel, the base row of the nearest fixed object covering it (0 where none)."""
@@ -41,7 +51,7 @@ def base_map(clip: str) -> np.ndarray:
         cv2.fillPoly(region, [np.array(mark["outline"], np.int32)], 1)
         region = region.astype(bool)
         if mark.get("bars"):
-            region = _bars(cv2.imread(str(BACKGROUND / f"{clip}.png")), region)
+            region = _railing(mark, clip, region)
         bases = np.where(region, np.maximum(bases, mark["base"]), bases)
     return bases
 

@@ -59,3 +59,17 @@ def test_blur_and_darkening_are_the_fixed_ones():
     image = scenery()
     assert np.allclose(controls.darkened(image), image * 0.35, atol=0.51)
     assert (controls.blurred(image) == cv2.GaussianBlur(image, (0, 0), 2.0)).all()
+
+
+def test_a_person_gives_two_windows_at_most_and_never_close_together(monkeypatch, tmp_path):
+    monkeypatch.setattr(controls.cfg, "DATA", tmp_path)
+    (tmp_path / "footage.json").write_text('{"c": {"frames": 2000}}')
+    track = {"boxes": {f: [100, 100, 130, 200] for f in range(1500)}}
+    monkeypatch.setattr(controls, "clips_of", lambda camera, role: ["c"])
+    monkeypatch.setattr(controls.manifest, "load_tracks", lambda clip: [track])
+    monkeypatch.setattr(controls, "usable_zones", lambda camera: ["0,0"])
+    monkeypatch.setattr(controls, "zone_of", lambda x, y, h: (0, 0))
+    monkeypatch.setattr(controls, "clean", lambda *a: True)
+    held = sorted(p["start"] for p in controls.identity_choices("G330"))
+    assert len(held) == 2 and held[1] - held[0] >= controls.APART
+    assert len(controls.identity_choices("G424")) == 1

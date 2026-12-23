@@ -149,6 +149,45 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 | Seated people without their seat on held-out G331; none on development cameras | Rejected by eye, see above |
 | G423's table and coats moved between clips | Fixed-object marks now belong to a clip's own layout |
 
+### Second mask pass, after the development results were seen
+
+You asked me to explain two G424 zones (2,1 and 5,1) and to fix only visible defects or wrong masks. The pasting showed no defect. The masks had gaps, so they were redone. This came **after** the development correlation was known, so both development results are kept: `results/development_before_mask_fix.json` and `results/development.json`. Every gap found was fixed, whichever way it moved the numbers.
+
+It took three rounds. In the first I looked at every camera in overview but zoomed in only where I suspected a gap, which is not one standard. In the second I looked at all 96 zones with enough real tracks (32 development, 64 held-out) up close, in every scored clip, under this standard:
+
+- Mark every fixed object about 3 pixels wide or more that can stand in front of someone whose feet were labelled in that camera, in each clip where it stands.
+- Its base is its lowest visible row. For something that hangs, such as a basketball hoop, the base is the front of the bleachers behind it.
+- Read marks from background images only. People, moving cars and their ghosts are not marked.
+- Doorways: only the fixed frame is marked, never a door that swings open. The frame's base is set at the back of the threshold, so that someone in the doorway counts as in front of it.
+- Rows of chairs (G299, G330): the feet of most chairs are out of sight, so a visible bit of chair gets a base 0.7 of a chair height below it, but never below the front row's feet.
+- Railing bars (G419, G420) are found by a filter, and light hid different bars in different clips. A bar now counts if at least two scored clips show it.
+
+In the third, a fresh reviewer viewed all 96 zones, zoomed in on parts of 13 cameras (not G331), and found errors in the second: chair bases too high in G299 and G330, the G336 shelter drawn as a solid block, doors marked in G341 and G421, and smaller ones in six cameras. All were fixed, and the reviewer confirmed the fixes.
+
+Counts are against the masks of the first development result. An object can have several outlines, and a field of chairs counts once.
+
+| Camera | Outlines added or redrawn | Outlines removed or replaced | Zones where someone's hidden share changed | What |
+|---|---|---|---|---|
+| G419 | 3 | 2 | 5 of 6: 2,2; 3,2; 3,3; 4,2; 4,3 | Railing bars found in all light; the doors' fixed centre post |
+| G420 | 6 | 1 | 4 of 6: 1,3; 2,2; 3,2; 4,2 | Door frames and the wall beside the door; railing bars |
+| G423 | 8 | 3 | 5 of 6: 2,1; 2,2; 2,3; 3,2; 3,3 | Bins, coats on chairs and boxes, per clip; coats that were drawn in the wrong place |
+| G424 | 31 | 0 | 3 of 6: 4,0; 5,0; 5,1 | Lamp posts, bus shelter with planters, parked cars, traffic cones, bench |
+| G340 | 18 | 0 | 2 of 2: 2,0; 3,0 | Two shelters, signs, tree trunks, a parked car |
+| G328 | 29 | 6 | 4 of 6: 2,2; 3,2; 4,2; 4,3 | Bus shelter, lamp post, sign, tree, picnic table; parked cars that were missing or drawn in part |
+| G299 | 23 | 1 | 7 of 10: 1,1; 2,1; 3,1; 4,1; 4,2; 5,1; 5,2 | Chair rows given the right base; tables, carts, hoop, rack, bins |
+| G330 | 31 | 13 | 12 of 14: 0,1; 0,2; 1,1; 1,2; 2,1; 2,2; 3,1; 3,2; 4,1; 4,2; 5,1; 5,2 | Chair rows given the right base; tables, hoop, speakers, bins; three marks that were not chairs removed |
+| G336 | 20 | 2 | 3 of 8: 2,1; 3,1; 4,1 | Shelter redrawn as roof, posts and panels instead of a block; lamp post, cones, bins, a car |
+| G341 | 11 | 2 | 4 of 4: 3,1; 3,2; 4,1; 5,0 | Benches, bins, tree and column edges; the double door opened |
+| G436 | 43 | 6 | 8 of 9: 0,0; 0,1; 1,0; 1,1; 2,0; 3,0; 4,0; 5,0 | Lamp posts redrawn for each day; saplings, fence, tree trunks, shrubs, cones; a ghost car removed |
+| G421 | 35 | 0 | 8 of 9: 0,1; 1,1; 1,2; 1,3; 2,1; 2,2; 3,1; 4,1 | Sofas, tables, counters, door frames, coats and bags |
+| G331 | 5 | 1 | 1 of 5: 1,1 | One chair redrawn, because a seated person was included |
+| G638 | 6 | 2 | 1 of 5: 5,2 | Dark faces of the steel tower, one edge that covered paving, the left face of a wall |
+
+Donor clips keep their old marks, because their cutouts were already chosen and checked. Placements do not depend on these marks, so no zone or placement changed.
+
+- **Identity on held-out cameras:** everyone whom the labels allow, at up to 2 moments per person at least 5 seconds apart, instead of 10 people per zone. This was your request for at least 500 pastes: with 171, chance alone could push a good result below 95%. One moment per person gives 473.
+- **Freeze:** `run freeze` writes `frozen.json` with the zones and a hash of each prepared input, including label tracks and background images. The held-out run stops if anything differs from it, or if PREREGISTRATION.md does not record the same hashes.
+
 ## Also reported, never part of the verdict
 
 - Pooled correlation with each held-out camera left out in turn, with G299 and G330 left out together, and with G336, G341 and G436 left out together.
@@ -156,6 +195,8 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 - Real recall at IoU 0.3, to show the effect of loose labels.
 - Pooled correlation without heavily hidden people: anyone whose full-body box is more than half covered by the fixed-object masks is dropped, real and synthetic alike.
 - The share of people dropped this way in each zone, for real and synthetic separately.
+- The average gap between pasted and real recall over zones, and the "false reassurance" zones: pasted recall at least 60% and real recall at most 30%.
+- Pasted and real recall when both count only people who were alone, unhidden and upright.
 - The three intervals re-centred on the measured values. Simulations showed that the percentile intervals miss low when the true correlation is high (pooled coverage 0.89 at 0.68, 0.77 at 0.78, 0.30 at 0.89; within cameras lower still).
 
 ## Files
@@ -180,7 +221,7 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 - G336, G341 and G436 film the same area, and some of their scored clips are from the same minutes (2018-03-07 17:30 all three, 2018-03-13 16:15 G336 and G341). Some real people are therefore counted in more than one camera, and the intervals treat them as independent. G299 and G330 also share an area, but none of their scored clips overlap in time.
 - Labels identify tracks, not people. The same actors return in many clips.
 - Fixed-object masks come from background images, so objects that move, such as opening doors and cars that drive off, are only partly covered.
-- Real people are sometimes hidden by other people; pasted people mostly are not. This could weaken the correlation.
+- **The gap between pasted and real recall is unexplained.** Pasted people stand where and when it is empty. Real people also bend, sit, stand in groups and hide behind each other. But counting only people who were alone, unhidden and upright (box at least 1.8 times as tall as wide) on both sides does not shrink the gap on development cameras, so these differences do not account for it. The report gives both figures. The cause is not known.
 - Viewpoint checks used up to 10 sampled clips per camera. Step 3 checks every chosen clip.
 - The result covers these cameras, public footage and one detector. It does not show live performance.
 

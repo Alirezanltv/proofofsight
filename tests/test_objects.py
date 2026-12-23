@@ -57,3 +57,22 @@ def test_nobody_is_placed_on_a_closed_door(monkeypatch, tmp_path):
     assert not objects.base_map("2018-03-11.11-00-00.11-05-00.school.G420").any()
     objects._walls.cache_clear()
     objects.base_map.cache_clear()
+
+
+def test_a_bar_counts_if_two_clips_show_it(marks, monkeypatch):
+    clips = [CLIP, "b.G419", "c.G419"]
+    seen = {CLIP: [10], "b.G419": [10, 20], "c.G419": [30]}  # columns with a bar, per clip
+
+    def bars(image, region):
+        found = np.zeros(region.shape, bool)
+        found[:, image] = True
+        return found & region
+
+    monkeypatch.setattr(objects, "_bars", bars)
+    monkeypatch.setattr(objects.cv2, "imread", lambda path: seen[path.split("/")[-1][:-4]])
+    outline = [[0, 0], [99, 0], [99, 99], [0, 99]]
+    marks([{"name": "railing", "outline": outline, "base": 900, "bars": clips, "clips": clips}])
+    assert np.flatnonzero(objects.base_map(CLIP)[50]).tolist() == [10]
+    marks([{"name": "railing", "outline": outline, "base": 900, "bars": True}])
+    assert np.flatnonzero(objects.base_map(CLIP)[50]).tolist() == [10]
+    assert np.flatnonzero(objects.base_map("b.G419")[50]).tolist() == [10, 20]

@@ -47,6 +47,7 @@ def world(monkeypatch, tmp_path):
 
     plan = {"cameras": {DEV: cam(DEV, "development"), HELD: cam(HELD, "held_out")}}
     monkeypatch.setattr(manifest, "load", lambda: plan)
+    monkeypatch.setattr(manifest, "load_tracks", lambda clip: [])
     monkeypatch.setattr(trials, "RAW", tmp_path / "raw")
     monkeypatch.setattr(report, "RESULTS", tmp_path / "results")
     monkeypatch.setattr(stats, "RESAMPLES", 200)

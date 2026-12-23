@@ -8,10 +8,13 @@ import numpy as np
 
 from . import config as cfg
 from . import manifest, stats, trials
+from .composite import _covered
 from .objects import hidden_share
 
 RESULTS = cfg.ROOT / "results"
 MOSTLY_HIDDEN = 0.5
+FALSE_REASSURANCE = (0.6, 0.3)  # pasted recall at least, real recall at most
+UPRIGHT = 1.8  # box height over width
 SHARED_VIEWS = (("G299", "G330"), ("G336", "G341", "G436"))  # cameras that film the same area
 
 
@@ -76,7 +79,8 @@ def _pairs(rows, kind: str) -> dict:
     hits = {(r["kind"], r["unit"], r["clip"], r["frame"]): r["hit"] for r in trials.with_hits(rows)}
     pairs = [(v, hits["unedited", *k[1:]]) for k, v in hits.items() if k[0] == kind]
     a, b = np.array(pairs, float).T
-    return {"count": len(pairs), "edited_rate": float(a.mean()), "unedited_rate": float(b.mean()),
+    people = len({k[1] for k in hits if k[0] == kind})
+    return {"count": len(pairs), "units": people, "edited_rate": float(a.mean()), "unedited_rate": float(b.mean()),
             "extra": float(a.mean() - b.mean()), "agreement": float((a == b).mean())}
 
 
@@ -105,6 +109,38 @@ def _reencoded(rows, real, keep) -> dict:
     first = np.array([original[r["unit"], r["frame"]] for r in rows], float)
     return {"people": len(rows), "original_recall": float(first.mean()),
             "reencoded_recall": float(copy.mean()), "agreement": float((copy == first).mean())}
+
+
+def _reassurance(zones) -> dict:
+    """How much higher pasted recall is, and the zones where it would hide a real problem."""
+    pasted, real = (np.array([getattr(z, n).mean() for z in zones]) for n in ("synthetic", "real"))
+    high, low = FALSE_REASSURANCE
+    found = [z for z, p, r in zip(zones, pasted, real) if p >= high - 1e-9 and r <= low + 1e-9]
+    return {"average_gap": float((pasted - real).mean()),
+            "false_reassurance": ["/".join((z.camera, z.zone)) for z in found]}
+
+
+def _simple_case(row, tracks) -> bool:
+    """Is this person, real or pasted, alone, unhidden and upright in this frame?"""
+    x1, y1, x2, y2 = row["box"]
+    if y2 - y1 < UPRIGHT * (x2 - x1) or hidden_share(row["clip"], row["box"]) > 0.05:
+        return False
+    others = (t["boxes"].get(row["frame"]) for n, t in enumerate(tracks) if f"{row['clip']}#{n}" != row["unit"])
+    return not any(o and _covered(row["box"], o) > 0.1 for o in others)
+
+
+def _gap_check(real, synthetic, keep) -> dict:
+    """How much of the gap is left when both sides count only people alone, unhidden and upright."""
+    tracks = {c: manifest.load_tracks(c) for c in {r["clip"] for r in real + synthetic}}
+    out, scores = {}, {}
+    for name, rows in (("real", real), ("pasted", synthetic)):
+        rows = sorted(rows, key=lambda r: r["clip"])
+        scores[name] = _scores(rows)
+        scores[f"{name}_simple"] = _scores([r for r in rows if _simple_case(r, tracks[r["clip"]])])
+    zones = [k for k in sorted(keep) if all(len(s.get(k, {})) >= 5 for s in scores.values())]
+    for name, s in scores.items():
+        out[name] = float(np.mean([np.mean(list(s[k].values())) for k in zones])) if zones else 0.0
+    return out | {"zones": len(zones)}
 
 
 def compute(split: str, resamples: int = stats.RESAMPLES) -> dict:
@@ -138,6 +174,8 @@ def compute(split: str, resamples: int = stats.RESAMPLES) -> dict:
         "zones": [{"camera": z.camera, "zone": z.zone, "height": z.height, "tracks": len(z.real),
                    "real_recall": float(z.real.mean()), "synthetic_recall": float(z.synthetic.mean()),
                    "placements": len(z.synthetic), "donors": len(set(z.donors))} for z in zones],
+        "reassurance": _reassurance(zones),
+        "gap_check": _gap_check(real, synthetic, keep),
         "zones_without_enough_donors": sorted("/".join(k) for k in heights if k not in keep),
         "donors_per_camera": {c: len(d) for c, d in sorted(donors.items())},
         "zone_variation_p": stats.zone_variation_p([z.real for z in zones]),

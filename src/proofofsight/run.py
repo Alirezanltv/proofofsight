@@ -8,10 +8,12 @@ import hashlib
 import json
 import time
 
-from . import composite, controls, trials
+from . import composite, controls, manifest, objects, trials
 from . import config as cfg
+from .footage import BACKGROUND
 
 PLANS = cfg.DATA / "plans"
+FROZEN = cfg.ROOT / "frozen.json"
 SCORED = ("real", "reencoded", "synthetic", "placebo", "identity")
 
 
@@ -70,6 +72,54 @@ def check_inputs(split: str) -> str:
     return total.hexdigest()
 
 
+def _sha(paths) -> str:
+    """One hash over the names and contents of some files."""
+    total = hashlib.sha256()
+    for path in sorted(paths):
+        total.update(path.name.encode() + hashlib.sha256(path.read_bytes()).digest())
+    return total.hexdigest()
+
+
+def prepared() -> dict:
+    """Everything the held-out run depends on besides the code, by hash."""
+    names, zones = cameras("held_out"), sorted(settled("held_out"))
+    clips = [k for c in names for role in ("scored", "donor") for k in trials.clips_of(c, role)]
+    lists = [composite.DONORS / c / "donors.json" for c in names]
+    donors = [f"{c} {d['donor']}" for c, path in zip(names, lists) for d in json.loads(path.read_text())]
+    return {
+        "zones": zones,
+        "donors_per_camera": {c: sum(d.startswith(c) for d in donors) for c in names},
+        "sha256": {
+            "zones": hashlib.sha256("\n".join(zones).encode()).hexdigest(),
+            "donor list": hashlib.sha256("\n".join(donors).encode()).hexdigest(),
+            "donor cutouts": _sha(p for c in names for p in (composite.DONORS / c).iterdir()),
+            "rejected donors": _sha([composite.REJECTED]),
+            "fixed-object masks": _sha([objects.FILE]),
+            "background images": _sha(BACKGROUND / f"{k}.png" for k in clips),
+            "label tracks": _sha(manifest.TRACKS / f"{k}.json" for k in clips),
+            "clips and roles": _sha([cfg.MANIFEST]),
+            "placements and placebo patches": _sha([PLANS / "held_out.json"]),
+            "identity people": _sha(p for c in names for p in (cfg.DATA / "identity" / c).iterdir()),
+        },
+    }
+
+
+def check_frozen() -> None:
+    """Stops unless the preparation is exactly what the preregistration records."""
+    from .detect import PREREGISTRATION, _git
+
+    if not _git("ls-files", FROZEN.name).strip():
+        raise SystemExit("frozen.json is not committed")
+    frozen, now = json.loads(FROZEN.read_text()), prepared()
+    changed = [k for k, v in now["sha256"].items() if frozen["sha256"].get(k) != v]
+    if changed or frozen != now:
+        raise SystemExit(f"changed since the freeze: {', '.join(changed) or 'zones or donors'}")
+    text = PREREGISTRATION.read_text() if PREREGISTRATION.exists() else ""
+    absent = [k for k, v in now["sha256"].items() if v not in text]
+    if absent:
+        raise SystemExit(f"PREREGISTRATION.md does not record the frozen {', '.join(absent)}")
+
+
 def score(split: str, stage: str, detector) -> None:
     if stage == "real":
         rows = [r for camera in cameras(split) for r in trials.real_rows(camera)]
@@ -97,6 +147,7 @@ def held_out_run() -> None:
     zones = len(settled("held_out"))
     if zones < cfg.MIN_HELD_OUT_ZONES:
         raise SystemExit(f"only {zones} usable held-out zones; stop and tell the user")
+    check_frozen()
     ledger = detect.open_held_out(check_inputs("held_out"))
     tool = detect.Detector(held_out_open=True)
     for stage in SCORED:
@@ -133,7 +184,7 @@ def rebuild() -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stages", nargs="+",
-                        choices=("donors", "plan", *SCORED, "report", "held-out", "rebuild"))
+                        choices=("donors", "plan", *SCORED, "report", "freeze", "held-out", "rebuild"))
     parser.add_argument("--split", default="development", choices=("development", "held_out"),
                         help="for the donors and plan stages; the others score development only")
     parser.add_argument("--cameras", nargs="+", help="only for the donors stage")
@@ -146,6 +197,9 @@ def main() -> None:
             make_plan(args.split)
         elif stage == "held-out":
             held_out_run()
+        elif stage == "freeze":
+            FROZEN.write_text(json.dumps(prepared(), indent=1) + "\n")
+            print(FROZEN.read_text())
         elif stage == "rebuild":
             raise SystemExit(rebuild())
         elif stage == "report":

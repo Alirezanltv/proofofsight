@@ -19,7 +19,9 @@ from .trials import clips_of, real_rows, usable_zones
 from .zones import foot, is_cut_off, zone_of
 
 PLACEBO_PER_ZONE = {"development": 36, "held_out": 18, "reserve": 18}  # at least 1,000 in total
-IDENTITY_PER_ZONE = 10
+IDENTITY_PER_ZONE = {"development": 10}  # held-out: everyone whom the labels allow
+IDENTITY_WINDOWS = {"development": 1}  # held-out: up to 2 moments per person
+APART = 150  # frames (5 seconds) from the start of one moment to the next
 REENCODED_PER_ZONE = 20
 WIDTH_PER_HEIGHT = 0.4
 BLUR_SIGMA = 2.0
@@ -98,6 +100,7 @@ def make_placebo(p: dict) -> tuple[list[dict], list[np.ndarray]]:
 
 def identity_choices(camera: str) -> list[dict]:
     """Windows of real people in scored clips who meet the donor rules, in a fixed random order."""
+    most = IDENTITY_WINDOWS.get(cfg.SPLIT[camera], 2)
     rng, frame_h = np.random.default_rng([cfg.SEED, 2, int(camera[1:])]), cfg.frame_height(camera)
     facts, found = json.loads((cfg.DATA / "footage.json").read_text()), []
     zones, length = usable_zones(camera), MIDDLE + 1
@@ -105,8 +108,10 @@ def identity_choices(camera: str) -> list[dict]:
         tracks = manifest.load_tracks(clip)
         for n, track in enumerate(tracks):
             boxes = track["boxes"]
-            last = min(max(boxes) - length + 1, facts[clip]["frames"] - video.GOP)
+            last, begun = min(max(boxes) - length + 1, facts[clip]["frames"] - video.GOP), []
             for start in range(-(-min(boxes) // video.GOP) * video.GOP, last + 1, video.GOP):
+                if begun and start < begun[-1] + APART:
+                    continue
                 if not clean(tracks, n, start, length, frame_h, lambda b: hidden_share(clip, b)):
                     continue
                 path = [boxes[start + i] for i in range(length)]
@@ -114,18 +119,21 @@ def identity_choices(camera: str) -> list[dict]:
                 if zone in zones:
                     found.append({"camera": camera, "zone": zone, "clip": clip, "start": start,
                                   "path": path, "unit": f"{clip}#{n}"})
-                    break  # one window per person
+                    begun.append(start)
+                    if len(begun) == most:
+                        break
     return [found[i] for i in rng.permutation(len(found))]
 
 
 def cut_identity(camera: str, segmenter) -> list[dict]:
-    """Cuts out up to 10 real people per zone, with the donor outline check."""
+    """Cuts out real people, up to the limit per zone if there is one, with the donor outline check."""
+    limit = IDENTITY_PER_ZONE.get(cfg.SPLIT[camera], np.inf)
     folder, out, have = cfg.DATA / "identity" / camera, [], {}
     folder.mkdir(parents=True, exist_ok=True)
     for old in folder.glob("*.npz"):
         old.unlink()
     for p in identity_choices(camera):
-        if have.get(p["zone"], 0) == IDENTITY_PER_ZONE:
+        if have.get(p["zone"], 0) >= limit:
             continue
         pieces = cut(p["clip"], p["start"], p["path"], segmenter)
         if pieces is None:

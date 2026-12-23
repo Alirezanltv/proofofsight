@@ -128,3 +128,28 @@ def test_centred_interval_keeps_its_width_and_moves_onto_the_value():
     low, high = stats.interval(draws)
     a, b = stats.centred(draws, 0.7)
     assert (a + b) / 2 == pytest.approx(0.7, abs=0.01) and b - a == pytest.approx(high - low)
+
+
+def test_gap_and_false_reassurance_zones():
+    from proofofsight.report import _reassurance
+
+    def zone(name, real, pasted):
+        return Zone("G424", name, 50.0, np.array(real, float), np.array(pasted, float), np.arange(len(pasted)))
+
+    n = _reassurance([zone("2,1", [0, 0, 1, 0, 0], [1, 1, 1, 0]), zone("5,1", [1, 0], [1, 1]),
+                      zone("0,0", [0, 0], [1, 0])])
+    assert n["false_reassurance"] == ["G424/2,1"]
+    assert n["average_gap"] == pytest.approx((0.55 + 0.5 + 0.5) / 3)
+
+
+def test_gap_check_counts_only_people_alone_unhidden_and_upright(monkeypatch):
+    from proofofsight import report
+
+    row = {"clip": "c", "unit": "c#0", "frame": 5, "box": [100, 100, 140, 200]}
+    me, near, far = ({"boxes": {5: b}} for b in ((100, 100, 140, 200), (120, 100, 160, 200), (300, 100, 340, 200)))
+    monkeypatch.setattr(report, "hidden_share", lambda clip, box: 0.0)
+    assert report._simple_case(row, [me, far])
+    assert not report._simple_case(row, [me, near])
+    assert not report._simple_case(row | {"box": [100, 100, 170, 200]}, [me])  # wider than upright
+    monkeypatch.setattr(report, "hidden_share", lambda clip, box: 0.2)
+    assert not report._simple_case(row, [me])
