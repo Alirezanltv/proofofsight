@@ -16,4 +16,5 @@ The approved plan is SPEC.md. Test the hypothesis; never tune towards a yes.
 
 ## Corrections from the user
 
-(none yet)
+- MEVA boxes cover the full body, including hidden parts. Synthetic boxes do the same.
+- Fixed-object masks come from the scene only, never from detector output.

@@ -38,7 +38,7 @@ VIEWPOINT_DAYS = {
 }
 
 WIDTH = 1920
-HEIGHT_1072 = {"G423", "G638", "G420", "G506", "G328", "G419", "G505"}
+HEIGHT_1072 = {"G421", "G423", "G638", "G420", "G506", "G328", "G419", "G505"}
 GRID = (6, 4)
 EDGE = 3  # a box this close to the frame edge is treated as cut off
 

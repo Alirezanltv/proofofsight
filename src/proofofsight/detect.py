@@ -64,12 +64,15 @@ class Detector:
         check_allowed(clip, self.held_out_open)
         torch, out = self.torch, []
         for start in range(0, len(frames), self.batch):
-            chunk = [f[:, :, ::-1].copy() for f in frames[start : start + self.batch]]
-            inputs = self.processor(images=chunk, return_tensors="pt").to("cuda")
+            chunk = [
+                torch.from_numpy(f[:, :, ::-1].copy()).permute(2, 0, 1).to("cuda")
+                for f in frames[start : start + self.batch]
+            ]
+            inputs = self.processor(images=chunk, return_tensors="pt", device="cuda")
             with torch.inference_mode():
                 raw = self.model(**inputs)
             found = self.processor.post_process_object_detection(
-                raw, threshold=SAVE_ABOVE, target_sizes=[f.shape[:2] for f in chunk]
+                raw, threshold=SAVE_ABOVE, target_sizes=[f.shape[1:] for f in chunk]
             )
             for f in found:
                 keep = f["labels"] == self.person

@@ -92,7 +92,8 @@ Other assumptions: both controls hold; 10 donors per zone from 15 per camera, 3 
 - **Recall:** averaged per track, then per zone. IoU >= 0.5 for real and synthetic people.
 - **Which footage:** real recall uses the original video, since that is what the hypothesis is about. Real recall on the re-encoded copy is also reported.
 - **Synthetic people:** 30 placements per usable zone, from at least 10 donors where available, at foot points drawn from real labels in that zone.
-- **Synthetic true box:** drawn around the visible pixels only, after occlusion.
+- **Synthetic true box:** the full body of the pasted person, before occlusion, because that is how MEVA boxes are drawn. Placements hidden completely stay in and count as misses, as in MEVA. *(You decided this after step 4 showed that MEVA boxes include hidden parts. It replaces your change 7, visible pixels only.)*
+- **Fixed-object masks:** drawn from the scene only (background images), never from detector output. An object hides a person if its base is lower in the image than the person's feet. The same masks and the same depth rule are used for real and synthetic people.
 - **Height baseline:** zones ranked by median labelled person height in pixels.
 
 ## Steps and how each is verified
@@ -104,17 +105,17 @@ Other assumptions: both controls hold; 10 donors per zone from 15 per camera, 3 
 3. **Download.** Resumable, 4 at a time, size-checked, 20 GB cap enforced.
    *Verify:* interrupt and resume one download; every file decodes; every clip is colour and matches its camera's viewpoint.
 4. **Look at labels.** Overlay boxes on real frames, plus a sample of merged and linked tracks.
-   *Verify:* boxes line up in time and position; linked tracks really are one person; MEVA boxes cover only the visible part of hidden people. If they do not, I tell you, because the synthetic box rule depends on it.
+   *Verify:* boxes line up in time and position; linked tracks really are one person; check how MEVA draws hidden people. *(Result: full estimated body, including hidden parts, on G419, G420, G424 and G340.)*
 5. **Real recall, development cameras only.**
    *Verify:* recall varies between zones beyond chance (permutation test p < 0.05, and at least 10 points between the 25th and 75th percentile zones). **If not, I stop and tell you.**
 6. **Real-data ceiling, development cameras.** Split each zone's tracks into random halves many times, correlate the halves, correct for the halved sample (Spearman-Brown), and take the square root. That is the highest correlation real recall allows. **Below 0.75, I tell you at STOP 2.**
 7. **Compositor.**
    - Donors are chosen from labels in donor clips, never from detector hits, and are at least as tall as the target, so never enlarged.
    - Paste a moving 2-second segment, scaled by foot position using labelled heights, with matched lighting and soft edges.
-   - Hide the parts behind fixed foreground objects.
+   - Hide the parts behind fixed foreground objects, using the fixed-object masks.
    - Labels are incomplete, so check that each spot is empty by background difference, not with the detector.
    - Re-encode with the source clip's codec settings.
-   *Verify:* tests for scaling and visible-pixel boxes; visual check for wrong scale, floating feet and visible edges.
+   *Verify:* tests for scaling, full-body boxes and the depth rule; visual check for wrong scale, floating feet and visible edges.
 8. **Controls, development cameras.** At least 1,000 placebo patches, identity pastes and the height baseline.
 9. **Secondary test.** Apply one fixed blur (Gaussian, sigma 2 px) and one fixed darkening (brightness x 0.35) to frames with real people and frames with synthetic people. Report the recall drop per zone for each. Never part of the verdict.
 10. **Statistics, `verify` and report.** Raw detections are saved; every report number is recomputed from them.
@@ -130,6 +131,8 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 - Pooled correlation with each held-out camera left out in turn, and with G299 and G330 left out together.
 - Distinct donors per camera, and any zone that lacked suitable donors. By label counts none does so far; that can change once masks are checked.
 - Real recall at IoU 0.3, to show the effect of loose labels.
+- Pooled correlation without heavily hidden people: anyone whose full-body box is more than half covered by the fixed-object masks is dropped, real and synthetic alike.
+- The share of people dropped this way in each zone, for real and synthetic separately.
 
 ## Files
 
@@ -139,6 +142,7 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 
 - The detector refuses held-out clips until PREREGISTRATION.md is committed after your approval. The run is logged with the commit and file hash, and a second run is refused.
 - Before that, held-out footage is used only for label overlays, colour and viewpoint checks, never detection or tuning.
+- Held-out fixed-object masks are finished and committed before the held-out run.
 - `verify` exits non-zero if a number differs, a donor clip is also scored, a held-out camera was used in development, or PREREGISTRATION.md changed after scoring. All four verdicts still exit 0.
 
 ## End-to-end check
@@ -151,6 +155,7 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 
 - G299 and G330 film the same area and supply 24 of the 64 held-out zones, so some real people may be counted once in each camera.
 - Labels identify tracks, not people. The same actors return in many clips.
+- Fixed-object masks come from background images, so objects that move, such as opening doors and cars that drive off, are only partly covered.
 - Real people are sometimes hidden by other people; pasted people mostly are not. This could weaken the correlation.
 - Viewpoint checks used up to 10 sampled clips per camera. Step 3 checks every chosen clip.
 - The result covers these cameras, public footage and one detector. It does not show live performance.

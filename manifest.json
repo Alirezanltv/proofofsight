@@ -525,57 +525,57 @@
    "split": "held_out",
    "zones": {
     "0,1": {
-     "tracks": 92,
-     "median_height": 196.25,
-     "donors_tall_enough": 225,
+     "tracks": 91,
+     "median_height": 196.0,
+     "donors_tall_enough": 222,
      "usable": true
     },
     "1,1": {
      "tracks": 93,
      "median_height": 193.5,
-     "donors_tall_enough": 235,
+     "donors_tall_enough": 229,
      "usable": true
     },
     "1,2": {
      "tracks": 45,
      "median_height": 306.0,
-     "donors_tall_enough": 110,
+     "donors_tall_enough": 104,
      "usable": true
     },
     "1,3": {
-     "tracks": 36,
-     "median_height": 571.5,
-     "donors_tall_enough": 19,
+     "tracks": 23,
+     "median_height": 576.5,
+     "donors_tall_enough": 12,
      "usable": true
     },
     "2,1": {
      "tracks": 82,
      "median_height": 200.75,
-     "donors_tall_enough": 219,
+     "donors_tall_enough": 213,
      "usable": true
     },
     "2,2": {
      "tracks": 46,
      "median_height": 309.0,
-     "donors_tall_enough": 105,
+     "donors_tall_enough": 100,
      "usable": true
     },
     "3,1": {
-     "tracks": 46,
+     "tracks": 47,
      "median_height": 240.0,
-     "donors_tall_enough": 159,
+     "donors_tall_enough": 153,
      "usable": true
     },
     "3,2": {
-     "tracks": 29,
-     "median_height": 360.0,
-     "donors_tall_enough": 61,
+     "tracks": 32,
+     "median_height": 362.75,
+     "donors_tall_enough": 53,
      "usable": true
     },
     "4,1": {
-     "tracks": 34,
-     "median_height": 291.25,
-     "donors_tall_enough": 126,
+     "tracks": 33,
+     "median_height": 287.0,
+     "donors_tall_enough": 123,
      "usable": true
     }
    },
