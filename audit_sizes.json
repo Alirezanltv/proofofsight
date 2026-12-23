@@ -1,1625 +1,1921 @@
 {
  "before": {
-  "G419": {
-   "placements": 180,
-   "outside": [
-    {
-     "unit": "G419/4,2/01",
-     "x": 1462,
-     "y": 680,
-     "pasted": 324,
-     "real": 254,
-     "nearby_people": 0,
-     "from": "fitted line",
-     "ratio": 1.275
-    },
-    {
-     "unit": "G419/4,2/10",
-     "x": 1510,
-     "y": 611,
-     "pasted": 313,
-     "real": 756,
-     "nearby_people": 0,
-     "from": "fitted line",
-     "ratio": 0.414
-    },
-    {
-     "unit": "G419/4,2/28",
-     "x": 1510,
-     "y": 611,
-     "pasted": 297,
-     "real": 756,
-     "nearby_people": 0,
-     "from": "fitted line",
-     "ratio": 0.393
-    }
-   ],
-   "by_fitted_line": 3
-  },
-  "G420": {
-   "placements": 150,
-   "outside": [],
-   "by_fitted_line": 26
-  },
-  "G423": {
-   "placements": 180,
-   "outside": [
-    {
-     "unit": "G423/2,1/22",
-     "x": 910,
-     "y": 457,
-     "pasted": 141,
-     "real": 112,
-     "nearby_people": 166,
-     "from": "nearby people",
-     "ratio": 1.253
-    },
-    {
-     "unit": "G423/3,1/16",
-     "x": 1030,
-     "y": 430,
-     "pasted": 119,
-     "real": 94,
-     "nearby_people": 100,
-     "from": "nearby people",
-     "ratio": 1.266
-    }
-   ],
-   "by_fitted_line": 0
-  },
-  "G424": {
-   "placements": 180,
-   "outside": [
-    {
-     "unit": "G424/2,1/16",
-     "x": 666,
-     "y": 296,
-     "pasted": 39,
-     "real": 49,
-     "nearby_people": 3,
-     "from": "fitted line",
-     "ratio": 0.795
-    }
-   ],
-   "by_fitted_line": 36
-  },
-  "G340": {
-   "placements": 60,
-   "outside": [
-    {
-     "unit": "G340/2,0/01",
-     "x": 748,
-     "y": 81,
-     "pasted": 60,
-     "real": 40,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.481
-    },
-    {
-     "unit": "G340/2,0/03",
-     "x": 813,
-     "y": 72,
-     "pasted": 47,
-     "real": 36,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.306
-    },
-    {
-     "unit": "G340/2,0/10",
-     "x": 934,
-     "y": 124,
-     "pasted": 80,
-     "real": 55,
-     "nearby_people": 8,
-     "from": "nearby people",
-     "ratio": 1.455
-    },
-    {
-     "unit": "G340/2,0/13",
-     "x": 954,
-     "y": 67,
-     "pasted": 60,
-     "real": 42,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.429
-    },
-    {
-     "unit": "G340/2,0/17",
-     "x": 744,
-     "y": 121,
-     "pasted": 78,
-     "real": 56,
-     "nearby_people": 8,
-     "from": "nearby people",
-     "ratio": 1.405
-    },
-    {
-     "unit": "G340/2,0/21",
-     "x": 842,
-     "y": 111,
-     "pasted": 81,
-     "real": 51,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.588
-    },
-    {
-     "unit": "G340/2,0/27",
-     "x": 802,
-     "y": 75,
-     "pasted": 47,
-     "real": 36,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.288
-    },
-    {
-     "unit": "G340/2,0/29",
-     "x": 836,
-     "y": 112,
-     "pasted": 81,
-     "real": 51,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.588
-    },
-    {
-     "unit": "G340/3,0/03",
-     "x": 1078,
-     "y": 113,
-     "pasted": 78,
-     "real": 46,
-     "nearby_people": 7,
-     "from": "nearby people",
-     "ratio": 1.696
-    },
-    {
-     "unit": "G340/3,0/07",
-     "x": 975,
-     "y": 57,
-     "pasted": 59,
-     "real": 40,
-     "nearby_people": 7,
-     "from": "nearby people",
-     "ratio": 1.475
-    },
-    {
-     "unit": "G340/3,0/11",
-     "x": 990,
-     "y": 260,
-     "pasted": 168,
-     "real": 107,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.57
-    },
-    {
-     "unit": "G340/3,0/15",
-     "x": 1178,
-     "y": 263,
-     "pasted": 168,
-     "real": 117,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.436
-    },
-    {
-     "unit": "G340/3,0/19",
-     "x": 987,
-     "y": 53,
-     "pasted": 47,
-     "real": 38,
-     "nearby_people": 10,
-     "from": "nearby people",
-     "ratio": 1.253
-    },
-    {
-     "unit": "G340/3,0/23",
-     "x": 1156,
-     "y": 267,
-     "pasted": 168,
-     "real": 117,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.436
-    },
-    {
-     "unit": "G340/3,0/26",
-     "x": 976,
-     "y": 59,
-     "pasted": 60,
-     "real": 40,
-     "nearby_people": 7,
-     "from": "nearby people",
-     "ratio": 1.5
-    }
-   ],
-   "by_fitted_line": 5
-  },
-  "G328": {
-   "placements": 180,
-   "outside": [
-    {
-     "unit": "G328/2,2/14",
-     "x": 730,
-     "y": 617,
-     "pasted": 34,
-     "real": 26,
-     "nearby_people": 13,
-     "from": "nearby people",
-     "ratio": 1.308
-    },
-    {
-     "unit": "G328/2,2/22",
-     "x": 726,
-     "y": 637,
-     "pasted": 25,
-     "real": 31,
-     "nearby_people": 0,
-     "from": "fitted line",
-     "ratio": 0.796
-    },
-    {
-     "unit": "G328/2,2/28",
-     "x": 722,
-     "y": 616,
-     "pasted": 33,
-     "real": 26,
-     "nearby_people": 15,
-     "from": "nearby people",
-     "ratio": 1.269
-    },
-    {
-     "unit": "G328/2,3/09",
-     "x": 816,
-     "y": 914,
-     "pasted": 100,
-     "real": 79,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.266
-    },
-    {
-     "unit": "G328/2,3/14",
-     "x": 855,
-     "y": 901,
-     "pasted": 100,
-     "real": 80,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.258
-    },
-    {
-     "unit": "G328/2,3/24",
-     "x": 789,
-     "y": 893,
-     "pasted": 100,
-     "real": 80,
-     "nearby_people": 8,
-     "from": "nearby people",
-     "ratio": 1.258
-    },
-    {
-     "unit": "G328/3,2/22",
-     "x": 1066,
-     "y": 655,
-     "pasted": 39,
-     "real": 30,
-     "nearby_people": 3,
-     "from": "fitted line",
-     "ratio": 1.299
-    },
-    {
-     "unit": "G328/3,2/25",
-     "x": 1056,
-     "y": 639,
-     "pasted": 34,
-     "real": 27,
-     "nearby_people": 0,
-     "from": "fitted line",
-     "ratio": 1.255
-    },
-    {
-     "unit": "G328/3,2/28",
-     "x": 990,
-     "y": 674,
-     "pasted": 45,
-     "real": 34,
-     "nearby_people": 0,
-     "from": "fitted line",
-     "ratio": 1.325
-    },
-    {
-     "unit": "G328/4,2/01",
-     "x": 1574,
-     "y": 633,
-     "pasted": 38,
-     "real": 21,
-     "nearby_people": 3,
-     "from": "fitted line",
-     "ratio": 1.78
-    },
-    {
-     "unit": "G328/4,2/02",
-     "x": 1501,
-     "y": 629,
-     "pasted": 42,
-     "real": 23,
-     "nearby_people": 2,
-     "from": "fitted line",
-     "ratio": 1.852
-    },
-    {
-     "unit": "G328/4,2/05",
-     "x": 1517,
-     "y": 630,
-     "pasted": 35,
-     "real": 23,
-     "nearby_people": 2,
-     "from": "fitted line",
-     "ratio": 1.553
-    },
-    {
-     "unit": "G328/4,2/08",
-     "x": 1518,
-     "y": 630,
-     "pasted": 33,
-     "real": 23,
-     "nearby_people": 2,
-     "from": "fitted line",
-     "ratio": 1.466
-    },
-    {
-     "unit": "G328/4,2/09",
-     "x": 1517,
-     "y": 630,
-     "pasted": 45,
-     "real": 23,
-     "nearby_people": 2,
-     "from": "fitted line",
-     "ratio": 1.996
-    },
-    {
-     "unit": "G328/4,2/10",
-     "x": 1600,
-     "y": 671,
-     "pasted": 37,
-     "real": 26,
-     "nearby_people": 0,
-     "from": "fitted line",
-     "ratio": 1.418
-    },
-    {
-     "unit": "G328/4,2/13",
-     "x": 1568,
-     "y": 632,
-     "pasted": 37,
-     "real": 21,
-     "nearby_people": 3,
-     "from": "fitted line",
-     "ratio": 1.731
-    },
-    {
-     "unit": "G328/4,3/10",
-     "x": 1434,
-     "y": 843,
-     "pasted": 93,
-     "real": 64,
-     "nearby_people": 0,
-     "from": "fitted line",
-     "ratio": 1.453
-    },
-    {
-     "unit": "G328/4,3/22",
-     "x": 1504,
-     "y": 852,
-     "pasted": 90,
-     "real": 66,
-     "nearby_people": 2,
-     "from": "fitted line",
-     "ratio": 1.366
-    }
-   ],
-   "by_fitted_line": 94
-  },
   "G299": {
    "placements": 300,
+   "not_checkable": 21,
    "outside": [
     {
-     "unit": "G299/1,2/26",
-     "x": 460,
-     "y": 807,
-     "pasted": 305,
-     "real": 214,
+     "unit": "G299/1,1/03",
+     "donor": "2018-03-09.10-15-00.10-20-00.school.G299#272",
+     "x": 558,
+     "y": 344,
+     "pasted": 91,
+     "real": 122,
      "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.425
+     "ratio": 0.743
     },
     {
-     "unit": "G299/3,1/28",
-     "x": 1120,
-     "y": 315,
-     "pasted": 102,
-     "real": 81,
-     "nearby_people": 7,
-     "from": "nearby people",
-     "ratio": 1.259
+     "unit": "G299/1,1/13",
+     "donor": "2018-03-11.16-35-00.16-40-00.school.G299#167",
+     "x": 419,
+     "y": 275,
+     "pasted": 88,
+     "real": 112,
+     "nearby_people": 5,
+     "ratio": 0.787
+    },
+    {
+     "unit": "G299/1,1/29",
+     "donor": "2018-03-09.10-15-00.10-20-00.school.G299#372",
+     "x": 588,
+     "y": 376,
+     "pasted": 85,
+     "real": 125,
+     "nearby_people": 5,
+     "ratio": 0.678
+    },
+    {
+     "unit": "G299/2,1/06",
+     "donor": "2018-03-09.10-15-00.10-20-00.school.G299#372",
+     "x": 770,
+     "y": 342,
+     "pasted": 83,
+     "real": 111,
+     "nearby_people": 5,
+     "ratio": 0.749
+    },
+    {
+     "unit": "G299/4,1/08",
+     "donor": "2018-03-09.10-15-00.10-20-00.school.G299#314",
+     "x": 1462,
+     "y": 515,
+     "pasted": 133,
+     "real": 179,
+     "nearby_people": 12,
+     "ratio": 0.746
+    },
+    {
+     "unit": "G299/4,2/06",
+     "donor": "2018-03-09.10-15-00.10-20-00.school.G299#372",
+     "x": 1536,
+     "y": 628,
+     "pasted": 171,
+     "real": 222,
+     "nearby_people": 8,
+     "ratio": 0.773
     },
     {
      "unit": "G299/5,1/14",
+     "donor": "2018-03-09.10-15-00.10-20-00.school.G299#314",
      "x": 1702,
      "y": 424,
      "pasted": 95,
-     "real": 119,
-     "nearby_people": 26,
-     "from": "nearby people",
-     "ratio": 0.798
+     "real": 130,
+     "nearby_people": 23,
+     "ratio": 0.73
     },
     {
-     "unit": "G299/5,2/26",
-     "x": 1775,
-     "y": 711,
-     "pasted": 213,
-     "real": 269,
-     "nearby_people": 4,
-     "from": "fitted line",
-     "ratio": 0.791
+     "unit": "G299/5,1/16",
+     "donor": "2018-03-09.10-15-00.10-20-00.school.G299#372",
+     "x": 1738,
+     "y": 398,
+     "pasted": 86,
+     "real": 113,
+     "nearby_people": 8,
+     "ratio": 0.758
     }
-   ],
-   "by_fitted_line": 17
+   ]
   },
   "G330": {
    "placements": 420,
+   "not_checkable": 12,
    "outside": [
     {
-     "unit": "G330/0,1/02",
-     "x": 64,
-     "y": 509,
-     "pasted": 127,
-     "real": 97,
-     "nearby_people": 14,
-     "from": "nearby people",
-     "ratio": 1.309
-    },
-    {
-     "unit": "G330/0,1/03",
-     "x": 56,
-     "y": 508,
-     "pasted": 141,
-     "real": 96,
-     "nearby_people": 11,
-     "from": "nearby people",
-     "ratio": 1.469
-    },
-    {
      "unit": "G330/0,1/04",
+     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#203",
      "x": 66,
      "y": 515,
      "pasted": 167,
-     "real": 98,
-     "nearby_people": 35,
-     "from": "nearby people",
-     "ratio": 1.704
+     "real": 120,
+     "nearby_people": 17,
+     "ratio": 1.395
     },
     {
-     "unit": "G330/0,1/09",
-     "x": 62,
-     "y": 524,
-     "pasted": 148,
-     "real": 106,
-     "nearby_people": 31,
-     "from": "nearby people",
-     "ratio": 1.396
-    },
-    {
-     "unit": "G330/0,1/14",
-     "x": 66,
-     "y": 519,
-     "pasted": 142,
-     "real": 98,
-     "nearby_people": 43,
-     "from": "nearby people",
-     "ratio": 1.449
-    },
-    {
-     "unit": "G330/0,1/17",
-     "x": 46,
-     "y": 519,
-     "pasted": 142,
-     "real": 99,
-     "nearby_people": 29,
-     "from": "nearby people",
-     "ratio": 1.434
+     "unit": "G330/0,1/21",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#202",
+     "x": 118,
+     "y": 492,
+     "pasted": 96,
+     "real": 123,
+     "nearby_people": 5,
+     "ratio": 0.784
     },
     {
      "unit": "G330/0,1/25",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#182",
      "x": 62,
      "y": 517,
      "pasted": 146,
-     "real": 97,
-     "nearby_people": 37,
-     "from": "nearby people",
-     "ratio": 1.505
-    },
-    {
-     "unit": "G330/0,1/29",
-     "x": 110,
-     "y": 475,
-     "pasted": 123,
-     "real": 95,
-     "nearby_people": 3,
-     "from": "fitted line",
-     "ratio": 1.301
+     "real": 113,
+     "nearby_people": 18,
+     "ratio": 1.296
     },
     {
      "unit": "G330/0,2/02",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#4",
      "x": 187,
      "y": 553,
-     "pasted": 174,
-     "real": 130,
-     "nearby_people": 29,
-     "from": "nearby people",
-     "ratio": 1.338
+     "pasted": 166,
+     "real": 115,
+     "nearby_people": 21,
+     "ratio": 1.444
+    },
+    {
+     "unit": "G330/0,2/03",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#245",
+     "x": 310,
+     "y": 727,
+     "pasted": 157,
+     "real": 204,
+     "nearby_people": 7,
+     "ratio": 0.767
     },
     {
      "unit": "G330/0,2/04",
+     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#203",
      "x": 120,
      "y": 685,
      "pasted": 198,
      "real": 254,
      "nearby_people": 5,
-     "from": "nearby people",
      "ratio": 0.78
+    },
+    {
+     "unit": "G330/0,2/08",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
+     "x": 273,
+     "y": 571,
+     "pasted": 105,
+     "real": 142,
+     "nearby_people": 10,
+     "ratio": 0.734
     },
     {
      "unit": "G330/0,2/10",
+     "donor": "2018-03-11.16-15-00.16-20-00.school.G330#112",
      "x": 212,
      "y": 541,
      "pasted": 155,
-     "real": 117,
-     "nearby_people": 29,
-     "from": "nearby people",
-     "ratio": 1.325
+     "real": 115,
+     "nearby_people": 22,
+     "ratio": 1.35
     },
     {
-     "unit": "G330/0,2/12",
-     "x": 195,
-     "y": 548,
-     "pasted": 167,
-     "real": 128,
-     "nearby_people": 34,
-     "from": "nearby people",
-     "ratio": 1.31
-    },
-    {
-     "unit": "G330/0,2/13",
-     "x": 195,
-     "y": 548,
-     "pasted": 167,
-     "real": 128,
-     "nearby_people": 34,
-     "from": "nearby people",
-     "ratio": 1.31
-    },
-    {
-     "unit": "G330/0,2/14",
-     "x": 109,
-     "y": 701,
-     "pasted": 176,
-     "real": 254,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 0.693
-    },
-    {
-     "unit": "G330/0,2/20",
-     "x": 114,
-     "y": 695,
-     "pasted": 160,
-     "real": 235,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 0.681
-    },
-    {
-     "unit": "G330/0,2/25",
-     "x": 186,
-     "y": 553,
-     "pasted": 174,
-     "real": 138,
-     "nearby_people": 26,
-     "from": "nearby people",
-     "ratio": 1.256
-    },
-    {
-     "unit": "G330/0,2/26",
-     "x": 267,
-     "y": 547,
-     "pasted": 98,
-     "real": 129,
-     "nearby_people": 29,
-     "from": "nearby people",
-     "ratio": 0.76
-    },
-    {
-     "unit": "G330/0,2/28",
-     "x": 100,
-     "y": 686,
-     "pasted": 198,
-     "real": 254,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 0.78
-    },
-    {
-     "unit": "G330/0,2/30",
-     "x": 186,
-     "y": 553,
-     "pasted": 176,
-     "real": 138,
-     "nearby_people": 26,
-     "from": "nearby people",
-     "ratio": 1.271
-    },
-    {
-     "unit": "G330/1,1/18",
-     "x": 532,
-     "y": 385,
-     "pasted": 92,
-     "real": 70,
-     "nearby_people": 2,
-     "from": "fitted line",
-     "ratio": 1.309
-    },
-    {
-     "unit": "G330/1,1/29",
-     "x": 520,
-     "y": 404,
-     "pasted": 93,
-     "real": 74,
-     "nearby_people": 1,
-     "from": "fitted line",
-     "ratio": 1.252
-    },
-    {
-     "unit": "G330/1,3/09",
-     "x": 558,
-     "y": 907,
-     "pasted": 267,
-     "real": 212,
-     "nearby_people": 9,
-     "from": "nearby people",
-     "ratio": 1.259
-    },
-    {
-     "unit": "G330/1,3/18",
-     "x": 556,
-     "y": 916,
-     "pasted": 267,
-     "real": 212,
-     "nearby_people": 8,
-     "from": "nearby people",
-     "ratio": 1.259
-    },
-    {
-     "unit": "G330/1,3/25",
-     "x": 468,
-     "y": 898,
-     "pasted": 272,
-     "real": 217,
-     "nearby_people": 11,
-     "from": "nearby people",
-     "ratio": 1.253
-    },
-    {
-     "unit": "G330/2,1/06",
-     "x": 780,
-     "y": 421,
-     "pasted": 65,
-     "real": 86,
-     "nearby_people": 11,
-     "from": "nearby people",
-     "ratio": 0.756
-    },
-    {
-     "unit": "G330/2,2/23",
-     "x": 750,
-     "y": 731,
-     "pasted": 230,
-     "real": 182,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.264
-    },
-    {
-     "unit": "G330/3,1/17",
-     "x": 1095,
-     "y": 535,
-     "pasted": 160,
-     "real": 125,
-     "nearby_people": 35,
-     "from": "nearby people",
+     "unit": "G330/0,2/11",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#35",
+     "x": 194,
+     "y": 552,
+     "pasted": 159,
+     "real": 124,
+     "nearby_people": 24,
      "ratio": 1.28
     },
     {
-     "unit": "G330/3,2/02",
-     "x": 1004,
-     "y": 711,
-     "pasted": 251,
-     "real": 172,
-     "nearby_people": 10,
-     "from": "nearby people",
-     "ratio": 1.459
+     "unit": "G330/0,2/12",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#34",
+     "x": 195,
+     "y": 548,
+     "pasted": 167,
+     "real": 118,
+     "nearby_people": 20,
+     "ratio": 1.412
     },
     {
-     "unit": "G330/3,2/11",
-     "x": 1224,
-     "y": 611,
-     "pasted": 209,
-     "real": 151,
-     "nearby_people": 15,
-     "from": "nearby people",
-     "ratio": 1.384
+     "unit": "G330/0,2/13",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#12",
+     "x": 195,
+     "y": 548,
+     "pasted": 168,
+     "real": 124,
+     "nearby_people": 24,
+     "ratio": 1.355
     },
     {
-     "unit": "G330/4,1/01",
-     "x": 1480,
-     "y": 315,
-     "pasted": 107,
-     "real": 79,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.354
-    },
-    {
-     "unit": "G330/4,1/05",
-     "x": 1552,
-     "y": 318,
-     "pasted": 102,
-     "real": 80,
+     "unit": "G330/0,2/14",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#197",
+     "x": 109,
+     "y": 701,
+     "pasted": 171,
+     "real": 269,
      "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.275
+     "ratio": 0.635
+    },
+    {
+     "unit": "G330/0,2/20",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#200",
+     "x": 114,
+     "y": 695,
+     "pasted": 160,
+     "real": 254,
+     "nearby_people": 5,
+     "ratio": 0.629
+    },
+    {
+     "unit": "G330/0,2/22",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#182",
+     "x": 165,
+     "y": 561,
+     "pasted": 177,
+     "real": 140,
+     "nearby_people": 19,
+     "ratio": 1.266
+    },
+    {
+     "unit": "G330/0,2/23",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#155",
+     "x": 202,
+     "y": 671,
+     "pasted": 166,
+     "real": 229,
+     "nearby_people": 7,
+     "ratio": 0.727
+    },
+    {
+     "unit": "G330/0,2/24",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#35",
+     "x": 190,
+     "y": 547,
+     "pasted": 157,
+     "real": 115,
+     "nearby_people": 23,
+     "ratio": 1.363
+    },
+    {
+     "unit": "G330/0,2/25",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#4",
+     "x": 186,
+     "y": 553,
+     "pasted": 166,
+     "real": 115,
+     "nearby_people": 21,
+     "ratio": 1.444
+    },
+    {
+     "unit": "G330/0,2/26",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#245",
+     "x": 267,
+     "y": 547,
+     "pasted": 98,
+     "real": 132,
+     "nearby_people": 24,
+     "ratio": 0.741
+    },
+    {
+     "unit": "G330/0,2/27",
+     "donor": "2018-03-11.16-15-00.16-20-00.school.G330#95",
+     "x": 203,
+     "y": 672,
+     "pasted": 179,
+     "real": 229,
+     "nearby_people": 7,
+     "ratio": 0.782
+    },
+    {
+     "unit": "G330/0,2/30",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#197",
+     "x": 186,
+     "y": 553,
+     "pasted": 171,
+     "real": 126,
+     "nearby_people": 18,
+     "ratio": 1.361
+    },
+    {
+     "unit": "G330/1,1/11",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
+     "x": 550,
+     "y": 520,
+     "pasted": 103,
+     "real": 130,
+     "nearby_people": 16,
+     "ratio": 0.786
+    },
+    {
+     "unit": "G330/1,2/17",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#194",
+     "x": 396,
+     "y": 746,
+     "pasted": 150,
+     "real": 201,
+     "nearby_people": 5,
+     "ratio": 0.748
+    },
+    {
+     "unit": "G330/1,2/18",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
+     "x": 372,
+     "y": 786,
+     "pasted": 185,
+     "real": 242,
+     "nearby_people": 11,
+     "ratio": 0.764
+    },
+    {
+     "unit": "G330/1,2/22",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#197",
+     "x": 398,
+     "y": 737,
+     "pasted": 153,
+     "real": 212,
+     "nearby_people": 6,
+     "ratio": 0.721
+    },
+    {
+     "unit": "G330/1,3/02",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#182",
+     "x": 552,
+     "y": 1044,
+     "pasted": 297,
+     "real": 383,
+     "nearby_people": 9,
+     "ratio": 0.775
+    },
+    {
+     "unit": "G330/1,3/03",
+     "donor": "2018-03-11.16-15-00.16-20-00.school.G330#114",
+     "x": 531,
+     "y": 1037,
+     "pasted": 320,
+     "real": 407,
+     "nearby_people": 5,
+     "ratio": 0.787
+    },
+    {
+     "unit": "G330/1,3/04",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#200",
+     "x": 488,
+     "y": 858,
+     "pasted": 194,
+     "real": 266,
+     "nearby_people": 6,
+     "ratio": 0.73
+    },
+    {
+     "unit": "G330/1,3/05",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#12",
+     "x": 503,
+     "y": 861,
+     "pasted": 209,
+     "real": 266,
+     "nearby_people": 6,
+     "ratio": 0.786
+    },
+    {
+     "unit": "G330/1,3/06",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#4",
+     "x": 438,
+     "y": 830,
+     "pasted": 194,
+     "real": 246,
+     "nearby_people": 7,
+     "ratio": 0.788
+    },
+    {
+     "unit": "G330/1,3/10",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#202",
+     "x": 530,
+     "y": 1022,
+     "pasted": 287,
+     "real": 407,
+     "nearby_people": 5,
+     "ratio": 0.706
+    },
+    {
+     "unit": "G330/1,3/11",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#155",
+     "x": 637,
+     "y": 909,
+     "pasted": 224,
+     "real": 309,
+     "nearby_people": 7,
+     "ratio": 0.726
+    },
+    {
+     "unit": "G330/1,3/12",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#35",
+     "x": 468,
+     "y": 903,
+     "pasted": 225,
+     "real": 302,
+     "nearby_people": 6,
+     "ratio": 0.743
+    },
+    {
+     "unit": "G330/1,3/13",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
+     "x": 503,
+     "y": 861,
+     "pasted": 178,
+     "real": 262,
+     "nearby_people": 6,
+     "ratio": 0.676
+    },
+    {
+     "unit": "G330/1,3/16",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#202",
+     "x": 448,
+     "y": 812,
+     "pasted": 185,
+     "real": 246,
+     "nearby_people": 7,
+     "ratio": 0.752
+    },
+    {
+     "unit": "G330/1,3/22",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#245",
+     "x": 328,
+     "y": 851,
+     "pasted": 247,
+     "real": 321,
+     "nearby_people": 7,
+     "ratio": 0.769
+    },
+    {
+     "unit": "G330/1,3/23",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#155",
+     "x": 546,
+     "y": 1029,
+     "pasted": 307,
+     "real": 396,
+     "nearby_people": 6,
+     "ratio": 0.776
+    },
+    {
+     "unit": "G330/1,3/24",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
+     "x": 546,
+     "y": 907,
+     "pasted": 209,
+     "real": 296,
+     "nearby_people": 7,
+     "ratio": 0.707
+    },
+    {
+     "unit": "G330/1,3/26",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#182",
+     "x": 536,
+     "y": 1038,
+     "pasted": 297,
+     "real": 383,
+     "nearby_people": 9,
+     "ratio": 0.775
+    },
+    {
+     "unit": "G330/1,3/27",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#200",
+     "x": 548,
+     "y": 907,
+     "pasted": 236,
+     "real": 302,
+     "nearby_people": 6,
+     "ratio": 0.78
+    },
+    {
+     "unit": "G330/2,1/06",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#12",
+     "x": 780,
+     "y": 421,
+     "pasted": 64,
+     "real": 90,
+     "nearby_people": 6,
+     "ratio": 0.718
+    },
+    {
+     "unit": "G330/2,1/14",
+     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#203",
+     "x": 944,
+     "y": 387,
+     "pasted": 91,
+     "real": 72,
+     "nearby_people": 6,
+     "ratio": 1.257
+    },
+    {
+     "unit": "G330/2,1/24",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#202",
+     "x": 890,
+     "y": 533,
+     "pasted": 109,
+     "real": 140,
+     "nearby_people": 17,
+     "ratio": 0.778
+    },
+    {
+     "unit": "G330/2,2/01",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#35",
+     "x": 825,
+     "y": 562,
+     "pasted": 115,
+     "real": 152,
+     "nearby_people": 20,
+     "ratio": 0.759
+    },
+    {
+     "unit": "G330/2,2/24",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#245",
+     "x": 844,
+     "y": 598,
+     "pasted": 124,
+     "real": 174,
+     "nearby_people": 13,
+     "ratio": 0.712
+    },
+    {
+     "unit": "G330/2,2/30",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#202",
+     "x": 880,
+     "y": 600,
+     "pasted": 130,
+     "real": 180,
+     "nearby_people": 17,
+     "ratio": 0.723
+    },
+    {
+     "unit": "G330/3,1/06",
+     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#203",
+     "x": 988,
+     "y": 402,
+     "pasted": 97,
+     "real": 77,
+     "nearby_people": 11,
+     "ratio": 1.256
+    },
+    {
+     "unit": "G330/3,1/16",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
+     "x": 1080,
+     "y": 364,
+     "pasted": 73,
+     "real": 97,
+     "nearby_people": 5,
+     "ratio": 0.758
+    },
+    {
+     "unit": "G330/3,2/07",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#245",
+     "x": 998,
+     "y": 603,
+     "pasted": 130,
+     "real": 180,
+     "nearby_people": 20,
+     "ratio": 0.723
+    },
+    {
+     "unit": "G330/3,2/13",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
+     "x": 1042,
+     "y": 605,
+     "pasted": 137,
+     "real": 182,
+     "nearby_people": 18,
+     "ratio": 0.755
+    },
+    {
+     "unit": "G330/3,2/20",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#35",
+     "x": 981,
+     "y": 705,
+     "pasted": 172,
+     "real": 223,
+     "nearby_people": 5,
+     "ratio": 0.773
+    },
+    {
+     "unit": "G330/4,1/15",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
+     "x": 1402,
+     "y": 395,
+     "pasted": 77,
+     "real": 97,
+     "nearby_people": 5,
+     "ratio": 0.797
+    },
+    {
+     "unit": "G330/4,1/22",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#245",
+     "x": 1484,
+     "y": 375,
+     "pasted": 81,
+     "real": 104,
+     "nearby_people": 6,
+     "ratio": 0.779
     },
     {
      "unit": "G330/4,2/05",
+     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#203",
      "x": 1567,
      "y": 613,
-     "pasted": 236,
-     "real": 187,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.262
+     "pasted": 224,
+     "real": 177,
+     "nearby_people": 11,
+     "ratio": 1.264
     },
     {
      "unit": "G330/4,2/14",
+     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#203",
      "x": 1514,
      "y": 576,
-     "pasted": 222,
-     "real": 178,
-     "nearby_people": 8,
-     "from": "nearby people",
-     "ratio": 1.251
-    },
-    {
-     "unit": "G330/5,1/16",
-     "x": 1734,
-     "y": 426,
-     "pasted": 132,
-     "real": 92,
-     "nearby_people": 7,
-     "from": "nearby people",
-     "ratio": 1.435
-    },
-    {
-     "unit": "G330/5,1/27",
-     "x": 1632,
-     "y": 369,
-     "pasted": 113,
-     "real": 86,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.306
-    }
-   ],
-   "by_fitted_line": 11
-  },
-  "G336": {
-   "placements": 240,
-   "outside": [
-    {
-     "unit": "G336/3,1/10",
-     "x": 1062,
-     "y": 315,
-     "pasted": 27,
-     "real": 36,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 0.761
-    },
-    {
-     "unit": "G336/3,1/13",
-     "x": 964,
-     "y": 405,
-     "pasted": 38,
-     "real": 50,
-     "nearby_people": 0,
-     "from": "fitted line",
-     "ratio": 0.76
-    },
-    {
-     "unit": "G336/3,1/15",
-     "x": 1089,
-     "y": 310,
-     "pasted": 26,
-     "real": 34,
-     "nearby_people": 2,
-     "from": "fitted line",
-     "ratio": 0.771
-    }
-   ],
-   "by_fitted_line": 47
-  },
-  "G341": {
-   "placements": 120,
-   "outside": [
-    {
-     "unit": "G341/3,2/02",
-     "x": 1232,
-     "y": 565,
-     "pasted": 106,
-     "real": 81,
-     "nearby_people": 19,
-     "from": "nearby people",
-     "ratio": 1.309
-    },
-    {
-     "unit": "G341/3,2/06",
-     "x": 1056,
-     "y": 558,
-     "pasted": 98,
-     "real": 75,
-     "nearby_people": 7,
-     "from": "nearby people",
-     "ratio": 1.307
-    },
-    {
-     "unit": "G341/3,2/07",
-     "x": 985,
-     "y": 572,
-     "pasted": 105,
-     "real": 83,
-     "nearby_people": 11,
-     "from": "nearby people",
-     "ratio": 1.265
-    },
-    {
-     "unit": "G341/3,2/09",
-     "x": 985,
-     "y": 572,
-     "pasted": 120,
-     "real": 83,
-     "nearby_people": 11,
-     "from": "nearby people",
-     "ratio": 1.446
-    },
-    {
-     "unit": "G341/3,2/13",
-     "x": 1232,
-     "y": 565,
-     "pasted": 106,
-     "real": 81,
-     "nearby_people": 19,
-     "from": "nearby people",
-     "ratio": 1.309
-    },
-    {
-     "unit": "G341/3,2/17",
-     "x": 1259,
-     "y": 563,
-     "pasted": 112,
-     "real": 77,
-     "nearby_people": 8,
-     "from": "nearby people",
-     "ratio": 1.455
-    },
-    {
-     "unit": "G341/3,2/28",
-     "x": 1262,
-     "y": 563,
-     "pasted": 106,
-     "real": 77,
-     "nearby_people": 8,
-     "from": "nearby people",
-     "ratio": 1.377
-    },
-    {
-     "unit": "G341/5,0/01",
-     "x": 1701,
-     "y": 159,
-     "pasted": 64,
-     "real": 48,
-     "nearby_people": 4,
-     "from": "fitted line",
-     "ratio": 1.343
-    },
-    {
-     "unit": "G341/5,0/07",
-     "x": 1698,
-     "y": 149,
-     "pasted": 68,
-     "real": 46,
-     "nearby_people": 3,
-     "from": "fitted line",
-     "ratio": 1.469
-    },
-    {
-     "unit": "G341/5,0/11",
-     "x": 1821,
-     "y": 145,
-     "pasted": 58,
-     "real": 45,
-     "nearby_people": 2,
-     "from": "fitted line",
+     "pasted": 231,
+     "real": 179,
+     "nearby_people": 12,
      "ratio": 1.292
     },
     {
-     "unit": "G341/5,0/18",
-     "x": 1892,
-     "y": 149,
-     "pasted": 68,
-     "real": 45,
-     "nearby_people": 0,
-     "from": "fitted line",
-     "ratio": 1.516
-    },
-    {
-     "unit": "G341/5,0/19",
-     "x": 1882,
-     "y": 143,
-     "pasted": 58,
-     "real": 44,
-     "nearby_people": 0,
-     "from": "fitted line",
-     "ratio": 1.314
-    },
-    {
-     "unit": "G341/5,0/23",
-     "x": 1648,
-     "y": 160,
-     "pasted": 64,
-     "real": 48,
+     "unit": "G330/5,2/25",
+     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#203",
+     "x": 1715,
+     "y": 747,
+     "pasted": 313,
+     "real": 250,
      "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.333
+     "ratio": 1.254
+    }
+   ]
+  },
+  "G336": {
+   "placements": 240,
+   "not_checkable": 78,
+   "outside": [
+    {
+     "unit": "G336/3,1/10",
+     "donor": "2018-03-13.17-10-03.17-15-03.school.G336#79",
+     "x": 1062,
+     "y": 315,
+     "pasted": 28,
+     "real": 38,
+     "nearby_people": 5,
+     "ratio": 0.724
+    }
+   ]
+  },
+  "G341": {
+   "placements": 120,
+   "not_checkable": 35,
+   "outside": [
+    {
+     "unit": "G341/3,2/11",
+     "donor": "2018-03-15.14-50-06.14-55-06.hospital.G341#40",
+     "x": 1083,
+     "y": 562,
+     "pasted": 82,
+     "real": 103,
+     "nearby_people": 7,
+     "ratio": 0.797
     },
     {
-     "unit": "G341/5,0/30",
-     "x": 1827,
-     "y": 147,
-     "pasted": 64,
-     "real": 45,
-     "nearby_people": 2,
-     "from": "fitted line",
-     "ratio": 1.419
+     "unit": "G341/3,2/27",
+     "donor": "2018-03-07.10-55-04.11-00-04.hospital.G341#9",
+     "x": 1082,
+     "y": 563,
+     "pasted": 77,
+     "real": 103,
+     "nearby_people": 9,
+     "ratio": 0.748
+    },
+    {
+     "unit": "G341/4,1/03",
+     "donor": "2018-03-07.10-55-04.11-00-04.hospital.G341#3",
+     "x": 1390,
+     "y": 512,
+     "pasted": 120,
+     "real": 95,
+     "nearby_people": 21,
+     "ratio": 1.259
+    },
+    {
+     "unit": "G341/4,1/05",
+     "donor": "2018-03-07.10-55-04.11-00-04.hospital.G341#3",
+     "x": 1392,
+     "y": 516,
+     "pasted": 120,
+     "real": 96,
+     "nearby_people": 24,
+     "ratio": 1.252
+    },
+    {
+     "unit": "G341/4,1/21",
+     "donor": "2018-03-07.10-55-04.11-00-04.hospital.G341#3",
+     "x": 1390,
+     "y": 512,
+     "pasted": 120,
+     "real": 95,
+     "nearby_people": 21,
+     "ratio": 1.259
     }
-   ],
-   "by_fitted_line": 23
+   ]
   },
   "G436": {
    "placements": 270,
+   "not_checkable": 168,
    "outside": [
     {
-     "unit": "G436/1,0/27",
-     "x": 512,
-     "y": 56,
-     "pasted": 29,
-     "real": 23,
-     "nearby_people": 4,
-     "from": "fitted line",
-     "ratio": 1.255
+     "unit": "G436/0,1/13",
+     "donor": "2018-03-07.17-00-01.17-05-01.hospital.G436#5",
+     "x": 302,
+     "y": 495,
+     "pasted": 105,
+     "real": 84,
+     "nearby_people": 21,
+     "ratio": 1.251
+    },
+    {
+     "unit": "G436/1,1/04",
+     "donor": "2018-03-07.17-00-01.17-05-01.hospital.G436#5",
+     "x": 470,
+     "y": 497,
+     "pasted": 98,
+     "real": 76,
+     "nearby_people": 7,
+     "ratio": 1.288
+    },
+    {
+     "unit": "G436/5,0/01",
+     "donor": "2018-03-07.16-50-01.16-55-01.hospital.G436#9",
+     "x": 1662,
+     "y": 143,
+     "pasted": 32,
+     "real": 42,
+     "nearby_people": 5,
+     "ratio": 0.767
     },
     {
      "unit": "G436/5,0/04",
+     "donor": "2018-03-07.17-00-01.17-05-01.hospital.G436#34",
      "x": 1721,
      "y": 177,
      "pasted": 49,
-     "real": 33,
-     "nearby_people": 3,
-     "from": "fitted line",
-     "ratio": 1.476
+     "real": 38,
+     "nearby_people": 6,
+     "ratio": 1.314
     },
     {
      "unit": "G436/5,0/07",
+     "donor": "2018-03-07.16-50-01.16-55-01.hospital.G436#6",
      "x": 1722,
      "y": 168,
      "pasted": 48,
-     "real": 34,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.433
+     "real": 37,
+     "nearby_people": 11,
+     "ratio": 1.299
+    },
+    {
+     "unit": "G436/5,0/24",
+     "donor": "2018-03-07.17-00-01.17-05-01.hospital.G436#34",
+     "x": 1742,
+     "y": 151,
+     "pasted": 47,
+     "real": 38,
+     "nearby_people": 8,
+     "ratio": 1.256
+    },
+    {
+     "unit": "G436/5,0/27",
+     "donor": "2018-03-07.17-00-01.17-05-01.hospital.G436#5",
+     "x": 1704,
+     "y": 160,
+     "pasted": 54,
+     "real": 38,
+     "nearby_people": 7,
+     "ratio": 1.414
     }
-   ],
-   "by_fitted_line": 53
+   ]
   },
   "G421": {
    "placements": 258,
+   "not_checkable": 0,
    "outside": [
     {
-     "unit": "G421/1,3/19",
-     "x": 562,
-     "y": 852,
-     "pasted": 520,
-     "real": 401,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.297
+     "unit": "G421/1,2/02",
+     "donor": "2018-03-07.10-55-01.11-00-01.school.G421#38",
+     "x": 599,
+     "y": 709,
+     "pasted": 340,
+     "real": 441,
+     "nearby_people": 9,
+     "ratio": 0.771
     },
     {
-     "unit": "G421/2,2/11",
-     "x": 722,
-     "y": 802,
-     "pasted": 499,
-     "real": 386,
+     "unit": "G421/1,2/05",
+     "donor": "2018-03-07.11-10-01.11-15-01.school.G421#123",
+     "x": 469,
+     "y": 697,
+     "pasted": 336,
+     "real": 424,
+     "nearby_people": 8,
+     "ratio": 0.793
+    },
+    {
+     "unit": "G421/1,2/09",
+     "donor": "2018-03-07.11-10-01.11-15-01.school.G421#124",
+     "x": 608,
+     "y": 709,
+     "pasted": 343,
+     "real": 441,
+     "nearby_people": 9,
+     "ratio": 0.778
+    },
+    {
+     "unit": "G421/1,2/12",
+     "donor": "2018-03-07.10-55-01.11-00-01.school.G421#8",
+     "x": 468,
+     "y": 690,
+     "pasted": 331,
+     "real": 424,
+     "nearby_people": 8,
+     "ratio": 0.782
+    },
+    {
+     "unit": "G421/1,2/13",
+     "donor": "2018-03-07.11-10-01.11-15-01.school.G421#124",
+     "x": 492,
+     "y": 684,
+     "pasted": 303,
+     "real": 424,
+     "nearby_people": 7,
+     "ratio": 0.714
+    },
+    {
+     "unit": "G421/1,2/14",
+     "donor": "2018-03-13.15-55-00.16-00-00.school.G421#106",
+     "x": 408,
+     "y": 647,
+     "pasted": 287,
+     "real": 365,
+     "nearby_people": 5,
+     "ratio": 0.787
+    },
+    {
+     "unit": "G421/1,2/16",
+     "donor": "2018-03-07.10-55-01.11-00-01.school.G421#38",
+     "x": 496,
+     "y": 695,
+     "pasted": 334,
+     "real": 432,
      "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.294
+     "ratio": 0.772
+    },
+    {
+     "unit": "G421/1,2/17",
+     "donor": "2018-03-07.11-10-01.11-15-01.school.G421#124",
+     "x": 467,
+     "y": 708,
+     "pasted": 323,
+     "real": 441,
+     "nearby_people": 5,
+     "ratio": 0.733
+    },
+    {
+     "unit": "G421/1,2/20",
+     "donor": "2018-03-07.11-10-01.11-15-01.school.G421#123",
+     "x": 490,
+     "y": 679,
+     "pasted": 315,
+     "real": 410,
+     "nearby_people": 6,
+     "ratio": 0.767
+    },
+    {
+     "unit": "G421/1,2/21",
+     "donor": "2018-03-13.15-55-00.16-00-00.school.G421#106",
+     "x": 422,
+     "y": 649,
+     "pasted": 287,
+     "real": 368,
+     "nearby_people": 6,
+     "ratio": 0.779
+    },
+    {
+     "unit": "G421/1,2/28",
+     "donor": "2018-03-07.11-10-01.11-15-01.school.G421#124",
+     "x": 497,
+     "y": 688,
+     "pasted": 310,
+     "real": 432,
+     "nearby_people": 6,
+     "ratio": 0.716
+    },
+    {
+     "unit": "G421/1,2/29",
+     "donor": "2018-03-07.11-10-01.11-15-01.school.G421#123",
+     "x": 496,
+     "y": 720,
+     "pasted": 342,
+     "real": 441,
+     "nearby_people": 5,
+     "ratio": 0.776
+    },
+    {
+     "unit": "G421/1,2/30",
+     "donor": "2018-03-07.11-10-01.11-15-01.school.G421#124",
+     "x": 607,
+     "y": 691,
+     "pasted": 323,
+     "real": 424,
+     "nearby_people": 6,
+     "ratio": 0.764
+    },
+    {
+     "unit": "G421/2,2/12",
+     "donor": "2018-03-07.11-10-01.11-15-01.school.G421#41",
+     "x": 920,
+     "y": 558,
+     "pasted": 262,
+     "real": 340,
+     "nearby_people": 12,
+     "ratio": 0.771
+    },
+    {
+     "unit": "G421/2,2/19",
+     "donor": "2018-03-13.15-55-00.16-00-00.school.G421#106",
+     "x": 902,
+     "y": 543,
+     "pasted": 263,
+     "real": 336,
+     "nearby_people": 6,
+     "ratio": 0.78
     }
-   ],
-   "by_fitted_line": 0
+   ]
   },
   "G331": {
    "placements": 150,
+   "not_checkable": 50,
    "outside": [
     {
-     "unit": "G331/1,1/12",
+     "unit": "G331/1,1/04",
+     "donor": "2018-03-15.15-15-00.15-20-00.bus.G331#79",
+     "x": 496,
+     "y": 409,
+     "pasted": 188,
+     "real": 262,
+     "nearby_people": 5,
+     "ratio": 0.718
+    },
+    {
+     "unit": "G331/1,1/11",
+     "donor": "2018-03-15.14-55-00.15-00-00.bus.G331#1",
      "x": 498,
-     "y": 401,
-     "pasted": 233,
-     "real": 186,
-     "nearby_people": 28,
-     "from": "nearby people",
-     "ratio": 1.253
+     "y": 410,
+     "pasted": 201,
+     "real": 262,
+     "nearby_people": 5,
+     "ratio": 0.767
     },
     {
-     "unit": "G331/1,1/14",
-     "x": 492,
-     "y": 411,
-     "pasted": 243,
-     "real": 188,
-     "nearby_people": 37,
-     "from": "nearby people",
-     "ratio": 1.293
+     "unit": "G331/1,1/17",
+     "donor": "2018-03-15.14-55-00.15-00-00.bus.G331#1",
+     "x": 504,
+     "y": 407,
+     "pasted": 198,
+     "real": 262,
+     "nearby_people": 5,
+     "ratio": 0.758
     },
     {
-     "unit": "G331/2,1/15",
-     "x": 766,
-     "y": 419,
-     "pasted": 258,
-     "real": 204,
-     "nearby_people": 21,
-     "from": "nearby people",
-     "ratio": 1.265
+     "unit": "G331/1,1/18",
+     "donor": "2018-03-15.15-15-00.15-20-00.bus.G331#32",
+     "x": 496,
+     "y": 409,
+     "pasted": 193,
+     "real": 262,
+     "nearby_people": 5,
+     "ratio": 0.738
     },
     {
-     "unit": "G331/2,1/21",
-     "x": 672,
-     "y": 487,
-     "pasted": 317,
-     "real": 250,
-     "nearby_people": 9,
-     "from": "nearby people",
-     "ratio": 1.268
+     "unit": "G331/1,1/30",
+     "donor": "2018-03-15.15-45-00.15-50-00.bus.G331#3",
+     "x": 496,
+     "y": 410,
+     "pasted": 208,
+     "real": 262,
+     "nearby_people": 5,
+     "ratio": 0.795
+    },
+    {
+     "unit": "G331/3,1/13",
+     "donor": "2018-03-13.16-00-00.16-05-00.bus.G331#3",
+     "x": 1045,
+     "y": 309,
+     "pasted": 289,
+     "real": 230,
+     "nearby_people": 11,
+     "ratio": 1.256
     },
     {
      "unit": "G331/3,1/19",
+     "donor": "2018-03-15.15-15-00.15-20-00.bus.G331#72",
      "x": 1110,
      "y": 275,
      "pasted": 260,
      "real": 205,
      "nearby_people": 15,
-     "from": "nearby people",
-     "ratio": 1.268
-    },
-    {
-     "unit": "G331/3,1/28",
-     "x": 1169,
-     "y": 350,
-     "pasted": 273,
-     "real": 215,
-     "nearby_people": 8,
-     "from": "nearby people",
      "ratio": 1.27
     },
     {
-     "unit": "G331/4,1/07",
-     "x": 1598,
-     "y": 533,
-     "pasted": 370,
-     "real": 292,
-     "nearby_people": 18,
-     "from": "nearby people",
-     "ratio": 1.265
+     "unit": "G331/4,1/02",
+     "donor": "2018-03-15.15-15-00.15-20-00.bus.G331#72",
+     "x": 1396,
+     "y": 299,
+     "pasted": 254,
+     "real": 200,
+     "nearby_people": 11,
+     "ratio": 1.268
+    },
+    {
+     "unit": "G331/4,1/24",
+     "donor": "2018-03-13.16-00-00.16-05-00.bus.G331#3",
+     "x": 1409,
+     "y": 300,
+     "pasted": 252,
+     "real": 200,
+     "nearby_people": 9,
+     "ratio": 1.261
     },
     {
      "unit": "G331/4,1/27",
+     "donor": "2018-03-13.16-00-00.16-05-00.bus.G331#3",
      "x": 1401,
      "y": 289,
      "pasted": 251,
-     "real": 200,
+     "real": 199,
      "nearby_people": 9,
-     "from": "nearby people",
-     "ratio": 1.255
-    },
-    {
-     "unit": "G331/4,1/29",
-     "x": 1448,
-     "y": 472,
-     "pasted": 308,
-     "real": 234,
-     "nearby_people": 9,
-     "from": "nearby people",
-     "ratio": 1.316
+     "ratio": 1.261
     }
-   ],
-   "by_fitted_line": 0
+   ]
   },
   "G638": {
    "placements": 150,
+   "not_checkable": 77,
    "outside": [
     {
+     "unit": "G638/1,2/01",
+     "donor": "2018-03-15.15-15-00.15-20-00.school.G638#21",
+     "x": 508,
+     "y": 569,
+     "pasted": 144,
+     "real": 114,
+     "nearby_people": 6,
+     "ratio": 1.271
+    },
+    {
      "unit": "G638/1,2/04",
+     "donor": "2018-03-15.15-05-00.15-10-00.school.G638#22",
      "x": 502,
      "y": 574,
-     "pasted": 156,
-     "real": 121,
-     "nearby_people": 15,
-     "from": "nearby people",
-     "ratio": 1.289
+     "pasted": 157,
+     "real": 112,
+     "nearby_people": 5,
+     "ratio": 1.399
+    },
+    {
+     "unit": "G638/1,2/15",
+     "donor": "2018-03-15.15-05-00.15-10-00.school.G638#20",
+     "x": 487,
+     "y": 555,
+     "pasted": 148,
+     "real": 114,
+     "nearby_people": 10,
+     "ratio": 1.307
     },
     {
      "unit": "G638/1,2/22",
+     "donor": "2018-03-15.15-05-00.15-10-00.school.G638#22",
      "x": 493,
      "y": 571,
      "pasted": 156,
-     "real": 120,
-     "nearby_people": 14,
-     "from": "nearby people",
-     "ratio": 1.305
+     "real": 112,
+     "nearby_people": 5,
+     "ratio": 1.392
     },
     {
      "unit": "G638/1,2/23",
+     "donor": "2018-03-15.15-05-00.15-10-00.school.G638#17",
      "x": 460,
      "y": 570,
      "pasted": 143,
-     "real": 114,
-     "nearby_people": 13,
-     "from": "nearby people",
-     "ratio": 1.254
-    },
-    {
-     "unit": "G638/1,2/29",
-     "x": 568,
-     "y": 782,
-     "pasted": 172,
-     "real": 131,
+     "real": 112,
      "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.313
+     "ratio": 1.274
     },
     {
-     "unit": "G638/1,3/01",
-     "x": 634,
-     "y": 1003,
-     "pasted": 186,
-     "real": 137,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.358
-    },
-    {
-     "unit": "G638/1,3/03",
-     "x": 638,
-     "y": 1008,
-     "pasted": 186,
-     "real": 140,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.329
-    },
-    {
-     "unit": "G638/1,3/12",
-     "x": 634,
-     "y": 1007,
-     "pasted": 198,
-     "real": 140,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.414
-    },
-    {
-     "unit": "G638/1,3/13",
-     "x": 632,
-     "y": 987,
-     "pasted": 198,
-     "real": 154,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.286
-    },
-    {
-     "unit": "G638/1,3/14",
-     "x": 630,
-     "y": 1014,
-     "pasted": 188,
-     "real": 145,
+     "unit": "G638/1,2/27",
+     "donor": "2018-03-15.15-05-00.15-10-00.school.G638#20",
+     "x": 495,
+     "y": 570,
+     "pasted": 156,
+     "real": 115,
      "nearby_people": 7,
-     "from": "nearby people",
-     "ratio": 1.297
+     "ratio": 1.359
     },
     {
-     "unit": "G638/1,3/17",
-     "x": 628,
-     "y": 1014,
-     "pasted": 188,
-     "real": 145,
-     "nearby_people": 7,
-     "from": "nearby people",
-     "ratio": 1.297
+     "unit": "G638/2,1/05",
+     "donor": "2018-03-15.15-05-00.15-10-00.school.G638#20",
+     "x": 948,
+     "y": 495,
+     "pasted": 136,
+     "real": 108,
+     "nearby_people": 18,
+     "ratio": 1.263
     },
     {
-     "unit": "G638/1,3/19",
-     "x": 634,
-     "y": 1007,
-     "pasted": 198,
-     "real": 140,
+     "unit": "G638/2,1/08",
+     "donor": "2018-03-15.15-05-00.15-10-00.school.G638#22",
+     "x": 936,
+     "y": 514,
+     "pasted": 135,
+     "real": 106,
+     "nearby_people": 15,
+     "ratio": 1.276
+    },
+    {
+     "unit": "G638/2,1/14",
+     "donor": "2018-03-15.15-05-00.15-10-00.school.G638#17",
+     "x": 932,
+     "y": 497,
+     "pasted": 126,
+     "real": 98,
      "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.414
-    },
-    {
-     "unit": "G638/1,3/21",
-     "x": 628,
-     "y": 976,
-     "pasted": 197,
-     "real": 154,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.279
-    },
-    {
-     "unit": "G638/1,3/22",
-     "x": 626,
-     "y": 1016,
-     "pasted": 187,
-     "real": 145,
-     "nearby_people": 7,
-     "from": "nearby people",
-     "ratio": 1.29
-    },
-    {
-     "unit": "G638/1,3/27",
-     "x": 634,
-     "y": 1007,
-     "pasted": 198,
-     "real": 140,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.414
-    },
-    {
-     "unit": "G638/2,1/01",
-     "x": 687,
-     "y": 502,
-     "pasted": 130,
-     "real": 95,
-     "nearby_people": 0,
-     "from": "fitted line",
-     "ratio": 1.367
+     "ratio": 1.288
     },
     {
      "unit": "G638/2,1/20",
+     "donor": "2018-03-15.15-05-00.15-10-00.school.G638#22",
      "x": 710,
      "y": 518,
-     "pasted": 139,
-     "real": 106,
-     "nearby_people": 6,
-     "from": "nearby people",
-     "ratio": 1.305
-    },
-    {
-     "unit": "G638/3,2/04",
-     "x": 1272,
-     "y": 660,
-     "pasted": 141,
-     "real": 112,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.259
-    },
-    {
-     "unit": "G638/3,2/06",
-     "x": 1100,
-     "y": 582,
-     "pasted": 145,
+     "pasted": 140,
      "real": 110,
-     "nearby_people": 10,
-     "from": "nearby people",
-     "ratio": 1.318
+     "nearby_people": 6,
+     "ratio": 1.266
     },
     {
-     "unit": "G638/3,2/10",
-     "x": 1260,
-     "y": 629,
-     "pasted": 158,
-     "real": 123,
-     "nearby_people": 9,
-     "from": "nearby people",
-     "ratio": 1.285
+     "unit": "G638/2,1/25",
+     "donor": "2018-03-15.15-05-00.15-10-00.school.G638#20",
+     "x": 710,
+     "y": 514,
+     "pasted": 143,
+     "real": 111,
+     "nearby_people": 6,
+     "ratio": 1.288
+    },
+    {
+     "unit": "G638/2,1/28",
+     "donor": "2018-03-15.15-05-00.15-10-00.school.G638#17",
+     "x": 938,
+     "y": 498,
+     "pasted": 126,
+     "real": 98,
+     "nearby_people": 11,
+     "ratio": 1.282
+    },
+    {
+     "unit": "G638/3,2/07",
+     "donor": "2018-03-15.15-05-00.15-10-00.school.G638#20",
+     "x": 1023,
+     "y": 568,
+     "pasted": 152,
+     "real": 115,
+     "nearby_people": 6,
+     "ratio": 1.324
     },
     {
      "unit": "G638/3,2/15",
+     "donor": "2018-03-15.15-05-00.15-10-00.school.G638#22",
      "x": 1036,
      "y": 581,
      "pasted": 151,
-     "real": 108,
-     "nearby_people": 7,
-     "from": "nearby people",
-     "ratio": 1.398
+     "real": 116,
+     "nearby_people": 5,
+     "ratio": 1.3
     },
     {
-     "unit": "G638/5,2/10",
-     "x": 1790,
-     "y": 560,
-     "pasted": 117,
-     "real": 89,
+     "unit": "G638/3,2/27",
+     "donor": "2018-03-15.15-05-00.15-10-00.school.G638#20",
+     "x": 976,
+     "y": 548,
+     "pasted": 152,
+     "real": 113,
+     "nearby_people": 11,
+     "ratio": 1.348
+    }
+   ]
+  },
+  "G419": {
+   "placements": 180,
+   "not_checkable": 2,
+   "outside": [
+    {
+     "unit": "G419/2,3/02",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 776,
+     "y": 929,
+     "pasted": 718,
+     "real": 574,
+     "nearby_people": 9,
+     "ratio": 1.251
+    },
+    {
+     "unit": "G419/2,3/03",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#7",
+     "x": 763,
+     "y": 914,
+     "pasted": 730,
+     "real": 576,
+     "nearby_people": 7,
+     "ratio": 1.267
+    },
+    {
+     "unit": "G419/2,3/04",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#7",
+     "x": 824,
+     "y": 932,
+     "pasted": 730,
+     "real": 576,
      "nearby_people": 5,
-     "from": "nearby people",
+     "ratio": 1.267
+    },
+    {
+     "unit": "G419/2,3/05",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#7",
+     "x": 836,
+     "y": 902,
+     "pasted": 677,
+     "real": 541,
+     "nearby_people": 12,
+     "ratio": 1.251
+    },
+    {
+     "unit": "G419/2,3/08",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 822,
+     "y": 954,
+     "pasted": 718,
+     "real": 557,
+     "nearby_people": 5,
+     "ratio": 1.289
+    },
+    {
+     "unit": "G419/2,3/09",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#7",
+     "x": 763,
+     "y": 914,
+     "pasted": 730,
+     "real": 576,
+     "nearby_people": 7,
+     "ratio": 1.267
+    },
+    {
+     "unit": "G419/2,3/14",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#7",
+     "x": 824,
+     "y": 932,
+     "pasted": 730,
+     "real": 576,
+     "nearby_people": 5,
+     "ratio": 1.267
+    },
+    {
+     "unit": "G419/2,3/19",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 866,
+     "y": 903,
+     "pasted": 666,
+     "real": 497,
+     "nearby_people": 32,
+     "ratio": 1.34
+    },
+    {
+     "unit": "G419/2,3/22",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 934,
+     "y": 876,
+     "pasted": 589,
+     "real": 441,
+     "nearby_people": 58,
+     "ratio": 1.335
+    },
+    {
+     "unit": "G419/2,3/23",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 766,
+     "y": 855,
+     "pasted": 606,
+     "real": 412,
+     "nearby_people": 35,
+     "ratio": 1.471
+    },
+    {
+     "unit": "G419/2,3/24",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 878,
+     "y": 922,
+     "pasted": 778,
+     "real": 557,
+     "nearby_people": 17,
+     "ratio": 1.396
+    },
+    {
+     "unit": "G419/2,3/29",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#7",
+     "x": 766,
+     "y": 862,
+     "pasted": 616,
+     "real": 477,
+     "nearby_people": 21,
+     "ratio": 1.292
+    },
+    {
+     "unit": "G419/2,3/30",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 932,
+     "y": 903,
+     "pasted": 664,
+     "real": 496,
+     "nearby_people": 33,
+     "ratio": 1.338
+    },
+    {
+     "unit": "G419/3,3/02",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 1132,
+     "y": 843,
+     "pasted": 486,
+     "real": 380,
+     "nearby_people": 22,
+     "ratio": 1.281
+    },
+    {
+     "unit": "G419/3,3/03",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#7",
+     "x": 1182,
+     "y": 899,
+     "pasted": 572,
+     "real": 435,
+     "nearby_people": 24,
      "ratio": 1.315
     },
     {
-     "unit": "G638/5,2/17",
-     "x": 1790,
-     "y": 560,
-     "pasted": 125,
-     "real": 89,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 1.404
+     "unit": "G419/3,3/05",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 1134,
+     "y": 845,
+     "pasted": 486,
+     "real": 380,
+     "nearby_people": 23,
+     "ratio": 1.28
+    },
+    {
+     "unit": "G419/3,3/09",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 1052,
+     "y": 860,
+     "pasted": 531,
+     "real": 419,
+     "nearby_people": 65,
+     "ratio": 1.267
+    },
+    {
+     "unit": "G419/3,3/14",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 1051,
+     "y": 879,
+     "pasted": 611,
+     "real": 440,
+     "nearby_people": 44,
+     "ratio": 1.388
+    },
+    {
+     "unit": "G419/3,3/16",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#7",
+     "x": 1003,
+     "y": 974,
+     "pasted": 730,
+     "real": 576,
+     "nearby_people": 6,
+     "ratio": 1.267
+    },
+    {
+     "unit": "G419/3,3/27",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 1160,
+     "y": 861,
+     "pasted": 541,
+     "real": 380,
+     "nearby_people": 31,
+     "ratio": 1.423
+    },
+    {
+     "unit": "G419/4,2/03",
+     "donor": "2018-03-13.15-50-01.15-55-01.school.G419#1",
+     "x": 1447,
+     "y": 746,
+     "pasted": 388,
+     "real": 306,
+     "nearby_people": 11,
+     "ratio": 1.269
+    },
+    {
+     "unit": "G419/4,2/17",
+     "donor": "2018-03-09.10-35-00.10-40-00.school.G419#7",
+     "x": 1294,
+     "y": 759,
+     "pasted": 370,
+     "real": 294,
+     "nearby_people": 9,
+     "ratio": 1.259
+    },
+    {
+     "unit": "G419/4,2/23",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 1440,
+     "y": 756,
+     "pasted": 387,
+     "real": 291,
+     "nearby_people": 7,
+     "ratio": 1.33
+    },
+    {
+     "unit": "G419/4,3/01",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 1304,
+     "y": 858,
+     "pasted": 446,
+     "real": 349,
+     "nearby_people": 32,
+     "ratio": 1.278
+    },
+    {
+     "unit": "G419/4,3/25",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#6",
+     "x": 1288,
+     "y": 901,
+     "pasted": 552,
+     "real": 404,
+     "nearby_people": 42,
+     "ratio": 1.365
     }
-   ],
-   "by_fitted_line": 13
+   ]
+  },
+  "G420": {
+   "placements": 150,
+   "not_checkable": 8,
+   "outside": []
+  },
+  "G423": {
+   "placements": 180,
+   "not_checkable": 0,
+   "outside": [
+    {
+     "unit": "G423/2,3/02",
+     "donor": "2018-03-12.10-30-01.10-35-01.school.G423#17",
+     "x": 958,
+     "y": 1039,
+     "pasted": 370,
+     "real": 467,
+     "nearby_people": 5,
+     "ratio": 0.791
+    },
+    {
+     "unit": "G423/2,3/04",
+     "donor": "2018-03-12.11-10-01.11-15-01.school.G423#41",
+     "x": 958,
+     "y": 1039,
+     "pasted": 369,
+     "real": 463,
+     "nearby_people": 7,
+     "ratio": 0.797
+    },
+    {
+     "unit": "G423/2,3/09",
+     "donor": "2018-03-12.10-30-01.10-35-01.school.G423#17",
+     "x": 954,
+     "y": 1038,
+     "pasted": 370,
+     "real": 465,
+     "nearby_people": 6,
+     "ratio": 0.795
+    },
+    {
+     "unit": "G423/2,3/26",
+     "donor": "2018-03-12.11-10-01.11-15-01.school.G423#41",
+     "x": 959,
+     "y": 1044,
+     "pasted": 370,
+     "real": 465,
+     "nearby_people": 6,
+     "ratio": 0.796
+    },
+    {
+     "unit": "G423/3,1/16",
+     "donor": "2018-03-12.11-10-01.11-15-01.school.G423#33",
+     "x": 1030,
+     "y": 430,
+     "pasted": 119,
+     "real": 94,
+     "nearby_people": 92,
+     "ratio": 1.262
+    }
+   ]
+  },
+  "G424": {
+   "placements": 180,
+   "not_checkable": 69,
+   "outside": [
+    {
+     "unit": "G424/2,0/16",
+     "donor": "2018-03-13.17-05-03.17-10-03.school.G424#12",
+     "x": 825,
+     "y": 230,
+     "pasted": 25,
+     "real": 38,
+     "nearby_people": 5,
+     "ratio": 0.667
+    },
+    {
+     "unit": "G424/4,0/14",
+     "donor": "2018-03-13.17-05-03.17-10-03.school.G424#12",
+     "x": 1396,
+     "y": 220,
+     "pasted": 24,
+     "real": 34,
+     "nearby_people": 7,
+     "ratio": 0.705
+    },
+    {
+     "unit": "G424/4,0/30",
+     "donor": "2018-03-13.17-05-03.17-10-03.school.G424#12",
+     "x": 1492,
+     "y": 254,
+     "pasted": 29,
+     "real": 46,
+     "nearby_people": 8,
+     "ratio": 0.632
+    },
+    {
+     "unit": "G424/5,0/06",
+     "donor": "2018-03-13.17-05-03.17-10-03.school.G424#12",
+     "x": 1607,
+     "y": 240,
+     "pasted": 25,
+     "real": 42,
+     "nearby_people": 7,
+     "ratio": 0.603
+    },
+    {
+     "unit": "G424/5,0/23",
+     "donor": "2018-03-13.17-05-03.17-10-03.school.G424#12",
+     "x": 1614,
+     "y": 245,
+     "pasted": 26,
+     "real": 38,
+     "nearby_people": 17,
+     "ratio": 0.685
+    },
+    {
+     "unit": "G424/5,1/11",
+     "donor": "2018-03-13.17-05-03.17-10-03.school.G424#12",
+     "x": 1662,
+     "y": 288,
+     "pasted": 33,
+     "real": 52,
+     "nearby_people": 10,
+     "ratio": 0.638
+    },
+    {
+     "unit": "G424/5,1/29",
+     "donor": "2018-03-13.17-05-03.17-10-03.school.G424#12",
+     "x": 1872,
+     "y": 300,
+     "pasted": 37,
+     "real": 54,
+     "nearby_people": 19,
+     "ratio": 0.685
+    }
+   ]
+  },
+  "G340": {
+   "placements": 60,
+   "not_checkable": 32,
+   "outside": [
+    {
+     "unit": "G340/2,0/10",
+     "donor": "2018-03-15.15-50-04.15-55-04.bus.G340#7",
+     "x": 934,
+     "y": 124,
+     "pasted": 80,
+     "real": 55,
+     "nearby_people": 6,
+     "ratio": 1.448
+    },
+    {
+     "unit": "G340/2,0/17",
+     "donor": "2018-03-15.15-50-04.15-55-04.bus.G340#7",
+     "x": 744,
+     "y": 121,
+     "pasted": 78,
+     "real": 56,
+     "nearby_people": 7,
+     "ratio": 1.395
+    },
+    {
+     "unit": "G340/2,0/21",
+     "donor": "2018-03-15.15-50-04.15-55-04.bus.G340#7",
+     "x": 842,
+     "y": 111,
+     "pasted": 81,
+     "real": 52,
+     "nearby_people": 5,
+     "ratio": 1.56
+    },
+    {
+     "unit": "G340/2,0/29",
+     "donor": "2018-03-15.15-50-04.15-55-04.bus.G340#7",
+     "x": 836,
+     "y": 112,
+     "pasted": 81,
+     "real": 52,
+     "nearby_people": 6,
+     "ratio": 1.545
+    },
+    {
+     "unit": "G340/3,0/11",
+     "donor": "2018-03-15.15-50-04.15-55-04.bus.G340#7",
+     "x": 990,
+     "y": 260,
+     "pasted": 168,
+     "real": 113,
+     "nearby_people": 7,
+     "ratio": 1.489
+    },
+    {
+     "unit": "G340/3,0/15",
+     "donor": "2018-03-15.15-50-04.15-55-04.bus.G340#7",
+     "x": 1178,
+     "y": 263,
+     "pasted": 168,
+     "real": 118,
+     "nearby_people": 8,
+     "ratio": 1.426
+    },
+    {
+     "unit": "G340/3,0/23",
+     "donor": "2018-03-15.15-50-04.15-55-04.bus.G340#7",
+     "x": 1156,
+     "y": 267,
+     "pasted": 168,
+     "real": 119,
+     "nearby_people": 7,
+     "ratio": 1.414
+    }
+   ]
+  },
+  "G328": {
+   "placements": 180,
+   "not_checkable": 106,
+   "outside": [
+    {
+     "unit": "G328/2,2/14",
+     "donor": "2018-03-11.14-15-01.14-20-01.school.G328#15",
+     "x": 730,
+     "y": 617,
+     "pasted": 34,
+     "real": 26,
+     "nearby_people": 6,
+     "ratio": 1.299
+    },
+    {
+     "unit": "G328/2,2/28",
+     "donor": "2018-03-11.14-15-01.14-20-01.school.G328#15",
+     "x": 722,
+     "y": 616,
+     "pasted": 33,
+     "real": 26,
+     "nearby_people": 8,
+     "ratio": 1.251
+    }
+   ]
   }
  },
  "after": {
   "G419": {
    "placements": 180,
-   "outside": [],
-   "by_fitted_line": 1
+   "not_checkable": 0,
+   "outside": [
+    {
+     "unit": "G419/4,2/25",
+     "donor": "2018-03-09.10-35-00.10-40-00.school.G419#7",
+     "x": 1462,
+     "y": 680,
+     "pasted": 567,
+     "real": 314,
+     "nearby_people": 6,
+     "ratio": 1.807
+    }
+   ]
   },
   "G420": {
    "placements": 150,
-   "outside": [],
-   "by_fitted_line": 34
+   "not_checkable": 15,
+   "outside": []
   },
   "G423": {
    "placements": 180,
-   "outside": [],
-   "by_fitted_line": 0
+   "not_checkable": 0,
+   "outside": []
   },
   "G424": {
    "placements": 180,
-   "outside": [],
-   "by_fitted_line": 33
+   "not_checkable": 91,
+   "outside": []
   },
   "G340": {
    "placements": 60,
-   "outside": [],
-   "by_fitted_line": 10
+   "not_checkable": 36,
+   "outside": []
   },
   "G328": {
    "placements": 180,
-   "outside": [],
-   "by_fitted_line": 86
+   "not_checkable": 100,
+   "outside": []
   },
   "G299": {
    "placements": 300,
-   "outside": [],
-   "by_fitted_line": 12
+   "not_checkable": 17,
+   "outside": []
   },
   "G330": {
    "placements": 420,
+   "not_checkable": 4,
    "outside": [
     {
-     "unit": "G330/0,1/02",
-     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#12",
-     "x": 64,
+     "unit": "G330/0,1/01",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#34",
+     "x": 62,
      "y": 509,
-     "pasted": 126,
-     "real": 97,
-     "nearby_people": 14,
-     "from": "nearby people",
-     "ratio": 1.301
+     "pasted": 141,
+     "real": 108,
+     "nearby_people": 10,
+     "ratio": 1.31
     },
     {
-     "unit": "G330/0,1/03",
+     "unit": "G330/0,1/07",
      "donor": "2018-03-11.16-15-00.16-20-00.school.G330#95",
-     "x": 56,
-     "y": 508,
-     "pasted": 128,
-     "real": 96,
-     "nearby_people": 11,
-     "from": "nearby people",
-     "ratio": 1.338
-    },
-    {
-     "unit": "G330/0,1/04",
-     "donor": "2018-03-11.16-15-00.16-20-00.school.G330#112",
-     "x": 66,
-     "y": 515,
-     "pasted": 128,
-     "real": 98,
-     "nearby_people": 35,
-     "from": "nearby people",
-     "ratio": 1.301
+     "x": 70,
+     "y": 507,
+     "pasted": 138,
+     "real": 108,
+     "nearby_people": 8,
+     "ratio": 1.284
     },
     {
      "unit": "G330/0,1/13",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#182",
+     "x": 64,
+     "y": 525,
+     "pasted": 140,
+     "real": 108,
+     "nearby_people": 10,
+     "ratio": 1.298
+    },
+    {
+     "unit": "G330/0,1/19",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
+     "x": 218,
+     "y": 514,
+     "pasted": 93,
+     "real": 119,
+     "nearby_people": 7,
+     "ratio": 0.779
+    },
+    {
+     "unit": "G330/0,1/21",
+     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#203",
+     "x": 200,
+     "y": 513,
+     "pasted": 89,
+     "real": 119,
+     "nearby_people": 7,
+     "ratio": 0.751
+    },
+    {
+     "unit": "G330/0,1/23",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#245",
+     "x": 62,
+     "y": 517,
+     "pasted": 144,
+     "real": 113,
+     "nearby_people": 18,
+     "ratio": 1.278
+    },
+    {
+     "unit": "G330/0,2/02",
      "donor": "2018-03-11.16-15-00.16-20-00.school.G330#0",
-     "x": 66,
-     "y": 519,
-     "pasted": 129,
-     "real": 98,
-     "nearby_people": 43,
-     "from": "nearby people",
+     "x": 198,
+     "y": 568,
+     "pasted": 174,
+     "real": 138,
+     "nearby_people": 6,
+     "ratio": 1.258
+    },
+    {
+     "unit": "G330/0,2/05",
+     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#202",
+     "x": 174,
+     "y": 567,
+     "pasted": 172,
+     "real": 124,
+     "nearby_people": 21,
+     "ratio": 1.387
+    },
+    {
+     "unit": "G330/0,2/06",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
+     "x": 190,
+     "y": 557,
+     "pasted": 159,
+     "real": 116,
+     "nearby_people": 21,
+     "ratio": 1.368
+    },
+    {
+     "unit": "G330/0,2/10",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#163",
+     "x": 184,
+     "y": 558,
+     "pasted": 161,
+     "real": 121,
+     "nearby_people": 19,
+     "ratio": 1.334
+    },
+    {
+     "unit": "G330/0,2/15",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#35",
+     "x": 165,
+     "y": 561,
+     "pasted": 180,
+     "real": 144,
+     "nearby_people": 20,
+     "ratio": 1.254
+    },
+    {
+     "unit": "G330/0,2/17",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#34",
+     "x": 202,
+     "y": 671,
+     "pasted": 229,
+     "real": 174,
+     "nearby_people": 10,
      "ratio": 1.313
     },
     {
-     "unit": "G330/0,1/15",
-     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
-     "x": 68,
-     "y": 522,
-     "pasted": 129,
-     "real": 102,
-     "nearby_people": 39,
-     "from": "nearby people",
-     "ratio": 1.267
-    },
-    {
-     "unit": "G330/0,1/17",
-     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#194",
-     "x": 46,
-     "y": 519,
-     "pasted": 136,
-     "real": 99,
-     "nearby_people": 29,
-     "from": "nearby people",
-     "ratio": 1.377
-    },
-    {
-     "unit": "G330/0,1/24",
-     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#200",
-     "x": 46,
-     "y": 519,
-     "pasted": 136,
-     "real": 99,
-     "nearby_people": 29,
-     "from": "nearby people",
-     "ratio": 1.377
-    },
-    {
-     "unit": "G330/0,1/25",
-     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#245",
-     "x": 55,
-     "y": 521,
-     "pasted": 134,
-     "real": 102,
-     "nearby_people": 33,
-     "from": "nearby people",
-     "ratio": 1.312
-    },
-    {
-     "unit": "G330/0,1/27",
-     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#203",
-     "x": 62,
-     "y": 517,
-     "pasted": 129,
-     "real": 97,
-     "nearby_people": 38,
-     "from": "nearby people",
-     "ratio": 1.333
-    },
-    {
-     "unit": "G330/3,1/15",
-     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#34",
-     "x": 1080,
-     "y": 364,
-     "pasted": 66,
-     "real": 87,
-     "nearby_people": 5,
-     "from": "nearby people",
-     "ratio": 0.759
-    },
-    {
-     "unit": "G330/3,2/30",
-     "donor": "2018-03-11.16-15-00.16-20-00.school.G330#114",
-     "x": 1027,
-     "y": 707,
-     "pasted": 213,
-     "real": 170,
-     "nearby_people": 9,
-     "from": "nearby people",
-     "ratio": 1.254
+     "unit": "G330/0,2/24",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#163",
+     "x": 184,
+     "y": 558,
+     "pasted": 161,
+     "real": 121,
+     "nearby_people": 19,
+     "ratio": 1.334
     }
-   ],
-   "by_fitted_line": 8
+   ]
   },
   "G336": {
    "placements": 240,
-   "outside": [],
-   "by_fitted_line": 48
+   "not_checkable": 69,
+   "outside": []
   },
   "G341": {
    "placements": 120,
-   "outside": [],
-   "by_fitted_line": 17
+   "not_checkable": 32,
+   "outside": []
   },
   "G436": {
    "placements": 270,
-   "outside": [
-    {
-     "unit": "G436/5,0/09",
-     "donor": "2018-03-07.17-00-01.17-05-01.hospital.G436#26",
-     "x": 1663,
-     "y": 153,
-     "pasted": 35,
-     "real": 45,
-     "nearby_people": 18,
-     "from": "nearby people",
-     "ratio": 0.784
-    },
-    {
-     "unit": "G436/5,0/11",
-     "donor": "2018-03-07.17-00-01.17-05-01.hospital.G436#34",
-     "x": 1661,
-     "y": 155,
-     "pasted": 35,
-     "real": 45,
-     "nearby_people": 12,
-     "from": "nearby people",
-     "ratio": 0.781
-    },
-    {
-     "unit": "G436/5,0/29",
-     "donor": "2018-03-07.17-00-01.17-05-01.hospital.G436#35",
-     "x": 1665,
-     "y": 153,
-     "pasted": 35,
-     "real": 45,
-     "nearby_people": 18,
-     "from": "nearby people",
-     "ratio": 0.786
-    }
-   ],
-   "by_fitted_line": 45
+   "not_checkable": 178,
+   "outside": []
   },
   "G421": {
-   "placements": 246,
-   "outside": [],
-   "by_fitted_line": 0
+   "placements": 244,
+   "not_checkable": 0,
+   "outside": []
   },
   "G331": {
    "placements": 150,
-   "outside": [],
-   "by_fitted_line": 2
+   "not_checkable": 44,
+   "outside": []
   },
   "G638": {
    "placements": 150,
-   "outside": [],
-   "by_fitted_line": 11
+   "not_checkable": 75,
+   "outside": []
   }
  }
 }
