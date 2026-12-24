@@ -14,6 +14,7 @@ import numpy as np
 from . import config as cfg
 from . import manifest, video
 from .composite import MIDDLE, Heights, blend, clean, cut, is_empty
+from .detect import check_writable
 from .footage import BACKGROUND
 from .objects import base_map, hidden_share
 from .trials import clips_of, real_rows, usable_zones
@@ -138,7 +139,8 @@ def identity_choices(camera: str) -> list[dict]:
 def cut_identity(camera: str, segmenter) -> list[dict]:
     """Cuts out real people, up to the limit per zone if there is one, with the donor outline check."""
     limit = IDENTITY_PER_ZONE.get(cfg.SPLIT[camera], np.inf)
-    folder, out, have = cfg.DATA / "identity" / camera, [], {}
+    folder, out, have = cfg.WORK / "identity" / camera, [], {}
+    check_writable(folder, cfg.SPLIT[camera])
     folder.mkdir(parents=True, exist_ok=True)
     for old in folder.glob("*.npz"):
         old.unlink()

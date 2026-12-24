@@ -11,11 +11,11 @@ from collections import defaultdict
 
 from . import config as cfg
 from . import manifest, video
-from .detect import Detector, confident
+from .detect import Detector, check_writable, confident
 from .labels import camera_of
 from .zones import assign, is_hit, spread
 
-RAW = cfg.DATA / "raw"
+RAW = cfg.WORK / "raw"
 
 
 def usable_zones(camera: str, cameras: dict | None = None) -> dict[str, dict]:
@@ -96,6 +96,7 @@ def save(rows: list[dict], split: str, name: str) -> None:
         if cfg.SPLIT[camera_of(row["clip"])] != split:
             raise ValueError(f"{row['clip']} does not belong in {split}")
     path = RAW / split / f"{name}.jsonl"
+    check_writable(path, split)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("".join(json.dumps(r) + "\n" for r in rows))
 

@@ -6,13 +6,19 @@ Stages: donors (cut people out), plan (choose places), then the scored stages.
 import argparse
 import hashlib
 import json
+import os
+import subprocess
+import sys
 import time
+from datetime import datetime, timezone
+from pathlib import Path
 
 from . import composite, controls, manifest, objects, report, trials
 from . import config as cfg
+from .detect import check_writable
 from .footage import BACKGROUND
 
-PLANS = cfg.DATA / "plans"
+PLANS = cfg.WORK / "plans"
 FROZEN = cfg.ROOT / "frozen.json"
 SCORED = ("real", "reencoded", "synthetic", "placebo", "identity")
 
@@ -34,6 +40,7 @@ def cut_people(names) -> None:
 def make_plan(split: str) -> None:
     from concurrent.futures import ProcessPoolExecutor
 
+    check_writable(PLANS, split)
     PLANS.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(4) as pool:
         placed = list(pool.map(composite.plan, cameras(split)))
@@ -66,7 +73,7 @@ def check_inputs(split: str) -> str:
     for p in json.loads(plan.read_text())["synthetic"]:
         if donors.get((p["camera"], p["file"])) != p["donor"] or p["donor"] in rejected:
             raise SystemExit(f"{p['unit']}: the plan does not match the cutouts; plan again")
-    folders = [f for c in cameras(split) for f in (composite.DONORS / c, cfg.DATA / "identity" / c)]
+    folders = [f for c in cameras(split) for f in (composite.DONORS / c, cfg.WORK / "identity" / c)]
     for path in [plan, *sorted(p for f in folders for p in f.iterdir())]:
         total.update(path.name.encode() + hashlib.sha256(path.read_bytes()).digest())
     return total.hexdigest()
@@ -100,7 +107,7 @@ def prepared() -> dict:
             "label tracks": _sha(manifest.TRACKS / f"{k}.json" for k in clips),
             "clips and roles": _sha([cfg.MANIFEST]),
             "placements and placebo patches": _sha([PLANS / "held_out.json"]),
-            "identity people": _sha(p for c in names for p in (cfg.DATA / "identity" / c).iterdir()),
+            "identity people": _sha(p for c in names for p in (cfg.WORK / "identity" / c).iterdir()),
         },
     }
 
@@ -127,7 +134,7 @@ def score(split: str, stage: str, detector) -> None:
         rows = trials.detect_original(rows, detector, controls.CHANGES)
     elif stage == "identity":
         chosen = [p for c in cameras(split) for p in
-                  json.loads((cfg.DATA / "identity" / c / "chosen.json").read_text())]
+                  json.loads((cfg.WORK / "identity" / c / "chosen.json").read_text())]
         rows = composite.run_placements(chosen, detector, controls.make_identity)
     else:
         work = {"synthetic": composite.synthesise, "placebo": controls.make_placebo,
@@ -161,22 +168,45 @@ def held_out_run() -> None:
     print(report.headline(json.loads(report.path_of("held_out").read_text())))
 
 
-def rebuild() -> int:
+def new_folder(path: Path) -> Path:
+    """Creates the folder a rebuild writes to. It must be new, and away from anything published."""
+    from . import detect
+
+    path = path.resolve()
+    if path.exists():
+        raise SystemExit(f"{path} already exists; a rebuild only writes to a new folder")
+    if detect.is_published(path):
+        raise SystemExit(f"{path} is inside the published data; choose another folder")
+    if path.is_relative_to(cfg.ROOT) and not path.is_relative_to(cfg.DATA.resolve()):
+        raise SystemExit(f"{path} is inside the repository but not in data/, so git would see it")
+    path.mkdir(parents=True)
+    return path
+
+
+def rebuild(into: Path | None = None) -> int:
+    """Rebuilds the held-out detections in a new folder, in a process that writes nowhere else."""
+    from . import detect
+
+    detect.open_rebuild()
+    name = f"rebuilt-{datetime.now(timezone.utc):%Y%m%d-%H%M%S}"
+    folder = new_folder(into or cfg.DATA / name)
+    print("writing to", folder, flush=True)
+    return subprocess.run([sys.executable, "-m", "proofofsight.run", "rebuild"],
+                          env=os.environ | {"PROOFOFSIGHT_WORK": str(folder)}, cwd=cfg.ROOT).returncode
+
+
+def rebuild_here() -> int:
     """Recreates every held-out detection from the clips and compares with the published report."""
     from . import detect, verify
 
     detect.open_rebuild()
-    published = trials.RAW
-    trials.RAW = cfg.DATA / "rebuilt"
-    try:
-        cut_people(cameras("held_out"))
-        make_plan("held_out")
-        tool = detect.Detector(held_out_open=True)
-        for stage in SCORED:
-            score("held_out", stage, tool)
-        problems = verify.check_numbers("held_out")
-    finally:
-        trials.RAW = published
+    detect.check_writable(PLANS, "held_out")
+    cut_people(cameras("held_out"))
+    make_plan("held_out")
+    tool = detect.Detector(held_out_open=True)
+    for stage in SCORED:
+        score("held_out", stage, tool)
+    problems = verify.check_numbers("held_out")
     for p in problems[:20]:
         print("differs:", p)
     print("rebuilt report matches" if not problems else f"{len(problems)} numbers differ")
@@ -190,6 +220,7 @@ def main() -> None:
     parser.add_argument("--split", default="development", choices=("development", "held_out"),
                         help="for the donors and plan stages; the others score development only")
     parser.add_argument("--cameras", nargs="+", help="only for the donors stage")
+    parser.add_argument("--into", type=Path, help="new folder for a rebuild (default: data/rebuilt-<time>)")
     detector, args = None, parser.parse_args()
     for stage in args.stages:
         began = time.time()
@@ -200,10 +231,11 @@ def main() -> None:
         elif stage == "held-out":
             held_out_run()
         elif stage == "freeze":
+            check_writable(PLANS, "held_out")  # frozen.json describes the published inputs
             FROZEN.write_text(json.dumps(prepared(), indent=1) + "\n")
             print(FROZEN.read_text())
         elif stage == "rebuild":
-            raise SystemExit(rebuild())
+            raise SystemExit(rebuild(args.into) if cfg.WORK == cfg.DATA else rebuild_here())
         elif stage == "report":
             from . import page
 

@@ -1,9 +1,12 @@
 """Fixed choices from SPEC.md. Changing any of these changes the experiment."""
 
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
+# Where cutouts, plans and detections go. A rebuild sets this to a new folder; inputs stay in DATA.
+WORK = Path(os.environ.get("PROOFOFSIGHT_WORK") or DATA)
 MANIFEST = ROOT / "manifest.json"
 
 BUCKET = "https://mevadata-public-01.s3.amazonaws.com/"

@@ -13,14 +13,15 @@ import numpy as np
 
 from . import config as cfg
 from . import manifest, video
+from .detect import check_writable
 from .footage import BACKGROUND
 from .labels import camera_of
 from .objects import base_map, can_stand, hidden_share, hides, occupied, on_vehicle
 from .trials import clips_of, real_rows, usable_zones
 from .zones import foot, is_cut_off, zone_of
 
-DONORS = cfg.DATA / "donors"
-ACTIVITY = cfg.DATA / "activity"
+DONORS = cfg.WORK / "donors"
+ACTIVITY = cfg.WORK / "activity"
 REJECTED = cfg.ROOT / "rejected_donors.json"
 LISTED = cfg.ROOT / "donors.json"
 PLACEMENTS = 30
@@ -259,6 +260,7 @@ def prepare_donors(camera: str, segmenter) -> dict:
     """
     listed = json.loads(LISTED.read_text()).get(camera) if LISTED.exists() else None
     folder, heights = DONORS / camera, Heights(camera)
+    check_writable(folder, cfg.SPLIT[camera])
     folder.mkdir(parents=True, exist_ok=True)
     for old in folder.glob("*.npz"):
         old.unlink()

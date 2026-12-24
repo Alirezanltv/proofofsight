@@ -4,6 +4,7 @@ import hashlib
 import json
 import subprocess
 from datetime import datetime, timezone
+from pathlib import Path
 
 import numpy as np
 
@@ -78,6 +79,22 @@ def open_rebuild() -> None:
         raise PermissionError("there is no finished held-out run to reproduce")
     if json.loads(LEDGER.read_text())["preregistration_sha256"] != _hash():
         raise PermissionError("PREREGISTRATION.md changed after scoring")
+
+
+PUBLISHED = ("donors", "identity", "plans", "raw", "activity", "background", "tracks", "labels", "video")
+
+
+def is_published(path: Path) -> bool:
+    """Is this inside one of the folders that the published result was made from?"""
+    path = Path(path).resolve()
+    return any(path.is_relative_to((cfg.DATA / name).resolve()) for name in PUBLISHED)
+
+
+def check_writable(path: Path, split: str) -> None:
+    """Refuses to replace held-out cutouts, plans or detections once the result is published."""
+    finished = LEDGER.exists() and json.loads(LEDGER.read_text()).get("completed")
+    if split == "held_out" and finished and is_published(path):
+        raise PermissionError(f"{path} belongs to the published held-out result and is frozen")
 
 
 def check_allowed(clip: str, held_out_open: bool) -> None:

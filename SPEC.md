@@ -454,7 +454,7 @@ On the held-out layout, with made-up scores and no detector, the check runs thro
 
 - `uv run pytest`
 - `uv run python -m proofofsight.verify`, plus tests that break each of its four conditions and confirm it exits non-zero
-- `uv run python -m proofofsight.run rebuild` rebuilds the report from the downloaded clips
+- `uv run python -m proofofsight.run rebuild` rebuilds the held-out detections from the downloaded clips in a new folder and compares the numbers with the published report. Until the held-out run it would have replaced the frozen cutouts and plans; it now refuses to.
 
 ## Known limits
 
