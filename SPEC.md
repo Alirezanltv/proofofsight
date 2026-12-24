@@ -454,7 +454,8 @@ On the held-out layout, with made-up scores and no detector, the check runs thro
 
 - `uv run pytest`
 - `uv run python -m proofofsight.verify`, plus tests that break each of its four conditions and confirm it exits non-zero
-- `uv run python -m proofofsight.run rebuild` rebuilds the held-out detections from the downloaded clips in a new folder and compares the numbers with the published report. Until the held-out run it would have replaced the frozen cutouts and plans; it now refuses to.
+- `uv run python -m proofofsight.run rebuild` rebuilds the held-out detections from the downloaded clips in a new folder and compares the numbers with the published report. Until the held-out run it would have replaced the frozen cutouts and plans; it now refuses to. `--into FOLDER` picks another new folder. In it, `identity/<camera>/chosen.json` stores the full path of each cutout, so that text differs from the published file; nothing else in it does.
+- `uv run python -m proofofsight.manifest` fetches the labels of the published clips. It leaves `manifest.json` as it is, because choosing the clips again would undo the later layout.
 
 ## After the result
 

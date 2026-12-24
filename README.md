@@ -1,30 +1,35 @@
-# ProofOfSight: hypothesis test
+# ProofOfSight: do pasted people reveal a camera's blind zones?
 
-**Question:** if you paste synthetic people into footage from a fixed security camera, are the zones where a detector misses them the same zones where it misses real people?
+**Question:** if you paste synthetic people into footage from a fixed security camera, does a detector miss them in the same zones where it misses real people?
 
-**Answer so far: INCONCLUSIVE.** Four of the five rules fixed in advance held on 90 zones of 9 cameras. One control on the pasting itself did not (94.1% agreement, 95% needed). Read [REPORT.md](REPORT.md) for the result and its limits, [PREREGISTRATION.md](PREREGISTRATION.md) for the rules, and [SPEC.md](SPEC.md) for the plan. [EXPLORATORY.md](EXPLORATORY.md) holds what was worked out after the result.
+**Verdict: INCONCLUSIVE.** Four of the five rules set in advance held, on 90 zones of 9 cameras. Across zones, detection of real and pasted people rose and fell together (correlation 0.77). But a control on the pasting failed: real people cut out and put back got the same answer 94.1% of the time, and 95% was needed.
 
-## Check the result
+![Two maps of the same gym camera, with the share of real people and of pasted people found in each zone](results/heatmaps_held_out.png)
+
+## Limits
+
+- One detector, one site, public daytime footage. This says nothing about live performance.
+- Pasted people were found 21 points more often than real people. The reason is unknown.
+- Some real people were filmed by several cameras, so the intervals may be too narrow.
+- The rules were committed here before the test, not registered elsewhere.
+
+More: [result](REPORT.md), [rules](PREREGISTRATION.md), [plan and log](SPEC.md), [later analysis](EXPLORATORY.md).
+
+## Rerun it
+
+You need Linux, [uv](https://docs.astral.sh/uv/), FFmpeg with x264, an NVIDIA graphics card and about 45 GB of disk.
 
 ```
-uv run pytest
-uv run python -m proofofsight.verify
+uv sync                                                   # packages, 7 GB
+uv run pytest                                             # needs no footage
+uv run python -m proofofsight.manifest                    # labels, 0.3 GB
+uv run python -m proofofsight.download --splits held_out  # video, 21 GB
+uv run python -m proofofsight.footage --splits held_out   # background pictures
+uv run python -m proofofsight.run rebuild                 # about 3 hours on an RTX 5070
 ```
 
-`verify` recomputes every published number from the saved detections in `data/`, which is not in git.
+The rebuild uses a new folder and compares every number with the published result. **A full rebuild matched exactly on one machine.** `proofofsight.verify` needs the original detections, which are too large for git, so it fails in a fresh clone.
 
-## Rebuild it from the video clips
+## Credits
 
-```
-uv run python -m proofofsight.run rebuild
-```
-
-- This cuts out the people, plans the pastes and runs the detector again on all held-out cameras. It then compares the numbers with the published report. It takes about three hours on an RTX 5070 graphics card.
-- Everything goes to a new folder, `data/rebuilt-<time>`. Use `--into FOLDER` to choose another; it must not exist yet.
-- Once the held-out run is finished, the code refuses to overwrite its cutouts, identity people, plans and detections.
-- `identity/<camera>/chosen.json` stores the full path of each cutout, so that text differs from the published file. Nothing else in it does.
-- It needs the clips, labels and background images already in `data/`. It does not rebuild those, or the hand-drawn masks.
-
-## Sources
-
-Footage and labels: Multiview Extended Video with Activities (MEVA), mevadata.org, licensed CC-BY-4.0. Detector: RT-DETRv2 R18. Outlines: SAM 2.1. Both are Apache-2.0.
+Built with [Claude Code](https://claude.com/claude-code). Code: [Apache-2.0](LICENSE). Footage and labels: [Multiview Extended Video with Activities (MEVA)](https://mevadata.org) by Kitware and IARPA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), edited ([details](NOTICE)).

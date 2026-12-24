@@ -1,0 +1,42 @@
+ProofOfSight
+Copyright 2026 Alirezanltv
+
+The code and text in this repository are licensed under the Apache License,
+Version 2.0. See LICENSE.
+
+------------------------------------------------------------------------------
+Material from the MEVA dataset (CC BY 4.0)
+------------------------------------------------------------------------------
+
+"Multiview Extended Video with Activities" (MEVA) dataset by Kitware Inc. and
+the Intelligence Advanced Research Projects Activity (IARPA), licensed under a
+Creative Commons Attribution 4.0 International License.
+
+  Dataset: https://mevadata.org
+  License: https://creativecommons.org/licenses/by/4.0/
+
+These files contain or are derived from MEVA footage and labels. The MEVA
+material in them stays under CC BY 4.0:
+
+  results/*.png, docs/*.png
+      Camera pictures. Changed: averaged over time, which removes people who
+      move but leaves blurred outlines of some who sat still; faded to grey;
+      some cropped; covered with coloured zones and numbers.
+  manifest.json, objects.json, donors.json, rejected_donors.json,
+  same_person.json, audit_sizes.json, results/*.json
+      Data derived from the videos and labels. Changed: clips selected, label
+      tracks merged and linked, fixed objects outlined by hand, people judged
+      by eye, and detection results summarised.
+
+Kitware and IARPA do not endorse this project or its results.
+
+------------------------------------------------------------------------------
+Downloaded when you run the code, not included here
+------------------------------------------------------------------------------
+
+  RT-DETRv2 R18 weights (PekingU/rtdetr_v2_r18vd)          Apache-2.0
+  SAM 2.1 small weights (facebook/sam2.1-hiera-small)      Apache-2.0
+  Python packages                                          see uv.lock; each has its own licence
+      The PyTorch build pulls in NVIDIA CUDA libraries, which are proprietary
+      and covered by NVIDIA's own licence terms.
+  FFmpeg with x264, installed by you and run as a separate program (GPL)

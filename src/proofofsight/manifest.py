@@ -2,6 +2,7 @@
 
 import json
 import os
+import tarfile
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -152,10 +153,40 @@ def load() -> dict:
     return json.loads(cfg.MANIFEST.read_text())
 
 
+def _archives() -> list:
+    """Largest first. A clip that is in several archives is read from the last of them."""
+    return sorted(LABELS.glob("*.tar.gz"), key=lambda p: -p.stat().st_size)
+
+
+def _names_in(path) -> set[str]:
+    with tarfile.open(path, mode="r|gz") as archive:
+        return {m.name.rsplit("/", 1)[-1].removesuffix(".geom.yml") for m in archive if m.name.endswith(".geom.yml")}
+
+
+def save_listed_tracks() -> int:
+    """Writes the label tracks of the clips in manifest.json that lack them. Never changes manifest.json."""
+    listed = {c["clip"] for v in load()["cameras"].values() for c in v["clips"]}
+    missing = {c for c in listed if not (TRACKS / f"{c}.json").exists()}
+    if not missing:
+        return 0
+    fetch_labels()
+    TRACKS.mkdir(parents=True, exist_ok=True)
+    archives, source, jobs = _archives(), {}, defaultdict(set)
+    with ProcessPoolExecutor(8) as pool:
+        for path, names in zip(archives, pool.map(_names_in, archives)):
+            source.update(dict.fromkeys(names & missing, str(path)))
+        if lost := missing - source.keys():
+            raise SystemExit(f"no labels found for {sorted(lost)}")
+        for clip in missing:
+            jobs[source[clip]].add(clip)
+        list(pool.map(_save_tracks, jobs.items()))
+    return len(missing)
+
+
 def build() -> dict:
     fetch_labels()
     TRACKS.mkdir(parents=True, exist_ok=True)
-    archives = sorted(LABELS.glob("*.tar.gz"), key=lambda p: -p.stat().st_size)
+    archives = _archives()
     clips: dict[str, list] = {}
     source: dict[str, str] = {}
     totals: Counter = Counter()
@@ -186,6 +217,9 @@ def build() -> dict:
 
 
 def main() -> None:
+    if cfg.MANIFEST.exists():  # the clips are chosen and published, so only their labels are fetched
+        print(f"manifest.json kept as it is; wrote the labels of {save_listed_tracks()} clips to {TRACKS}")
+        return
     manifest = build()
     print("tracks in the chosen cameras:", manifest["track_totals"])
     totals: Counter = Counter()

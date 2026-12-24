@@ -1,4 +1,11 @@
+import io
+import json
+import tarfile
+
+import pytest
+
 from proofofsight import config as cfg
+from proofofsight import manifest
 from proofofsight.manifest import choose, in_viewpoint
 
 
@@ -32,3 +39,37 @@ def test_donor_ties_go_to_the_clip_with_more_people():
              "c": [((0, 0), 100.0)] * 15}
     _, donor, _ = choose(clips, 1)
     assert set(donor) == {"b", "c"}
+
+
+def _archive(path, clips, box="10 20 30 80"):
+    with tarfile.open(path, "w:gz") as archive:
+        for clip in clips:
+            for kind, text in (("geom", f"- {{'geom': {{'g0': '{box}', 'id0': 9, 'id1': 1, 'keyframe': True, 'ts0': 5}}}}"),
+                               ("types", "- {'types': {'cset3': {'person': 1.0}, 'id1': 1}}")):
+                info = tarfile.TarInfo(f"x/{clip}.{kind}.yml")
+                info.size = len(text)
+                archive.addfile(info, io.BytesIO(text.encode()))
+
+
+def test_labels_are_fetched_for_the_published_clips_without_choosing_again(tmp_path, monkeypatch, capsys):
+    """A fresh clone gets its label tracks; manifest.json and tracks that exist stay as they are."""
+    one, two, other = (f"2018-03-11.10-0{i}-00.10-05-00.school.G299" for i in range(3))
+    plan = tmp_path / "manifest.json"
+    plan.write_text(json.dumps({"cameras": {"G299": {"clips": [{"clip": one}, {"clip": two}]}}}))
+    before = plan.read_bytes()
+    monkeypatch.setattr(cfg, "MANIFEST", plan)
+    monkeypatch.setattr(manifest, "LABELS", tmp_path / "labels")
+    monkeypatch.setattr(manifest, "TRACKS", tmp_path / "tracks")
+    monkeypatch.setattr(manifest, "fetch_labels", lambda: None)
+    monkeypatch.setattr(manifest, "build", lambda: pytest.fail("chose the clips again"))
+    manifest.LABELS.mkdir()
+    manifest.TRACKS.mkdir()
+    (manifest.TRACKS / f"{two}.json").write_text("mine")
+    _archive(manifest.LABELS / "large.tar.gz", [one, two, other, *(f"spare{i}" for i in range(50))])
+    _archive(manifest.LABELS / "small.tar.gz", [one], box="11 21 31 81")  # read last, as when they were chosen
+    manifest.main()
+    assert plan.read_bytes() == before
+    assert sorted(p.stem for p in manifest.TRACKS.iterdir()) == [one, two]
+    assert (manifest.TRACKS / f"{two}.json").read_text() == "mine"
+    assert manifest.load_tracks(one)[0]["boxes"] == {5: (11, 21, 31, 81)}
+    assert "labels of 1 clips" in capsys.readouterr().out
