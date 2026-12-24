@@ -1,4 +1,4 @@
-"""Writes REPORT.md and its picture from the computed numbers. No number is typed by hand."""
+"""Writes REPORT.md, its picture and EXPLORATORY.md from the computed numbers. No number is typed by hand."""
 
 import json
 
@@ -6,12 +6,13 @@ import cv2
 import numpy as np
 
 from . import config as cfg
-from . import report
+from . import report, stats
 from .footage import BACKGROUND
 from .trials import clips_of
 
 COLUMNS, ROWS = cfg.GRID
 REPORT = cfg.ROOT / "REPORT.md"
+EXPLORATORY = cfg.ROOT / "EXPLORATORY.md"  # everything worked out after the result was known
 RAMP = ("#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e")
 MEANING = {
     "PASS": "Zones where the detector misses pasted people are largely the zones where it misses real people, "
@@ -74,6 +75,86 @@ def size_fix() -> tuple[int, float, float]:
     return len(both), *(float(np.mean([g[z] for z in both]) * 100) for g in gaps)
 
 
+LOW = 0.1  # starting recall below which a zone can hardly lose anything
+
+
+def _unseen(x, y, degree: int) -> float:
+    """Share of the variation in y that a curve through x explains, on zones left out one at a time."""
+    keep = ~np.eye(len(y), dtype=bool)
+    guess = np.array([np.polyval(np.polyfit(x[k], y[k], degree), v) for k, v in zip(keep, x)])
+    return float(1 - ((y - guess) ** 2).sum() / ((y - [y[k].mean() for k in keep]) ** 2).sum())
+
+
+def drop_agreement(n: dict) -> dict:
+    """How well real and pasted recall drops agree across zones. Exploratory, from published figures.
+
+    Without the zones that start near zero, it also compares pasted people with simpler predictors of
+    the real loss, in points and relative to the starting recall. `ahead` holds the interval of pasted
+    people's lead over each: the difference in strength of the two rank correlations.
+    """
+    zones = n["zones"]
+    cameras = np.array([z["camera"] for z in zones])
+    start = np.array([[z["real_recall"], z["synthetic_recall"]] for z in zones])
+    high, rank = (start >= LOW).all(1), stats.spearman
+    rivals = {"start_real": start[high, 0], "start_pasted": start[high, 1],
+              "height": np.array([z["height"] for z in zones])[high]}
+    draw = lambda c: stats._pick_zones(c, stats.RESAMPLES, np.random.default_rng(cfg.SEED))
+    picks, picks_high, out = draw(cameras), draw(cameras[high]), {}
+    for name in CHANGED:
+        drops = np.array([n["secondary"][name]["per_zone"][f"{z['camera']}/{z['zone']}"] for z in zones])
+        out[name] = {"ci": stats.interval(rank(*drops[picks].transpose(2, 0, 1)))}
+        for kind, loss in (("points", drops[high]), ("relative", drops[high] / start[high])):
+            real, pasted = loss.T
+            strength = lambda x: abs(rank(x[picks_high], real[picks_high]))
+            out[name][kind] = {
+                "pasted": float(rank(pasted, real)),
+                **{k: float(rank(v, real)) for k, v in rivals.items()},
+                "ahead": {k: stats.interval(strength(pasted) - strength(v)) for k, v in rivals.items()}}
+        real, pasted = drops[high].T
+        out[name]["unseen"] = [_unseen(pasted, real, 1), _unseen(rivals["start_real"], real, 2)]
+    return out | {"low": int((~high).sum()), "left": int(high.sum())}
+
+
+def standing(level: dict, *rivals: str) -> str:
+    """Do pasted people predict the real loss better or worse than these, or is it not clear?
+
+    Better: ahead of each of them on both kinds of loss, all intervals above 0. Worse: behind one of
+    them on both kinds, intervals below 0.
+    """
+    leads = {k: [level[kind]["ahead"][k] for kind in ("points", "relative")] for k in rivals}
+    if all(low > 0 for pair in leads.values() for low, _ in pair):
+        return "better"
+    return "worse" if any(all(high < 0 for _, high in pair) for pair in leads.values()) else "alike"
+
+
+RIVALS = {"starting recall": ("start_real", "start_pasted"), "person height": ("height",)}
+LEVELS = {k: word if word.startswith("strong") else f"mild {word}" for k, word in CHANGED.items()}
+FIRST = {"better": "pasted people predict the recall that real people lose clearly better than {} does",
+         "alike": "{} alone predicts the recall that real people lose about as well as pasted people do",
+         "worse": "{} alone predicts the recall that real people lose clearly better than pasted people do"}
+THEN = {"better": "pasted people predict it clearly better than {} does", "alike": "{} alone about as well as pasted people",
+        "worse": "{} alone predicts it clearly better"}
+
+
+def _listed(words) -> str:
+    words = list(words)
+    return " and ".join(filter(None, [", ".join(words[:-1]), words[-1]]))
+
+
+def findings(e: dict) -> list[str]:
+    """One plain sentence for each group of changes with the same outcome, the weakest changes first."""
+    groups = {}
+    for k, word in LEVELS.items():
+        groups.setdefault(tuple(standing(e[k], *r) for r in RIVALS.values()), []).append(word)
+    out, (one, two) = [], RIVALS
+    for (first, then), words in groups.items():
+        said = f"{FIRST[first].format(one)}, and {THEN[then].format(two)}"
+        if first == then == "better":
+            said = FIRST[first].format(f"either {one} or {two}")
+        out.append(f"For {_listed(words)}, {said}.")
+    return out
+
+
 def _ci(pair) -> str:
     return f"{pair[0]:.2f} to {pair[1]:.2f}"
 
@@ -96,6 +177,7 @@ def render(n: dict, camera: str) -> str:
     t, why = n["shared_moments"], report.fragile_reason(n)
     changes = "; ".join(f"{word} {s[k]['real_drop'] * 100:.0f} / {s[k]['synthetic_drop'] * 100:.0f}, "
                         f"{s[k]['drop_correlation']:.2f}" for k, word in CHANGED.items())
+    found = " ".join(findings(drop_agreement(n)))
     return f"""# Do pasted people reveal a camera's blind zones?
 
 {f"**This result is fragile.** {why}{chr(10)}{chr(10)}" if why else ""}**Verdict: {n["verdict"]}{", but fragile" if why else ""}.** {MEANING[n["verdict"]]}
@@ -129,6 +211,10 @@ Tested on {m["zones"]} zones of {cameras} {where} cameras, scored once under the
 
 Per-zone figures are in [results/{n["split"]}.json](results/{n["split"]}.json).
 
+## Exploratory, calculated after the result
+
+{found[:-1]} ([details](EXPLORATORY.md)).
+
 ## Limits
 
 - One detector (RT-DETRv2 R18), public daytime footage, {cameras} cameras at one site. This says nothing about live performance or other detectors.
@@ -140,12 +226,76 @@ Footage and labels: Multiview Extended Video with Activities (MEVA), mevadata.or
 """
 
 
+def exploratory(n: dict) -> str:
+    """EXPLORATORY.md. None of it was planned, and none of it can change the verdict."""
+    e, s = drop_agreement(n), n["secondary"]
+    row = lambda *cells: "| " + " | ".join(cells) + " |"
+    agree = "\n".join(row(word.capitalize(), f"{s[k]['real_drop'] * 100:.1f}", f"{s[k]['synthetic_drop'] * 100:.1f}",
+                          f"{s[k]['drop_correlation']:.2f} ({_ci(e[k]['ci'])})", f"{e[k]['points']['pasted']:.2f}")
+                      for k, word in LEVELS.items())
+    predict = {kind: "\n".join(row(word.capitalize(), *(f"{e[k][kind][x]:.2f}" for x in ("pasted", "start_real", "start_pasted", "height")))
+                               for k, word in LEVELS.items()) for kind in ("points", "relative")}
+    lead = "\n".join(row(word.capitalize(), *(f"{_ci(e[k]['points']['ahead'][x])}; {_ci(e[k]['relative']['ahead'][x])}"
+                                              for x in ("start_real", "start_pasted", "height"))) for k, word in LEVELS.items())
+    curve = "; ".join(f"{word} {round(e[k]['unseen'][0] * 100)}% against {round(e[k]['unseen'][1] * 100)}%" for k, word in LEVELS.items())
+    steady = all(abs(e[k]["points"]["pasted"] - s[k]["drop_correlation"]) <= 0.1 for k in CHANGED)
+    head = "| Change | Pasted people | Starting recall, real | Starting recall, pasted | Person height |\n|---|---|---|---|---|"
+    return f"""# Exploratory: do blur and darkening hurt real and pasted people in the same zones?
+
+**Calculated after the result was known.** None of this was preregistered as a test, and it does not count towards the verdict, which stays {n["verdict"]}. See [REPORT.md](REPORT.md) for the result.
+
+{chr(10).join(f"- {x}" for x in findings(e))}
+
+The drops and their correlations came with the one scoring run. Everything else here was worked out afterwards from the published figures in [results/{n["split"]}.json](results/{n["split"]}.json); nothing was scored again.
+
+## Do the drops agree?
+
+Points of recall lost, averaged over {len(n["zones"])} zones. Agreement is the rank correlation of the two drops across zones, with a 95% interval.
+
+| Change | Lost, real | Lost, pasted | Agreement | Agreement without low zones |
+|---|---|---|---|---|
+{agree}
+
+**Caution:** zones that start near zero cannot lose much, whatever happens to the picture. That alone can make real and pasted drops look alike. The last column leaves out the {e["low"]} zones where real or pasted recall starts below {LOW:.0%}.{" The agreement hardly changes, so near-zero zones do not explain it." if steady else ""}
+
+## Is something simpler just as good?
+
+Rank correlation of each predictor with the real loss, on the other {e["left"]} zones. For pasted people the predictor is their own loss. A minus sign means that zones with more of it lose less; it predicts just as well as a plus.
+
+**Points of recall lost**
+
+{head}
+{predict["points"]}
+
+**Relative loss** (points lost divided by starting recall)
+
+{head}
+{predict["relative"]}
+
+**Lead of pasted people:** 95% interval of the difference in strength, for points lost; for relative loss. Above 0, pasted people are ahead.
+
+| Change | Over starting recall, real | Over starting recall, pasted | Over person height |
+|---|---|---|---|
+{lead}
+
+- "Clearly better" means that all intervals of the lead are above 0, on both kinds of loss. "Clearly worse" means both are below 0. For anything else this page says "about as well".
+- Zones in the middle could lose the most, which a rank correlation would miss. So a curve was fitted too, and tested on zones it had not seen. Share of the variation in points lost that is explained, pasted people's loss against a curve through real starting recall (below 0% is worse than guessing the average): {curve}.
+
+## Limits
+
+- All intervals redraw zones only, not people, so they are probably too narrow.
+- Several comparisons were made on the same zones after seeing the result. Treat them as ideas to test on new cameras, not as findings.
+- Mild blur is a Gaussian of 2 px and strong blur of 8 px. Mild darkening is brightness x 0.35 and strong darkening x 0.06. REPORT.md calls the mild ones just blur and darkening. They are applied to the whole picture; real bad weather or night footage was not tested.
+"""
+
+
 def write(split: str) -> str:
     numbers = report.write(split)
     camera = heatmaps(numbers, report.RESULTS / f"heatmaps_{split}.png")
     text = render(numbers, camera)
     if split == "held_out":
         REPORT.write_text(text)
+        EXPLORATORY.write_text(exploratory(numbers))
     return text
 
 
@@ -154,3 +304,7 @@ def expected() -> str:
     numbers = json.loads(report.path_of("held_out").read_text())
     names = [z["camera"] for z in numbers["zones"]]
     return render(numbers, min(sorted(set(names)), key=lambda c: -names.count(c)))
+
+
+def expected_exploratory() -> str:
+    return exploratory(json.loads(report.path_of("held_out").read_text()))

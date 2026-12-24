@@ -31,6 +31,10 @@ Tested on 90 zones of 9 held-out cameras, scored once under the rules in [PREREG
 
 Per-zone figures are in [results/held_out.json](results/held_out.json).
 
+## Exploratory, calculated after the result
+
+For mild blur, starting recall alone predicts the recall that real people lose about as well as pasted people do, and person height alone predicts it clearly better. For strong blur, mild darkening and strong darkening, pasted people predict the recall that real people lose clearly better than either starting recall or person height does ([details](EXPLORATORY.md)).
+
 ## Limits
 
 - One detector (RT-DETRv2 R18), public daytime footage, 9 cameras at one site. This says nothing about live performance or other detectors.

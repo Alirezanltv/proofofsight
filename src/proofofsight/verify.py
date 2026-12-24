@@ -41,6 +41,9 @@ def check_numbers(split: str) -> list[str]:
     problems = differing(json.loads(path.read_text()), report.rounded(report.compute(split)), split)
     if split == "held_out" and (not page.REPORT.exists() or page.REPORT.read_text() != page.expected()):
         problems.append("REPORT.md does not say what the numbers say")
+    if split == "held_out" and (not page.EXPLORATORY.exists()
+                                or page.EXPLORATORY.read_text() != page.expected_exploratory()):
+        problems.append("EXPLORATORY.md does not say what the numbers say")
     return problems
 
 

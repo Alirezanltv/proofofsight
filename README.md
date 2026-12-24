@@ -2,7 +2,7 @@
 
 **Question:** if you paste synthetic people into footage from a fixed security camera, are the zones where a detector misses them the same zones where it misses real people?
 
-**Answer so far: INCONCLUSIVE.** Four of the five rules fixed in advance held on 90 zones of 9 cameras. One control on the pasting itself did not (94.1% agreement, 95% needed). Read [REPORT.md](REPORT.md) for the result and its limits, [PREREGISTRATION.md](PREREGISTRATION.md) for the rules, and [SPEC.md](SPEC.md) for the plan.
+**Answer so far: INCONCLUSIVE.** Four of the five rules fixed in advance held on 90 zones of 9 cameras. One control on the pasting itself did not (94.1% agreement, 95% needed). Read [REPORT.md](REPORT.md) for the result and its limits, [PREREGISTRATION.md](PREREGISTRATION.md) for the rules, and [SPEC.md](SPEC.md) for the plan. [EXPLORATORY.md](EXPLORATORY.md) holds what was worked out after the result.
 
 ## Check the result
 

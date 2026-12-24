@@ -65,7 +65,9 @@ def world(monkeypatch, tmp_path):
         report.write(split)
     report.path_of("development_before_scale_fix").write_text(report.path_of("development").read_text())
     monkeypatch.setattr(page, "REPORT", tmp_path / "REPORT.md")
+    monkeypatch.setattr(page, "EXPLORATORY", tmp_path / "EXPLORATORY.md")
     page.REPORT.write_text(page.expected())
+    page.EXPLORATORY.write_text(page.expected_exploratory())
     return plan
 
 
@@ -83,8 +85,10 @@ def test_a_changed_number_fails(world, capsys):
     assert "pooled" in capsys.readouterr().out
 
 
-def test_an_edited_report_fails(world):
-    page.REPORT.write_text(page.REPORT.read_text().replace("INCONCLUSIVE", "PASS"))
+@pytest.mark.parametrize("name", ["REPORT", "EXPLORATORY"])
+def test_an_edited_report_fails(world, name):
+    path = getattr(page, name)
+    path.write_text(path.read_text().replace("INCONCLUSIVE", "PASS"))
     assert verify.main() != 0
 
 
