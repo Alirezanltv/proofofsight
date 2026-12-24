@@ -164,7 +164,7 @@ def test_a_donor_who_leaves_the_zone_does_not_use_up_the_attempts(tmp_path, monk
     for name, value in {
         "DONORS": tmp_path / "donors", "Heights": Flat, "usable_zones": lambda c: {"2,1": {}},
         "real_rows": lambda c: [{"zone": "2,1", "unit": "a", "clip": "c", "box": (780, 200, 820, 300)}],
-        "clips_of": lambda c, role: ["c"], "can_stand": lambda *a: True, "is_empty": lambda *a: True,
+        "clips_of": lambda c, role: ["c"], "can_stand": lambda *a: True, "on_vehicle": lambda *a: False, "is_empty": lambda *a: True,
     }.items():
         monkeypatch.setattr(composite, name, value)
     monkeypatch.setattr(composite.cfg, "DATA", tmp_path)
@@ -228,7 +228,7 @@ def one_zone(tmp_path, monkeypatch, donors, heights, can_stand):
     for name, value in {
         "DONORS": tmp_path / "donors", "Heights": Known, "usable_zones": lambda c: {"2,1": {}},
         "real_rows": lambda c: [{"zone": "2,1", "unit": "a", "clip": "c", "box": (780, 300, 820, 350)}],
-        "clips_of": lambda c, role: ["c"], "can_stand": can_stand, "is_empty": lambda *a: True,
+        "clips_of": lambda c, role: ["c"], "can_stand": can_stand, "on_vehicle": lambda *a: False, "is_empty": lambda *a: True,
     }.items():
         monkeypatch.setattr(composite, name, value)
     monkeypatch.setattr(composite.cfg, "DATA", tmp_path)
@@ -260,3 +260,13 @@ def test_listed_people_are_cut_from_exactly_the_judged_frames(monkeypatch):
     found = composite.listed_windows({"00": {"donor": "clip#1", "start": 70, "frames": 45}})
     assert found[0]["start"] == 70 and found[0]["clip"] == "clip"
     assert found[0]["stretch"] == [tracks[1]["boxes"][70 + i] for i in range(45)]
+
+
+def test_nobody_is_placed_in_a_parked_vehicle_unless_someone_was_labelled_there(monkeypatch):
+    monkeypatch.setattr(composite, "can_stand", lambda clip, x, y: x < 900)
+    monkeypatch.setattr(composite, "on_vehicle", lambda clip, x, y: x > 500)
+    monkeypatch.setattr(composite, "real_feet", lambda clip: np.array([[600.0, 300.0]]))
+    assert composite.free_ground("c", 400, 300, 100)  # open ground
+    assert composite.free_ground("c", 605, 300, 100)  # behind the vehicle, as a real person was
+    assert not composite.free_ground("c", 620, 300, 100)
+    assert not composite.free_ground("c", 950, 300, 100)  # a wall

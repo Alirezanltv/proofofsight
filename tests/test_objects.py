@@ -54,12 +54,12 @@ def test_nobody_is_placed_on_a_closed_door(monkeypatch, tmp_path):
     path = tmp_path / "objects.json"
     path.write_text(json.dumps(marks))
     monkeypatch.setattr(objects, "FILE", path)
-    objects._walls.cache_clear()
+    objects._outlines.cache_clear()
     objects.base_map.cache_clear()
     assert not objects.can_stand(DOOR, 150, 290) and objects.can_stand(DOOR, 150, 310)
     assert objects.can_stand(DOOR.replace("10-00-00", "11-00-00"), 150, 290)  # the camera had moved
     assert not objects.base_map("2018-03-11.11-00-00.11-05-00.school.G420").any()
-    objects._walls.cache_clear()
+    objects._outlines.cache_clear()
     objects.base_map.cache_clear()
 
 
@@ -95,3 +95,9 @@ def test_nobody_is_pasted_over_a_person_who_never_leaves(monkeypatch, tmp_path):
     assert not objects.base_map(CLIP).any()
     objects._staying.cache_clear()
     objects.base_map.cache_clear()
+
+
+def test_a_slanted_object_has_a_base_for_every_column(marks):
+    marks([WALL | {"base": [[100, 200], [200, 300]]}])
+    bases = objects.base_map(CLIP)
+    assert bases[150, 100] == 200 and bases[150, 150] == 250 and bases[150, 250] == 0

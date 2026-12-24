@@ -1733,17 +1733,17 @@
   },
   "G424": {
    "placements": 180,
-   "not_checkable": 91,
+   "not_checkable": 76,
    "outside": []
   },
   "G340": {
    "placements": 60,
-   "not_checkable": 36,
+   "not_checkable": 31,
    "outside": []
   },
   "G328": {
    "placements": 180,
-   "not_checkable": 100,
+   "not_checkable": 104,
    "outside": []
   },
   "G299": {
@@ -1889,7 +1889,7 @@
   },
   "G336": {
    "placements": 240,
-   "not_checkable": 69,
+   "not_checkable": 71,
    "outside": []
   },
   "G341": {
@@ -1899,7 +1899,7 @@
   },
   "G436": {
    "placements": 270,
-   "not_checkable": 178,
+   "not_checkable": 177,
    "outside": []
   },
   "G421": {

@@ -4,6 +4,7 @@ Donors and positions come from labels, sizes from labelled heights, and empty sp
 difference. The detector is never consulted.
 """
 
+import functools
 import json
 from concurrent.futures import ProcessPoolExecutor
 
@@ -14,7 +15,7 @@ from . import config as cfg
 from . import manifest, video
 from .footage import BACKGROUND
 from .labels import camera_of
-from .objects import base_map, can_stand, hidden_share, hides, occupied
+from .objects import base_map, can_stand, hidden_share, hides, occupied, on_vehicle
 from .trials import clips_of, real_rows, usable_zones
 from .zones import foot, is_cut_off, zone_of
 
@@ -353,6 +354,28 @@ def planted(donor: dict, x: float, y: float, scale: float, lower: float) -> list
             for at in (donor["soles"][i] for i in SCORE_AT)]
 
 
+@functools.lru_cache(maxsize=None)
+def real_feet(clip: str) -> np.ndarray:
+    """Every labelled foot point of a clip, in all its frames."""
+    points = [foot(b) for t in manifest.load_tracks(clip) for b in t["boxes"].values()]
+    return np.array(points, float).reshape(-1, 2)
+
+
+def free_ground(clip: str, x: float, y: float, tall: float) -> bool:
+    """Could someone this tall stand here in this clip?
+
+    Not on a closed door or wall. Where a parked vehicle covers the spot, the picture does not show
+    whether the ground is under it or behind it, so a real person must have been labelled there in
+    the same clip, within a tenth of their height.
+    """
+    if not can_stand(clip, x, y):
+        return False
+    if not on_vehicle(clip, x, y):
+        return True
+    feet = real_feet(clip)
+    return bool((np.hypot(feet[:, 0] - x, feet[:, 1] - y) <= 0.1 * tall).any())
+
+
 def plan(camera: str) -> tuple[list[dict], dict]:
     """30 placements per usable zone, spread over the zone's suitable donors."""
     rng = np.random.default_rng([cfg.SEED, int(camera[1:])])
@@ -396,7 +419,8 @@ def plan(camera: str) -> tuple[list[dict], dict]:
                 continue
             clip = clips[rng.integers(len(clips))]
             lower = (donors[pick]["gap"] - usual) * sizes[pick] * scale
-            if not all(can_stand(clip, *at) for at in planted(donors[pick], x, y, scale, lower)):
+            if not all(free_ground(clip, *at, wanted)
+                       for at in planted(donors[pick], x, y, scale, lower)):
                 continue
             start = int(rng.integers(lengths[clip]["frames"] // video.GOP - 1)) * video.GOP
             if (clip, start) in used or not is_empty(clip, start, path):

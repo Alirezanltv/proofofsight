@@ -2,7 +2,8 @@
 
 Every object has an outline and a base: the image row where it stands on the ground. It hides a
 person if its base is lower in the image than the person's feet. The same rule serves real and
-synthetic people. Nothing here comes from a detector.
+synthetic people. Nothing here comes from a detector. A base can also be a line of [x, row] points,
+for a bench that stands at an angle.
 """
 
 import functools
@@ -52,7 +53,10 @@ def base_map(clip: str) -> np.ndarray:
         region = region.astype(bool)
         if mark.get("bars"):
             region = _railing(mark, clip, region)
-        bases = np.where(region, np.maximum(bases, mark["base"]), bases)
+        base = mark["base"]
+        if isinstance(base, list):
+            base = np.interp(np.arange(cfg.WIDTH), *np.transpose(base)).round().astype(np.int32)
+        bases = np.where(region, np.maximum(bases, base), bases)
     return bases
 
 
@@ -87,12 +91,21 @@ def occupied(clip: str, box) -> bool:
 
 
 @functools.lru_cache(maxsize=None)
-def _walls(clip: str) -> tuple:
+def _outlines(clip: str, kind: str) -> tuple:
     marks = json.loads(FILE.read_text())[camera_of(clip)]
     return tuple(np.array(m["outline"], np.float32) for m in marks
-                 if m.get("no_standing") and clip in m.get("clips", [clip]))
+                 if m.get(kind) and clip in m.get("clips", [clip]))
+
+
+def _within(clip: str, kind: str, x: float, y: float) -> bool:
+    return any(cv2.pointPolygonTest(o, (float(x), float(y)), False) >= 0 for o in _outlines(clip, kind))
 
 
 def can_stand(clip: str, x: float, y: float) -> bool:
     """False on closed doors and walls. Real labels fall there when a door was open."""
-    return all(cv2.pointPolygonTest(w, (float(x), float(y)), False) < 0 for w in _walls(clip))
+    return not _within(clip, "no_standing", x, y)
+
+
+def on_vehicle(clip: str, x: float, y: float) -> bool:
+    """Is this spot covered by a parked vehicle? The ground there is under it or right behind it."""
+    return _within(clip, "solid", x, y)
