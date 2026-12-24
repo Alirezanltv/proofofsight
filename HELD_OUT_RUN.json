@@ -1,0 +1,14 @@
+{
+ "commit": "4ea45e8f8b54fb48f9e0e048273b5f7d71b1b84f",
+ "preregistration_sha256": "9f0b4f202192056ca5431bff76980abdce88d70a3d47f95f419c70157f179dd2",
+ "inputs_sha256": "ad37af74e62af6fc22137071ec5434f57e8f9cf51f7c099c40e3a1ca17f0d97e",
+ "started": "2026-12-24T11:40:43+00:00",
+ "stages": [
+  "real",
+  "reencoded",
+  "synthetic",
+  "placebo",
+  "identity"
+ ],
+ "completed": "2026-12-24T13:49:54+00:00"
+}
