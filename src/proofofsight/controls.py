@@ -5,6 +5,7 @@ Identity: real people cut out, removed and pasted back where they stood.
 Re-encoded: real people in windows that were re-encoded without any edit.
 """
 
+import functools
 import json
 
 import cv2
@@ -18,7 +19,7 @@ from .objects import base_map, hidden_share
 from .trials import clips_of, real_rows, usable_zones
 from .zones import foot, is_cut_off, zone_of
 
-PLACEBO_PER_ZONE = {"development": 36, "held_out": 18, "reserve": 18}  # at least 1,000 in total
+PLACEBO_PER_ZONE = {"development": 36, "held_out": 18}  # at least 1,000 in total
 IDENTITY_PER_ZONE = {"development": 10}  # held-out: everyone whom the labels allow
 IDENTITY_WINDOWS = {"development": 1}  # held-out: up to 2 moments per person
 APART = 150  # frames (5 seconds) from the start of one moment to the next
@@ -26,17 +27,25 @@ REENCODED_PER_ZONE = 20
 WIDTH_PER_HEIGHT = 0.4
 BLUR_SIGMA = 2.0
 DARKER = 0.35
+STRONG_BLUR_SIGMA = 8.0  # these two were chosen by levels.py, on development cameras' real people
+STRONG_DARKER = 0.06
 
 
-def blurred(image: np.ndarray) -> np.ndarray:
-    return cv2.GaussianBlur(image, (0, 0), BLUR_SIGMA)
+def blurred(image: np.ndarray, sigma: float = BLUR_SIGMA) -> np.ndarray:
+    return cv2.GaussianBlur(image, (0, 0), sigma)
 
 
-def darkened(image: np.ndarray) -> np.ndarray:
-    return cv2.convertScaleAbs(image, alpha=DARKER)
+def darkened(image: np.ndarray, share: float = DARKER) -> np.ndarray:
+    return cv2.convertScaleAbs(image, alpha=share)
 
 
-CHANGES = {"detections": None, "blurred": blurred, "darkened": darkened}
+SECONDARY = {
+    "blurred": blurred,
+    "strongly_blurred": functools.partial(blurred, sigma=STRONG_BLUR_SIGMA),
+    "darkened": darkened,
+    "strongly_darkened": functools.partial(darkened, share=STRONG_DARKER),
+}
+CHANGES = {"detections": None} | SECONDARY
 
 
 def _name(zone) -> str:
@@ -78,6 +87,7 @@ def _pair(p: dict, box, edited, plain, kind: str) -> tuple[list[dict], list[np.n
     """The same frame from the edited window and from the re-encoded, unedited one."""
     row = {k: p[k] for k in ("camera", "zone", "clip", "unit")}
     row |= {"frame": p["start"] + MIDDLE, "box": [float(v) for v in box]}
+    row["box"][1] = max(0.0, row["box"][1])  # real labels end at the top of the picture too
     return ([row | {"kind": kind}, row | {"kind": "unedited"}],
             video.reencode(edited, [MIDDLE]) + video.reencode(plain, [MIDDLE]))
 

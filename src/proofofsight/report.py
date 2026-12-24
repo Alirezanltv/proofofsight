@@ -9,13 +9,14 @@ import numpy as np
 from . import config as cfg
 from . import manifest, stats, trials
 from .composite import _covered
+from .controls import SECONDARY
 from .objects import hidden_share
 
 RESULTS = cfg.ROOT / "results"
 MOSTLY_HIDDEN = 0.5
 FALSE_REASSURANCE = (0.6, 0.3)  # pasted recall at least, real recall at most
 UPRIGHT = 1.8  # box height over width
-SHARED_VIEWS = (("G299", "G330"), ("G336", "G341", "G436"))  # cameras that film the same area
+SHARED_VIEWS = (("G299", "G330"), ("G336", "G341", "G436"), ("G505", "G506"))  # cameras that film the same area
 
 
 def _scores(rows, threshold=cfg.IOU_HIT, name="detections") -> dict:
@@ -57,7 +58,7 @@ def _hidden_units(rows) -> set:
     """People whose full-body box is, on average over scored frames, more than half hidden."""
     shares = defaultdict(list)
     for r in rows:
-        shares[r["camera"], r["zone"], r["unit"]].append(hidden_share(r["clip"], r["box"]))
+        shares[r["camera"], r["zone"], r["unit"]].append(hidden_share(r["clip"], r["box"], r.get("foot_row")))
     return {k for k, v in shares.items() if np.mean(v) > MOSTLY_HIDDEN}
 
 
@@ -86,7 +87,7 @@ def _pairs(rows, kind: str) -> dict:
 
 def _secondary(real, synthetic, keep) -> dict:
     out = {}
-    for name in ("blurred", "darkened"):
+    for name in SECONDARY:
         drops = {}
         for kind, rows in (("real", real), ("synthetic", synthetic)):
             before, after = _scores(rows), _scores(rows, name=name)
@@ -123,7 +124,7 @@ def _reassurance(zones) -> dict:
 def _simple_case(row, tracks) -> bool:
     """Is this person, real or pasted, alone, unhidden and upright in this frame?"""
     x1, y1, x2, y2 = row["box"]
-    if y2 - y1 < UPRIGHT * (x2 - x1) or hidden_share(row["clip"], row["box"]) > 0.05:
+    if y2 - y1 < UPRIGHT * (x2 - x1) or hidden_share(row["clip"], row["box"], row.get("foot_row")) > 0.05:
         return False
     others = (t["boxes"].get(row["frame"]) for n, t in enumerate(tracks) if f"{row['clip']}#{n}" != row["unit"])
     return not any(o and _covered(row["box"], o) > 0.1 for o in others)

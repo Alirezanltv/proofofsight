@@ -61,6 +61,19 @@ def heatmaps(numbers: dict, path) -> str:
     return camera
 
 
+CHANGED = {"blurred": "blur", "strongly_blurred": "strong blur",
+           "darkened": "darkening", "strongly_darkened": "strong darkening"}
+
+
+def size_fix() -> tuple[int, float, float]:
+    """Gap in points before and after pasted sizes were corrected, on the development zones in both."""
+    gaps = [{(z["camera"], z["zone"]): z["synthetic_recall"] - z["real_recall"]
+             for z in json.loads(report.path_of(name).read_text())["zones"]}
+            for name in ("development_before_scale_fix", "development")]
+    both = sorted(gaps[0].keys() & gaps[1].keys())
+    return len(both), *(float(np.mean([g[z] for z in both]) * 100) for g in gaps)
+
+
 def _ci(pair) -> str:
     return f"{pair[0]:.2f} to {pair[1]:.2f}"
 
@@ -78,7 +91,10 @@ def render(n: dict, camera: str) -> str:
                     for g, v in n["without_shared_views"].items())
     g, calm = n["reassurance"]["average_gap"] * 100, n["reassurance"]["false_reassurance"]
     a = n["gap_check"]
+    same, before, after = size_fix()
     lost = ", ".join(n["zones_without_enough_donors"]) or "none"
+    changes = "; ".join(f"{word} {s[k]['real_drop'] * 100:.0f} / {s[k]['synthetic_drop'] * 100:.0f}, "
+                        f"{s[k]['drop_correlation']:.2f}" for k, word in CHANGED.items())
     return f"""# Do pasted people reveal a camera's blind zones?
 
 **Verdict: {n["verdict"]}.** {MEANING[n["verdict"]]}
@@ -106,7 +122,7 @@ Tested on {m["zones"]} zones of {cameras} {where} cameras, scored once under the
 - **Gap:** pasted people were found {abs(g):.0f} points {"more" if g >= 0 else "less"} often than real people, averaged over zones.
 - **False reassurance** (pasted recall at least 60%, real recall at most 30%): {", ".join(calm) or "no zones"}.
 - **Average real recall:** {n["real_recall_iou_0.5"]:.0%}, or {n["real_recall_iou_0.3"]:.0%} with looser box matching (overlap 0.3). Re-encoding alone moved it from {r["original_recall"]:.0%} to {r["reencoded_recall"]:.0%} on {r["people"]} people.
-- **Blur:** recall fell {s["blurred"]["real_drop"] * 100:.0f} points for real and {s["blurred"]["synthetic_drop"] * 100:.0f} for pasted people; correlation of the drops across zones {s["blurred"]["drop_correlation"]:.2f}. **Darkening:** {s["darkened"]["real_drop"] * 100:.0f} and {s["darkened"]["synthetic_drop"] * 100:.0f} points; {s["darkened"]["drop_correlation"]:.2f}.
+- **Blur and darkening** (points of recall lost by real / pasted people; correlation of the losses across zones): {changes}.
 - **Donors per camera:** {", ".join(f"{c} {d}" for c, d in n["donors_per_camera"].items())}. Zones dropped for too few donors: {lost}.
 
 Per-zone figures are in [results/{n["split"]}.json](results/{n["split"]}.json).
@@ -115,8 +131,8 @@ Per-zone figures are in [results/{n["split"]}.json](results/{n["split"]}.json).
 
 - One detector (RT-DETRv2 R18), public daytime footage, {cameras} cameras at one site. This says nothing about live performance or other detectors.
 - Labels cover only people in labelled activities, and count tracks, not individuals. The same actors return.
-- Pasted people stand at empty spots and moments; real people also bend, sit, stand in groups and hide behind each other. Counting only people who were alone, unhidden and upright on both sides leaves a gap of {(a["pasted_simple"] - a["real_simple"]) * 100:.0f} points instead of {(a["pasted"] - a["real"]) * 100:.0f} (the {a["zones"]} zones where this can be compared). **The cause of the gap is not known.**
-- G336, G341 and G436 film the same area, partly at the same time, so some real people count in more than one of them. G299 and G330 share a hall, but their scored clips are from different times.
+- Pasted people stand at empty spots and moments; real people also bend, sit, stand in groups and hide behind each other. Counting only people who were alone, unhidden and upright on both sides leaves a gap of {(a["pasted_simple"] - a["real_simple"]) * 100:.0f} points instead of {(a["pasted"] - a["real"]) * 100:.0f} (the {a["zones"]} zones where this can be compared). **The gap is unexplained.** Correcting the size of pasted people did not reduce it: on the {same} development zones usable both times it was {before:.1f} points before and is {after:.1f} now.
+- G336, G341 and G436 film the same area, partly at the same time, and so do G505 and G506, so some real people count in more than one camera. G299 and G330 share a hall, but their scored clips are from different times.
 
 Footage and labels: Multiview Extended Video with Activities (MEVA), mevadata.org, licensed CC-BY-4.0. Rebuild from the clips with `uv run python -m proofofsight.run rebuild`.
 """

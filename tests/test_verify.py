@@ -6,6 +6,7 @@ import json
 import numpy as np
 import pytest
 
+from proofofsight.controls import SECONDARY
 from proofofsight import detect, manifest, page, report, stats, trials, verify
 
 DEV, HELD = "G420", "G330"
@@ -25,12 +26,12 @@ def raw_rows(camera):
         found = lambda: hit if rng.random() < rate else miss
         for u in range(25):
             row = base | {"kind": "real", "unit": f"t{z}-{u}", "frame": u, "detections": found()}
-            out["real"].append(row | {"blurred": miss, "darkened": found()})
+            out["real"].append(row | dict.fromkeys(SECONDARY, miss) | {"darkened": found()})
             out["reencoded"].append(row | {"kind": "reencoded"})
         for u in range(30):
             out["synthetic"].append(base | {
                 "kind": "synthetic", "unit": f"s{z}-{u}", "frame": u, "detections": found(),
-                "blurred": miss, "darkened": found(), "donor": f"{clip(camera, 30)}#{u % 8}"})
+                **dict.fromkeys(SECONDARY, miss), "darkened": found(), "donor": f"{clip(camera, 30)}#{u % 8}"})
         for kind in ("placebo", "identity"):
             for u in range(10):
                 for k in (kind, "unedited"):
@@ -52,7 +53,7 @@ def world(monkeypatch, tmp_path):
     monkeypatch.setattr(report, "RESULTS", tmp_path / "results")
     monkeypatch.setattr(stats, "RESAMPLES", 200)
     monkeypatch.setattr(report.compute, "__defaults__", (200,))
-    monkeypatch.setattr(report, "hidden_share", lambda c, b: 0.0)
+    monkeypatch.setattr(report, "hidden_share", lambda c, b, f: 0.0)
     monkeypatch.setattr(detect, "LEDGER", tmp_path / "HELD_OUT_RUN.json")
     monkeypatch.setattr(detect, "PREREGISTRATION", tmp_path / "PREREGISTRATION.md")
     for camera, split in ((DEV, "development"), (HELD, "held_out")):
@@ -62,6 +63,7 @@ def world(monkeypatch, tmp_path):
     detect.LEDGER.write_text(json.dumps({"preregistration_sha256": hashlib.sha256(b"rules").hexdigest()}))
     for split in ("development", "held_out"):
         report.write(split)
+    report.path_of("development_before_scale_fix").write_text(report.path_of("development").read_text())
     monkeypatch.setattr(page, "REPORT", tmp_path / "REPORT.md")
     page.REPORT.write_text(page.expected())
     return plan

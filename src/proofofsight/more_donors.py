@@ -2,9 +2,13 @@
 
 Uses labels and hand-marked scenery only. Scored clips never change. Run once, after objects.json
 exists and before any donor is cut out: python -m proofofsight.more_donors
+G505 and G506 joined later and got the same rule within what was left of the 20 GB:
+python -m proofofsight.more_donors G505 G506
 """
 
+import functools
 import json
+import sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 
@@ -23,12 +27,12 @@ CLIPS_PER_CAMERA = 5
 BUDGET = 3.6e9  # keeps room for the reserve cameras under the 20 GB cap
 
 
-def scan(path) -> dict[str, list]:
+def scan(path, chosen) -> dict[str, list]:
     """Foot point of every clean stretch in each unused clip of the chosen cameras."""
     used = {c["clip"] for v in manifest.load()["cameras"].values() for c in v["clips"]}
     out = {}
     for clip, geom, types in read_archive(path, lambda c: manifest.wanted(c) and c not in used
-                                          and cfg.SPLIT[camera_of(c)] != "reserve"):
+                                          and camera_of(c) in chosen):
         camera = camera_of(clip)
         bases = base_map(clips_of(camera, "scored")[0])
         tracks = [{"boxes": t.boxes} for t in person_tracks(geom, types)[0]]
@@ -43,12 +47,14 @@ def scan(path) -> dict[str, list]:
     return out
 
 
-def main() -> None:
+def main(chosen: tuple[str, ...]) -> None:
     plan = manifest.load()
+    listed = sum(c["size"] for v in plan["cameras"].values() for c in v["clips"])
+    budget = min(BUDGET, cfg.DOWNLOAD_CAP - listed)
     archives = sorted(manifest.LABELS.glob("*.tar.gz"), key=lambda p: -p.stat().st_size)
     spare, source = defaultdict(dict), {}
     with ProcessPoolExecutor(8) as pool:
-        for path, found in zip(archives, pool.map(scan, archives)):
+        for path, found in zip(archives, pool.map(functools.partial(scan, chosen=chosen), archives)):
             for clip, feet in found.items():
                 spare[camera_of(clip)][clip], source[clip] = feet, str(path)
         videos = {k: v for day in pool.map(manifest.list_videos, cfg.DATES) for k, v in day.items()}
@@ -68,7 +74,7 @@ def main() -> None:
                 return int((np.minimum(ENOUGH, have + options[clip]) - np.minimum(ENOUGH, have)).sum())
 
             fits = [c for c in options if len(added[camera_of(c)]) < CLIPS_PER_CAMERA
-                    and spent + videos[c]["size"] <= BUDGET]
+                    and spent + videos[c]["size"] <= budget]
             best = max(sorted(fits), key=gain, default=None)
             if best is None or gain(best) < 2:
                 break
@@ -89,4 +95,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(tuple(sys.argv[1:]) or tuple(c for c in cfg.SPLIT if c not in ("G505", "G506")))

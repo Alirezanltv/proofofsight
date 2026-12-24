@@ -93,7 +93,7 @@ def detect_original(rows: list[dict], detector: Detector, changes=None) -> list[
 
 def save(rows: list[dict], split: str, name: str) -> None:
     for row in rows:
-        if cfg.SPLIT[camera_of(row["clip"])] not in (split, "reserve" if split == "held_out" else split):
+        if cfg.SPLIT[camera_of(row["clip"])] != split:
             raise ValueError(f"{row['clip']} does not belong in {split}")
     path = RAW / split / f"{name}.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)

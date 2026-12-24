@@ -15,9 +15,11 @@ def marks(tmp_path, monkeypatch):
         path.write_text(json.dumps({"G419": items}))
         monkeypatch.setattr(objects, "FILE", path)
         objects.base_map.cache_clear()
+        objects._vehicles.cache_clear()
 
     yield write
     objects.base_map.cache_clear()
+    objects._vehicles.cache_clear()
 
 
 WALL = {"name": "wall", "outline": [[100, 100], [199, 100], [199, 299], [100, 299]], "base": 300}
@@ -101,3 +103,21 @@ def test_a_slanted_object_has_a_base_for_every_column(marks):
     marks([WALL | {"base": [[100, 200], [200, 300]]}])
     bases = objects.base_map(CLIP)
     assert bases[150, 100] == 200 and bases[150, 150] == 250 and bases[150, 250] == 0
+
+
+def test_a_vehicle_at_an_angle_stands_on_its_wheels_and_covers_the_ground_beneath_it(marks):
+    # Rear wheel down to row 200 on the left, front wheel to row 300 on the right, a gap between.
+    car = [[100, 100], [400, 100], [400, 300], [350, 300], [350, 220], [150, 180], [150, 200], [110, 200], [100, 170]]
+    line = objects.ground_line({"outline": car, "base": 300, "solid": True})
+    assert line[105] == 200 and line[375] == 300 and 200 < line[250] < 300
+    assert objects.ground_line({"outline": car, "base": 300})[120] == 300  # only vehicles have wheels
+    marks([{"name": "car", "outline": car, "base": 300, "solid": True}])
+    assert objects.on_vehicle(CLIP, 250, 220)  # under the body, below the drawn outline
+    assert not objects.on_vehicle(CLIP, 120, 215)  # beside the rear wheel, in front of the car
+    assert objects.hidden_share(CLIP, (110, 100, 140, 215)) == 0
+
+
+def test_a_pasted_person_is_hidden_by_the_same_foot_row_that_drew_them(marks):
+    marks([{"name": "wall", "outline": [[100, 100], [200, 100], [200, 300], [100, 300]], "base": 300}])
+    assert objects.hidden_share(CLIP, (100, 150, 200, 298)) == pytest.approx(1)
+    assert objects.hidden_share(CLIP, (100, 150, 200, 298), 301) == 0

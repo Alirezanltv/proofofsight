@@ -32,7 +32,7 @@ After approval, this file is saved as `SPEC.md`.
 | Role | Cameras (usable zones) | Zones | Clips per camera | Size |
 |---|---|---|---|---|
 | Held out | G299 (10), G330 (14), G336 (8), G341 (4), G436 (9), G421 (9), G331 (5), G638 (5) | **64** | 4 scored + 2 donor | 8.9 GB |
-| Reserve, held out | G505 (4), G506 (5) | 9 | 4 scored + 2 donor | 1.8 GB |
+| Reserve, now held out | G505 (4), G506 (5) | 9 | 4 scored + 2 donor | 1.8 GB |
 | Development | G419 (6), G420 (6), G423 (6), G424 (6), G340 (2), G328 (6) | 32 | 6 scored + 2 donor | 5.5 GB |
 
 - Chosen from labels, viewpoint and view overlap only. No detector has been run.
@@ -59,6 +59,8 @@ Checked in this order:
 **Intervals:** resample zones within each camera; then whole real tracks within each zone, and synthetic results by donor. Donors are drawn once per camera and shared across its zones, because one donor can appear in several zones. 10,000 resamples, fixed seed, percentile interval.
 
 ## Chance of each verdict (all rules simulated together)
+
+*Planning figures. The current ones are in "Chance of each verdict, with the real layout and development's values" below.*
 
 Uses the actual 64 held-out zones and their track counts, 300 simulated experiments per row, so each figure is good to about +/- 6 points. **Main assumption: height correlates 0.5 with both real and synthetic recall.**
 
@@ -117,7 +119,7 @@ Other assumptions: both controls hold; 10 donors per zone from 15 per camera, 3 
    - Re-encode with the source clip's codec settings.
    *Verify:* tests for scaling, full-body boxes and the depth rule; visual check for wrong scale, floating feet and visible edges.
 8. **Controls, development cameras.** At least 1,000 placebo patches, identity pastes and the height baseline.
-9. **Secondary test.** Apply one fixed blur (Gaussian, sigma 2 px) and one fixed darkening (brightness x 0.35) to frames with real people and frames with synthetic people. Report the recall drop per zone for each. Never part of the verdict.
+9. **Secondary test.** Apply two fixed blurs (Gaussian, sigma 2 and 8 px) and two fixed darkenings (brightness x 0.35 and x 0.06) to frames with real people and frames with synthetic people. Report the recall drop per zone for each. Never part of the verdict.
 10. **Statistics, `verify` and report.** Raw detections are saved; every report number is recomputed from them.
     *Verify:* on simulated data with a known answer, check how often the intervals contain it. If that is far from 95%, I tell you before anything is frozen.
 11. **Fresh subagent review** against SPEC.md: data leakage, statistical errors and missing requirements only. Fix real findings.
@@ -134,7 +136,7 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 - **Whole people only.** Every cutout, development and held-out, must show one whole person, standing or walking, with nothing attached. Seated people are rejected because they would float without their seat.
 - **Turns.** Donors take turns within a zone. One who fails at 20 spots, for example by walking out of the zone, loses that turn.
 - **Placements.** 30 per zone, or as many as fit when a zone is almost never empty (G421 1,2 has 28, 2,2 has 13 and 3,2 has 23).
-- **Usable zones are settled before scoring.** A zone whose placements come from fewer than 5 distinct donors is dropped and listed. After the changes below: 28 of 32 development zones (dropped: G419 2,2 and 3,2 and G420 4,2, nearly all closed door, and G423 3,3 with 4 donors) and **51 of 64 held-out zones**. Dropped held-out zones: all 4 of G341 (only 2 donors on the camera), all 5 of G638 (4 donors on the camera), G421 1,2 (4), 1,3 (2) and 2,2 (4), and G331 2,3 (1). **51 is below 60, so the rule above calls for the two reserve cameras.** That is not done yet.
+- **Usable zones are settled before scoring.** A zone whose placements come from fewer than 5 distinct donors is dropped and listed. After the changes below: 28 of 32 development zones (dropped: G419 2,2 and 3,2 and G420 4,2, nearly all closed door, and G423 3,3 with 4 donors) and **51 of 64 held-out zones**. Dropped held-out zones: all 4 of G341 (only 2 donors on the camera), all 5 of G638 (4 donors on the camera), G421 1,2 (4), 1,3 (2) and 2,2 (4), and G331 2,3 (1). **51 is below 60, so the rule above calls for the two reserve cameras.** You approved that, see "G505 and G506" below.
 
 ### Compositor changes, each for a visible defect
 
@@ -189,25 +191,27 @@ Cutouts were already chosen and checked, so donors stay the listed people at the
 
 You saw people taller than the door beside them, feet above the floor and rough cutouts. I had looked at the same sheet and missed them. This again came after the development correlation was known, so the results before it are kept in `results/development_before_scale_fix.json`.
 
-**Audit.** Every placement on all 14 cameras was compared with real people who were labelled standing close by: at most 160 pixels (half a zone) to the side, and rows within 5% of the person's height, widened to 10% and 15% until 5 tracks were found. All three scored frames count and the worst one is kept. Labels only, no detector. A placement passes at 0.8 to 1.25 times the real height. Where fewer than 5 people were near, it is reported as "not checkable" instead of passed.
+**Audit.** Every placement on all cameras was compared with real people who were labelled standing close by: at most 160 pixels (half a zone) to the side, and rows within 5% of the person's height, widened to 10% and 15% until 5 tracks were found. All three scored frames count and the worst one is kept. Labels only, no detector. A placement passes at 0.8 to 1.25 times the real height. Where fewer than 5 people were near, it is reported as "not checkable" instead of passed.
 
 | Camera | Outside before | Outside after | Not checkable before | Not checkable after |
 |---|---|---|---|---|
-| G419 | 25 of 180 | 1 of 180 | 2 | 0 |
+| G419 | 25 of 180 | 1 of 180 | 2 | 2 |
 | G420 | 0 of 150 | 0 of 150 | 8 | 15 |
 | G423 | 5 of 180 | 0 of 180 | 0 | 0 |
-| G424 | 7 of 180 | 0 of 180 | 69 | 76 |
-| G340 | 7 of 60 | 0 of 60 | 32 | 31 |
-| G328 | 2 of 180 | 0 of 180 | 106 | 104 |
+| G424 | 7 of 180 | 0 of 180 | 69 | 74 |
+| G340 | 7 of 60 | 0 of 60 | 32 | 37 |
+| G328 | 2 of 180 | 0 of 180 | 106 | 111 |
 | G299 | 8 of 300 | 0 of 300 | 21 | 17 |
 | G330 | 55 of 420 | 13 of 420 | 12 | 4 |
 | G336 | 1 of 240 | 0 of 240 | 78 | 71 |
 | G341 | 5 of 120 | 0 of 120 | 35 | 32 |
-| G436 | 7 of 270 | 0 of 270 | 168 | 177 |
+| G436 | 7 of 270 | 0 of 270 | 168 | 167 |
 | G421 | 15 of 258 | 0 of 244 | 0 | 0 |
 | G331 | 10 of 150 | 0 of 150 | 50 | 44 |
 | G638 | 15 of 150 | 0 of 150 | 77 | 75 |
-| **All** | **162 of 2838** | **14 of 2824** | 658 | 646 |
+| G505 | added later | 0 of 120 | | 62 |
+| G506 | added later | 0 of 150 | | 57 |
+| **All** | **162 of 2838** | **14 of 3094** | 658 | 768 |
 
 The 14 that remain are listed in `audit_sizes.json`. 13 are on G330 zones 0,1 and 0,2, where a platform, steps and the gym floor meet, and one is on the G419 stairs. People at the same image spot stand at different depths there, so the comparison itself is unreliable. A fresh reviewer confirmed this. `python -m proofofsight.audit` repeats the audit.
 
@@ -232,14 +236,99 @@ Fresh reviewers looked for these faults on all 14 cameras without the detector, 
 3. *Torn:* the edge breaks into spikes, strips or shreds longer than about one hand.
 4. *Not one whole person standing or walking:* two people merged, someone seated, lying, crouching or riding (bicycle, skateboard), or no person.
 
-Nobody is rejected for being dark, small, blurred, low in contrast or hard to see, or for clothes, pose or things carried. If the picture is too small or blurred to tell whether 1 to 3 happened, the cutout stays. Every rejection is logged with its reason in `rejected_donors.json`; the 186 donors in use are listed in `donors.json`, with the exact frames that were judged.
+Nobody is rejected for being dark, small, blurred, low in contrast or hard to see, or for clothes, pose or things carried. If the picture is too small or blurred to tell whether 1 to 3 happened, the cutout stays. Every rejection is logged with its reason in `rejected_donors.json`; the 205 donors in use are listed in `donors.json`, with the exact frames that were judged.
 
-- **Identity on held-out cameras:** everyone whom the labels allow, at up to 2 moments per person at least 5 seconds apart, instead of 10 people per zone. This was your request for at least 500 pastes: with 171, chance alone could push a good result below 95%. One moment per person gave 473 when this was decided. There are now 675 pastes of 513 tracks.
+- **Identity on held-out cameras:** everyone whom the labels allow, at up to 2 moments per person at least 5 seconds apart, instead of 10 people per zone. This was your request for at least 500 pastes: with 171, chance alone could push a good result below 95%. One moment per person gave 473 when this was decided. With G505 and G506 there are 740 pastes of 569 tracks.
 - **Freeze:** `run freeze` writes `frozen.json` with the zones and a hash of each prepared input, including label tracks and background images. The held-out run stops if anything differs from it, or if PREREGISTRATION.md does not record the same hashes.
+
+## G505 and G506, and the review before the second stop
+
+You approved adding both reserve cameras. They were prepared like the others, without the detector: one more donor clip for G506 by the label-only rule (19.87 GB in all, under the 20 GB cap), 11 and 46 fixed-object marks, donors judged by the standard above, sizes audited. No pass rule changed.
+
+**Usable held-out zones: 60 of 73.**
+
+| Camera | Usable zones | Dropped, with fewer than 5 donors | Counts for rule 2 |
+|---|---|---|---|
+| G330 | 14 of 14 | | yes |
+| G299 | 10 of 10 | | yes |
+| G436 | 9 of 9 | | yes |
+| G336 | 8 of 8 | | yes |
+| G421 | 6 of 9 | 1,2; 1,3; 2,2 | yes |
+| G506 | 5 of 5 | | yes |
+| G505 | 4 of 4 | | no |
+| G331 | 4 of 5 | 2,3 | no |
+| G341 | 0 of 4 | all (2 donors on the camera) | no |
+| G638 | 0 of 5 | all (4 donors on the camera) | no |
+
+Six cameras with 52 zones have at least 5, which rule 2 needs. G506 2,1 and G421 3,2 have exactly 5 donors, so they have none to spare. G505 and G506 film the same bus station canopy from opposite ends, and both have a scored clip from 2018-03-07 17:30.
+
+A fresh reviewer, without the detector, checked the slanted benches, the parked-vehicle rule and the two new cameras. The benches, the new marks and the sizes were right. These errors were real, and each fix is the same rule on all 16 cameras:
+
+| Found | Change |
+|---|---|
+| Mine, before the review: two pasted people on G506 were miniatures, 8 and 14 pixels tall, at the top edge. Real people there are cut off by the picture, and their short labels were taken as full height | Labels that touch the top edge no longer count as heights. A pasted person's box ends at the top edge, as real labels do. Only G506 and G419 have such labels |
+| 4 accepted cutouts broke the written standard (G505: 1, G506: 3) | Rejected. 2 more G506 cutouts had been left out without a log entry; both are now logged as rejected |
+| 4 development people stood under parked vehicles: the drawn outline follows the body, so the gap beneath it counted as free ground | The ground under a vehicle now counts as covered |
+| People beside vehicles parked at an angle were drawn behind them (2 clearly, about 11 slightly), because each vehicle had one base row | A vehicle's base now runs from wheel to wheel, found from the drawn outline. 4 vehicles partly hidden behind others keep a level base |
+| One pasted person on G505 covered the head of an unlabelled real man | That placement went with the new plan. All 270 pastes on G505 and G506 were looked at again and none covers anyone |
+| The hidden share of pasted people was worked out from a foot row a few pixels above the one used for drawing | Both use the same row. This reaches only figures outside the verdict |
+
+Afterwards I looked at every pasted person near a vehicle on G328, G424, G340 and G436, and found none under or wrongly behind one. This last check was mine, not a fresh reviewer's.
+
+Development was scored again. The result before is kept in `results/development_before_review_fix.json`.
+
+| Development | Before | After |
+|---|---|---|
+| Pooled correlation | 0.81 (0.66 to 0.91) | 0.81 (0.64 to 0.90) |
+| Within cameras | 0.44 (-0.05 to 0.77) | 0.40 (-0.07 to 0.75) |
+| Better than height by | 0.30 (-0.05 to 0.69) | 0.29 (-0.07 to 0.68) |
+| Average gap, pasted minus real | 19.4 points | 18.5 points |
+| Verdict | INCONCLUSIVE | INCONCLUSIVE |
+
+### Stronger blur and darkening
+
+The first levels barely lower recall, so there was little to compare. `levels.py` tried 6 blurs and 7 darkenings on development cameras' real people only and took the one closest to a loss of 17.5 points, the middle of your 15 to 20. One darkening (x 0.06) was added after the first sweep, because its neighbours gave 14 and 24 points. All levels are in `results/levels.json`. Never part of the verdict.
+
+| Development | Real people lose | Pasted people lose | Correlation of the losses over zones |
+|---|---|---|---|
+| Blur, sigma 2 | 2 points | 2 points | -0.18 |
+| **Blur, sigma 8 (new)** | 18 points | 29 points | 0.69 |
+| Brightness x 0.35 | 1 point | 4 points | 0.39 |
+| **Brightness x 0.06 (new)** | 20 points | 40 points | 0.67 |
+
+### The gap is unexplained
+
+Correcting the sizes did not reduce it. On the 28 development zones usable both times it was 15.5 points before the size correction, 19.4 right after it and 18.5 now. Counting only people who were alone, unhidden and upright on both sides leaves 20 points, against 20 without that filter.
+
+### Chance of each verdict, with the real layout and development's values
+
+This replaces the table at the top, which used 64 zones and guesses. It uses the 60 zones, their real track counts, the donor of every planned placement, and the recalls, spreads and noise measured on development. Each row is 1,000 simulated studies, good to about 3 points. Both controls are assumed to hold. `python -m proofofsight.chances` repeats it.
+
+Development's numbers do not fit together: with 0.40 inside cameras and the spread between cameras seen there, the pooled correlation should be about 0.58, not 0.81. One of the three must be off, and six cameras cannot tell which. So each reading is shown.
+
+| Reading | Within cameras | Pooled | Height alone | PASS | NO STATIC ADVANTAGE | FAIL | INCONCLUSIVE |
+|---|---|---|---|---|---|---|---|
+| spread as measured, pooled follows | 0.41 | 0.58 | 0.51, as measured | 9% | 28% | 8% | 56% |
+| spread as measured, pooled follows | 0.41 | 0.58 | 0.36 | 24% | 14% | 8% | 54% |
+| spread as measured, pooled follows | 0.40 | 0.57 | 0.66 | 1% | 36% | 9% | 53% |
+| spread as measured, pooled follows | 0.44 | 0.61 | 0.51, as measured | 15% | 35% | 5% | 45% |
+| spread as measured, pooled follows | 0.45 | 0.61 | 0.36 | 33% | 19% | 5% | 43% |
+| spread as measured, pooled follows | 0.46 | 0.61 | 0.66 | 1% | 52% | 4% | 43% |
+| pooled and spread as measured, within-camera follows | 0.75 | 0.81 | 0.51, as measured | 78% | 20% | 0% | 1% |
+| pooled and spread as measured, within-camera follows | 0.74 | 0.80 | 0.36 | 94% | 5% | 0% | 1% |
+| pooled and spread as measured, within-camera follows | 0.74 | 0.80 | 0.66 | 35% | 64% | 0% | 1% |
+| pooled as measured, cameras differ more than measured | 0.39 | 0.81 | 0.51, as measured | 45% | 15% | 0% | 40% |
+| pooled as measured, cameras differ more than measured | 0.39 | 0.80 | 0.36 | 53% | 6% | 0% | 41% |
+| pooled as measured, cameras differ more than measured | 0.40 | 0.81 | 0.66 | 26% | 36% | 0% | 38% |
+| pooled as measured, cameras differ more than measured | 0.44 | 0.81 | 0.51, as measured | 57% | 20% | 0% | 23% |
+| pooled as measured, cameras differ more than measured | 0.44 | 0.80 | 0.36 | 63% | 9% | 0% | 27% |
+| pooled as measured, cameras differ more than measured | 0.46 | 0.80 | 0.66 | 37% | 43% | 0% | 20% |
+
+"Height alone" is the correlation of person height with real recall. "Within cameras" and "Pooled" are what the simulated studies show on average.
 
 ## Also reported, never part of the verdict
 
-- Pooled correlation with each held-out camera left out in turn, with G299 and G330 left out together, and with G336, G341 and G436 left out together.
+- Pooled correlation with each held-out camera left out in turn, with G299 and G330 left out together, with G336, G341 and G436 left out together, and with G505 and G506 left out together.
 - Distinct donors per camera, and any zone that lacked suitable donors. By label counts none does so far; that can change once masks are checked.
 - Real recall at IoU 0.3, to show the effect of loose labels.
 - Pooled correlation without heavily hidden people: anyone whose full-body box is more than half covered by the fixed-object masks is dropped, real and synthetic alike.
@@ -250,7 +339,7 @@ Nobody is rejected for being dark, small, blurred, low in contrast or hard to se
 
 ## Files
 
-`src/proofofsight/`: `labels.py`, `manifest.py`, `download.py`, `zones.py`, `detect.py`, `composite.py`, `controls.py`, `stats.py`, `report.py`, `verify.py`, `run.py`. Tests in `tests/`. Video, weights and raw detections go in the git-ignored `data/`.
+`src/proofofsight/`: `labels.py`, `manifest.py`, `download.py`, `zones.py`, `detect.py`, `composite.py`, `controls.py`, `stats.py`, `report.py`, `verify.py`, `run.py`, `levels.py`, `chances.py`. Tests in `tests/`. Video, weights and raw detections go in the git-ignored `data/`.
 
 ## Safeguards
 
@@ -267,10 +356,10 @@ Nobody is rejected for being dark, small, blurred, low in contrast or hard to se
 
 ## Known limits
 
-- G336, G341 and G436 film the same area, and some of their scored clips are from the same minutes (2018-03-07 17:30 all three, 2018-03-13 16:15 G336 and G341). Some real people are therefore counted in more than one camera, and the intervals treat them as independent. G299 and G330 also share an area, but none of their scored clips overlap in time.
+- G336, G341 and G436 film the same area, and some of their scored clips are from the same minutes (2018-03-07 17:30 all three, 2018-03-13 16:15 G336 and G341). Some real people are therefore counted in more than one camera, and the intervals treat them as independent. G505 and G506 share the bus station canopy and the minutes from 2018-03-07 17:30. G299 and G330 also share an area, but none of their scored clips overlap in time.
 - Labels identify tracks, not people. The same actors return in many clips.
 - Fixed-object masks come from background images, so objects that move, such as opening doors and cars that drive off, are only partly covered.
-- **The gap between pasted and real recall is unexplained.** Pasted people stand where and when it is empty. Real people also bend, sit, stand in groups and hide behind each other. But counting only people who were alone, unhidden and upright (box at least 1.8 times as tall as wide) on both sides does not shrink the gap on development cameras, so these differences do not account for it. The report gives both figures. The cause is not known.
+- **The gap between pasted and real recall is unexplained.** Pasted people stand where and when it is empty. Real people also bend, sit, stand in groups and hide behind each other. But counting only people who were alone, unhidden and upright (box at least 1.8 times as tall as wide) on both sides does not shrink the gap on development cameras, so these differences do not account for it. Correcting the size of pasted people did not reduce it either. The report gives both figures. The cause is not known.
 - Viewpoint checks used up to 10 sampled clips per camera. Step 3 checks every chosen clip.
 - The result covers these cameras, public footage and one detector. It does not show live performance.
 

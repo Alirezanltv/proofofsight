@@ -1,7 +1,9 @@
+import json
+
 import cv2
 import numpy as np
 
-from proofofsight import controls
+from proofofsight import controls, levels
 
 
 def scenery(h=300, w=400):
@@ -59,6 +61,14 @@ def test_blur_and_darkening_are_the_fixed_ones():
     image = scenery()
     assert np.allclose(controls.darkened(image), image * 0.35, atol=0.51)
     assert (controls.blurred(image) == cv2.GaussianBlur(image, (0, 0), 2.0)).all()
+    strong = controls.CHANGES
+    assert (strong["strongly_blurred"](image) == cv2.GaussianBlur(image, (0, 0), 8.0)).all()
+    assert np.allclose(strong["strongly_darkened"](image), image * 0.06, atol=0.51)
+
+
+def test_strong_levels_are_the_ones_the_sweep_chose():
+    chosen = json.loads(levels.FILE.read_text())["chosen"]
+    assert chosen == {"blur": controls.STRONG_BLUR_SIGMA, "dark": controls.STRONG_DARKER}
 
 
 def test_a_person_gives_two_windows_at_most_and_never_close_together(monkeypatch, tmp_path):

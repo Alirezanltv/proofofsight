@@ -147,9 +147,9 @@ def test_gap_check_counts_only_people_alone_unhidden_and_upright(monkeypatch):
 
     row = {"clip": "c", "unit": "c#0", "frame": 5, "box": [100, 100, 140, 200]}
     me, near, far = ({"boxes": {5: b}} for b in ((100, 100, 140, 200), (120, 100, 160, 200), (300, 100, 340, 200)))
-    monkeypatch.setattr(report, "hidden_share", lambda clip, box: 0.0)
+    monkeypatch.setattr(report, "hidden_share", lambda clip, box, foot_row: 0.0)
     assert report._simple_case(row, [me, far])
     assert not report._simple_case(row, [me, near])
     assert not report._simple_case(row | {"box": [100, 100, 170, 200]}, [me])  # wider than upright
-    monkeypatch.setattr(report, "hidden_share", lambda clip, box: 0.2)
+    monkeypatch.setattr(report, "hidden_share", lambda clip, box, foot_row: 0.2)
     assert not report._simple_case(row, [me])

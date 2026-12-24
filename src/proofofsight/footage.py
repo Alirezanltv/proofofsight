@@ -62,9 +62,10 @@ def shift(a: np.ndarray, b: np.ndarray) -> tuple[float, float, float]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--splits", nargs="+", default=["development", "held_out"])
-    splits = parser.parse_args().splits
+    parser.add_argument("--cameras", nargs="+", help="only these cameras")
+    args = parser.parse_args()
     BACKGROUND.mkdir(parents=True, exist_ok=True)
-    cameras = {k: v for k, v in manifest.load()["cameras"].items() if v["split"] in splits}
+    cameras = {k: v for k, v in manifest.load()["cameras"].items() if (k in args.cameras if args.cameras else v["split"] in args.splits)}
     clips = [c["clip"] for v in cameras.values() for c in v["clips"]]
     with ProcessPoolExecutor(5) as pool:
         facts = {f["clip"]: f for f in pool.map(check, clips)}

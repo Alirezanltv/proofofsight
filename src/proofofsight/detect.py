@@ -82,7 +82,7 @@ def open_rebuild() -> None:
 
 def check_allowed(clip: str, held_out_open: bool) -> None:
     split = cfg.SPLIT.get(camera_of(clip))
-    if split != "development" and not (held_out_open and split in ("held_out", "reserve")):
+    if split != "development" and not (held_out_open and split == "held_out"):
         raise PermissionError(f"{clip} belongs to a {split} camera and must not be scored yet")
 
 

@@ -51,6 +51,7 @@ class Heights:
             for track in manifest.load_tracks(clip):
                 good = [b for t in track["keyframes"]
                         if not is_cut_off(b := track["boxes"][t], cfg.frame_height(camera))
+                        and b[1] >= cfg.EDGE  # cut off at the top: not their whole height
                         and b[3] - b[1] >= UPRIGHT * (b[2] - b[0])]
                 if good:
                     points.append((*foot(good[len(good) // 2]), good[len(good) // 2][3] - good[len(good) // 2][1]))
@@ -484,6 +485,7 @@ def blend(image: np.ndarray, piece: dict, anchor, x: float, y: float, scale: flo
         return image, None
     ys, xs = np.nonzero(body.any(1))[0], np.nonzero(body.any(0))[0]
     box = [int(left + xs[0]), int(top + ys[0]), int(left + xs[-1] + 1), int(top + ys[-1] + 1)]
+    box[1] = max(0, box[1])  # real labels end at the top of the picture too
     x1, y1 = max(0, left), max(0, top)
     x2, y2 = min(image.shape[1], left + size[0]), min(image.shape[0], top + size[1])
     if x2 <= x1 or y2 <= y1:
@@ -516,7 +518,7 @@ def synthesise(placement: dict) -> tuple[list[dict], list[np.ndarray]]:
                                     p["scale"], gain, bases)
     keep = [i for i in SCORE_AT if boxes[i]]
     rows = [{k: p[k] for k in ("kind", "camera", "zone", "clip", "unit", "donor")}
-            | {"frame": p["start"] + i, "box": boxes[i]} for i in keep]
+            | {"frame": p["start"] + i, "box": boxes[i], "foot_row": foot(path[i])[1]} for i in keep]
     return rows, video.reencode(images, keep)
 
 

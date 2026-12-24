@@ -16,15 +16,14 @@ LABEL_API = (
 LABEL_SETS = ("kitware", "kitware-meva-training")
 DATES = tuple(f"2018-03-{d}" for d in ("05", "07", "09", "11", "12", "13", "15"))
 
-HELD_OUT = ("G299", "G330", "G336", "G341", "G436", "G421", "G331", "G638")
-RESERVE = ("G505", "G506")
+# G505 and G506 were in reserve. They joined when fewer than 60 held-out zones were usable (SPEC.md).
+HELD_OUT = ("G299", "G330", "G336", "G341", "G436", "G421", "G331", "G638", "G505", "G506")
 DEVELOPMENT = ("G419", "G420", "G423", "G424", "G340", "G328")
 SPLIT = {
     **{c: "held_out" for c in HELD_OUT},
-    **{c: "reserve" for c in RESERVE},
     **{c: "development" for c in DEVELOPMENT},
 }
-SCORED_CLIPS = {"held_out": 4, "reserve": 4, "development": 6}
+SCORED_CLIPS = {"held_out": 4, "development": 6}
 DONOR_CLIPS = 2
 
 # Days on which a camera that moved between days kept one viewpoint.

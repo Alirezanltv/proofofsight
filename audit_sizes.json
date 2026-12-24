@@ -1707,17 +1707,17 @@
  "after": {
   "G419": {
    "placements": 180,
-   "not_checkable": 0,
+   "not_checkable": 2,
    "outside": [
     {
-     "unit": "G419/4,2/25",
-     "donor": "2018-03-09.10-35-00.10-40-00.school.G419#7",
-     "x": 1462,
-     "y": 680,
-     "pasted": 567,
-     "real": 314,
-     "nearby_people": 6,
-     "ratio": 1.807
+     "unit": "G419/4,3/27",
+     "donor": "2018-03-11.14-05-01.14-10-01.school.G419#7",
+     "x": 1322,
+     "y": 923,
+     "pasted": 566,
+     "real": 435,
+     "nearby_people": 21,
+     "ratio": 1.301
     }
    ]
   },
@@ -1733,17 +1733,17 @@
   },
   "G424": {
    "placements": 180,
-   "not_checkable": 76,
+   "not_checkable": 74,
    "outside": []
   },
   "G340": {
    "placements": 60,
-   "not_checkable": 31,
+   "not_checkable": 37,
    "outside": []
   },
   "G328": {
    "placements": 180,
-   "not_checkable": 104,
+   "not_checkable": 111,
    "outside": []
   },
   "G299": {
@@ -1899,7 +1899,7 @@
   },
   "G436": {
    "placements": 270,
-   "not_checkable": 177,
+   "not_checkable": 167,
    "outside": []
   },
   "G421": {
@@ -1915,6 +1915,16 @@
   "G638": {
    "placements": 150,
    "not_checkable": 75,
+   "outside": []
+  },
+  "G505": {
+   "placements": 120,
+   "not_checkable": 62,
+   "outside": []
+  },
+  "G506": {
+   "placements": 150,
+   "not_checkable": 57,
    "outside": []
   }
  }

@@ -1,0 +1,360 @@
+{
+ "zones": 60,
+ "zones_per_camera": {
+  "G299": 10,
+  "G330": 14,
+  "G331": 4,
+  "G336": 8,
+  "G421": 6,
+  "G436": 9,
+  "G505": 4,
+  "G506": 5
+ },
+ "zones_that_count_for_rule_2": 52,
+ "cameras_that_count_for_rule_2": 6,
+ "runs": 1000,
+ "measured": {
+  "real": {
+   "recall": 0.458,
+   "logit": -0.4194,
+   "noise": 0.5364,
+   "between_sd": 1.1618,
+   "within_sd": 1.7527
+  },
+  "synthetic": {
+   "recall": 0.6429,
+   "logit": 0.9969,
+   "noise": 0.8391,
+   "between_sd": 1.7493,
+   "within_sd": 1.8372
+  },
+  "pooled": [
+   0.806,
+   0.5127,
+   0.4625
+  ],
+  "within": [
+   0.3981,
+   0.5175,
+   0.3064
+  ],
+  "donor_sd": 0.9497
+ },
+ "scenarios": [
+  {
+   "reading": "spread as measured, pooled follows",
+   "within_set_to": 0.398,
+   "height_shift": 0,
+   "shown_on_average": {
+    "pooled": 0.579,
+    "within": 0.405,
+    "height": 0.5
+   },
+   "chance": {
+    "PASS": 0.087,
+    "NO STATIC ADVANTAGE": 0.277,
+    "FAIL": 0.077,
+    "INCONCLUSIVE": 0.559
+   },
+   "rules_1_to_3_met": [
+    0.447,
+    0.707,
+    0.139
+   ]
+  },
+  {
+   "reading": "spread as measured, pooled follows",
+   "within_set_to": 0.398,
+   "height_shift": -0.15,
+   "shown_on_average": {
+    "pooled": 0.583,
+    "within": 0.408,
+    "height": 0.353
+   },
+   "chance": {
+    "PASS": 0.243,
+    "NO STATIC ADVANTAGE": 0.139,
+    "FAIL": 0.075,
+    "INCONCLUSIVE": 0.543
+   },
+   "rules_1_to_3_met": [
+    0.461,
+    0.717,
+    0.416
+   ]
+  },
+  {
+   "reading": "spread as measured, pooled follows",
+   "within_set_to": 0.398,
+   "height_shift": 0.15,
+   "shown_on_average": {
+    "pooled": 0.575,
+    "within": 0.402,
+    "height": 0.658
+   },
+   "chance": {
+    "PASS": 0.013,
+    "NO STATIC ADVANTAGE": 0.362,
+    "FAIL": 0.092,
+    "INCONCLUSIVE": 0.533
+   },
+   "rules_1_to_3_met": [
+    0.438,
+    0.7,
+    0.013
+   ]
+  },
+  {
+   "reading": "spread as measured, pooled follows",
+   "within_set_to": 0.45,
+   "height_shift": 0,
+   "shown_on_average": {
+    "pooled": 0.608,
+    "within": 0.444,
+    "height": 0.499
+   },
+   "chance": {
+    "PASS": 0.149,
+    "NO STATIC ADVANTAGE": 0.35,
+    "FAIL": 0.052,
+    "INCONCLUSIVE": 0.449
+   },
+   "rules_1_to_3_met": [
+    0.571,
+    0.808,
+    0.191
+   ]
+  },
+  {
+   "reading": "spread as measured, pooled follows",
+   "within_set_to": 0.45,
+   "height_shift": -0.15,
+   "shown_on_average": {
+    "pooled": 0.612,
+    "within": 0.445,
+    "height": 0.355
+   },
+   "chance": {
+    "PASS": 0.33,
+    "NO STATIC ADVANTAGE": 0.19,
+    "FAIL": 0.048,
+    "INCONCLUSIVE": 0.432
+   },
+   "rules_1_to_3_met": [
+    0.578,
+    0.821,
+    0.478
+   ]
+  },
+  {
+   "reading": "spread as measured, pooled follows",
+   "within_set_to": 0.45,
+   "height_shift": 0.15,
+   "shown_on_average": {
+    "pooled": 0.613,
+    "within": 0.456,
+    "height": 0.66
+   },
+   "chance": {
+    "PASS": 0.013,
+    "NO STATIC ADVANTAGE": 0.519,
+    "FAIL": 0.039,
+    "INCONCLUSIVE": 0.429
+   },
+   "rules_1_to_3_met": [
+    0.59,
+    0.827,
+    0.015
+   ]
+  },
+  {
+   "reading": "pooled and spread as measured, within-camera follows",
+   "within_set_to": null,
+   "height_shift": 0,
+   "shown_on_average": {
+    "pooled": 0.807,
+    "within": 0.748,
+    "height": 0.511
+   },
+   "chance": {
+    "PASS": 0.785,
+    "NO STATIC ADVANTAGE": 0.204,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.011
+   },
+   "rules_1_to_3_met": [
+    0.989,
+    1.0,
+    0.788
+   ]
+  },
+  {
+   "reading": "pooled and spread as measured, within-camera follows",
+   "within_set_to": null,
+   "height_shift": -0.15,
+   "shown_on_average": {
+    "pooled": 0.799,
+    "within": 0.744,
+    "height": 0.358
+   },
+   "chance": {
+    "PASS": 0.944,
+    "NO STATIC ADVANTAGE": 0.046,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.01
+   },
+   "rules_1_to_3_met": [
+    0.99,
+    1.0,
+    0.952
+   ]
+  },
+  {
+   "reading": "pooled and spread as measured, within-camera follows",
+   "within_set_to": null,
+   "height_shift": 0.15,
+   "shown_on_average": {
+    "pooled": 0.8,
+    "within": 0.742,
+    "height": 0.654
+   },
+   "chance": {
+    "PASS": 0.354,
+    "NO STATIC ADVANTAGE": 0.635,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.011
+   },
+   "rules_1_to_3_met": [
+    0.989,
+    1.0,
+    0.356
+   ]
+  },
+  {
+   "reading": "pooled as measured, cameras differ more than measured",
+   "within_set_to": 0.398,
+   "height_shift": 0,
+   "shown_on_average": {
+    "pooled": 0.806,
+    "within": 0.393,
+    "height": 0.499
+   },
+   "chance": {
+    "PASS": 0.449,
+    "NO STATIC ADVANTAGE": 0.149,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.402
+   },
+   "rules_1_to_3_met": [
+    0.983,
+    0.606,
+    0.722
+   ]
+  },
+  {
+   "reading": "pooled as measured, cameras differ more than measured",
+   "within_set_to": 0.398,
+   "height_shift": -0.15,
+   "shown_on_average": {
+    "pooled": 0.801,
+    "within": 0.393,
+    "height": 0.353
+   },
+   "chance": {
+    "PASS": 0.533,
+    "NO STATIC ADVANTAGE": 0.06,
+    "FAIL": 0.001,
+    "INCONCLUSIVE": 0.406
+   },
+   "rules_1_to_3_met": [
+    0.979,
+    0.602,
+    0.862
+   ]
+  },
+  {
+   "reading": "pooled as measured, cameras differ more than measured",
+   "within_set_to": 0.398,
+   "height_shift": 0.15,
+   "shown_on_average": {
+    "pooled": 0.805,
+    "within": 0.398,
+    "height": 0.66
+   },
+   "chance": {
+    "PASS": 0.259,
+    "NO STATIC ADVANTAGE": 0.358,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.383
+   },
+   "rules_1_to_3_met": [
+    0.977,
+    0.626,
+    0.398
+   ]
+  },
+  {
+   "reading": "pooled as measured, cameras differ more than measured",
+   "within_set_to": 0.45,
+   "height_shift": 0,
+   "shown_on_average": {
+    "pooled": 0.807,
+    "within": 0.441,
+    "height": 0.5
+   },
+   "chance": {
+    "PASS": 0.569,
+    "NO STATIC ADVANTAGE": 0.201,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.23
+   },
+   "rules_1_to_3_met": [
+    0.986,
+    0.775,
+    0.73
+   ]
+  },
+  {
+   "reading": "pooled as measured, cameras differ more than measured",
+   "within_set_to": 0.45,
+   "height_shift": -0.15,
+   "shown_on_average": {
+    "pooled": 0.798,
+    "within": 0.437,
+    "height": 0.351
+   },
+   "chance": {
+    "PASS": 0.634,
+    "NO STATIC ADVANTAGE": 0.094,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.272
+   },
+   "rules_1_to_3_met": [
+    0.966,
+    0.743,
+    0.85
+   ]
+  },
+  {
+   "reading": "pooled as measured, cameras differ more than measured",
+   "within_set_to": 0.45,
+   "height_shift": 0.15,
+   "shown_on_average": {
+    "pooled": 0.802,
+    "within": 0.461,
+    "height": 0.655
+   },
+   "chance": {
+    "PASS": 0.372,
+    "NO STATIC ADVANTAGE": 0.43,
+    "FAIL": 0.001,
+    "INCONCLUSIVE": 0.197
+   },
+   "rules_1_to_3_met": [
+    0.975,
+    0.819,
+    0.432
+   ]
+  }
+ ]
+}

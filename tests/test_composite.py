@@ -270,3 +270,18 @@ def test_nobody_is_placed_in_a_parked_vehicle_unless_someone_was_labelled_there(
     assert composite.free_ground("c", 605, 300, 100)  # behind the vehicle, as a real person was
     assert not composite.free_ground("c", 620, 300, 100)
     assert not composite.free_ground("c", 950, 300, 100)  # a wall
+
+
+def test_labels_cut_off_by_the_top_of_the_picture_say_nothing_about_height(monkeypatch):
+    track = lambda box: {"keyframes": [0], "boxes": {0: box}}
+    whole, cut = track([100, 100, 140, 220]), track([100, 0, 120, 60])
+    monkeypatch.setattr(composite, "clips_of", lambda c, role: ["a"] if role == "scored" else [])
+    monkeypatch.setattr(composite.manifest, "load_tracks", lambda clip: [whole, cut, whole])
+    monkeypatch.setattr(composite.cfg, "frame_height", lambda c: 1080)
+    assert composite.Heights("G1").points[:, 2].tolist() == [120, 120]
+
+
+def test_box_of_a_person_above_the_top_edge_ends_at_the_edge_like_real_labels():
+    piece, feet = person()
+    _, box = blend(SCENE, piece, feet, 400, 60, 1.0, 1.0, CLEAR)
+    assert box[1] == 0 and box[3] == pytest.approx(60, abs=2)

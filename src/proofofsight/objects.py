@@ -3,7 +3,7 @@
 Every object has an outline and a base: the image row where it stands on the ground. It hides a
 person if its base is lower in the image than the person's feet. The same rule serves real and
 synthetic people. Nothing here comes from a detector. A base can also be a line of [x, row] points,
-for a bench that stands at an angle.
+for a bench that stands at an angle. For a parked vehicle ("solid") the line follows its wheels.
 """
 
 import functools
@@ -11,6 +11,7 @@ import json
 
 import cv2
 import numpy as np
+from scipy.signal import find_peaks
 
 from . import config as cfg
 from .footage import BACKGROUND
@@ -38,6 +39,42 @@ def _railing(mark: dict, clip: str, region: np.ndarray) -> np.ndarray:
     return np.sum(found, axis=0) >= min(2, len(clips))
 
 
+def _profile(outline) -> tuple[int, np.ndarray, np.ndarray]:
+    """First column, and the highest and lowest row of an outline in each of its columns."""
+    points = np.array(outline, np.int32)
+    corner = points.min(0)
+    width, height = points.max(0) - corner + 1
+    filled = np.zeros((height, width), np.uint8)
+    cv2.fillPoly(filled, [points - corner], 1)
+    return int(corner[0]), corner[1] + filled.argmax(0), corner[1] + height - 1 - filled[::-1].argmax(0)
+
+
+def ground_line(mark: dict) -> np.ndarray:
+    """The row where a mark stands on the ground, for every column of the picture.
+
+    A parked vehicle touches the ground at its wheels: the places where its lower edge dips. Seen at
+    an angle, its far wheel is higher in the picture, so the line runs from wheel to wheel. It stays
+    level beyond the last wheels, and nothing between them can lift it.
+    """
+    base, columns = mark["base"], np.arange(cfg.WIDTH)
+    if isinstance(base, list):
+        return np.interp(columns, *np.transpose(base)).round().astype(np.int32)
+    if not mark.get("solid"):
+        return np.full(cfg.WIDTH, base, np.int32)
+    left, high, low = _profile(mark["outline"])
+    found = find_peaks(low, prominence=max(2, 0.04 * (low.max() - high.min())), plateau_size=1)[1]
+    deepest = np.flatnonzero(low == low.max())
+    touch = sorted({*found["left_edges"], *found["right_edges"], deepest[0], deepest[-1]})
+    line: list = []
+    for x in touch:  # the lower hull: drop any point that lies above the line between its neighbours
+        while len(line) > 1 and ((low[line[-1]] - low[line[-2]]) * (x - line[-2])
+                                 <= (low[x] - low[line[-2]]) * (line[-1] - line[-2])):
+            line.pop()
+        line.append(x)
+    drawn = np.interp(columns - left, line, low[line])
+    return (drawn + base - low.max()).round().astype(np.int32)
+
+
 @functools.lru_cache(maxsize=4)
 def base_map(clip: str) -> np.ndarray:
     """For each pixel, the base row of the nearest fixed object covering it (0 where none)."""
@@ -53,10 +90,7 @@ def base_map(clip: str) -> np.ndarray:
         region = region.astype(bool)
         if mark.get("bars"):
             region = _railing(mark, clip, region)
-        base = mark["base"]
-        if isinstance(base, list):
-            base = np.interp(np.arange(cfg.WIDTH), *np.transpose(base)).round().astype(np.int32)
-        bases = np.where(region, np.maximum(bases, base), bases)
+        bases = np.where(region, np.maximum(bases, ground_line(mark)), bases)
     return bases
 
 
@@ -65,11 +99,15 @@ def hides(bases: np.ndarray, foot_y: float) -> np.ndarray:
     return bases > foot_y
 
 
-def hidden_share(clip: str, box) -> float:
-    """Share of a full-body box covered by fixed objects in front of the person."""
+def hidden_share(clip: str, box, foot_y: float | None = None) -> float:
+    """Share of a full-body box covered by fixed objects in front of the person.
+
+    `foot_y` is the foot row that decided what was drawn in front of a pasted person. Their box ends
+    at the soles, which is a little higher than where a label would end.
+    """
     x1, y1, x2, y2 = (int(round(v)) for v in box)
     part = base_map(clip)[max(0, y1) : max(0, y2), max(0, x1) : max(0, x2)]
-    return float(hides(part, box[3]).mean()) if part.size else 0.0
+    return float(hides(part, box[3] if foot_y is None else foot_y).mean()) if part.size else 0.0
 
 
 @functools.lru_cache(maxsize=None)
@@ -106,6 +144,23 @@ def can_stand(clip: str, x: float, y: float) -> bool:
     return not _within(clip, "no_standing", x, y)
 
 
+@functools.lru_cache(maxsize=None)
+def _vehicles(clip: str) -> np.ndarray:
+    """Every pixel from the top of a parked vehicle down to the line where it stands."""
+    camera = camera_of(clip)
+    there = np.zeros((cfg.frame_height(camera), cfg.WIDTH), bool)
+    rows = np.arange(len(there))[:, None]
+    for mark in json.loads(FILE.read_text())[camera]:
+        if mark.get("solid") and clip in mark.get("clips", [clip]):
+            left, high, low = _profile(mark["outline"])
+            here = slice(max(0, left), min(cfg.WIDTH, left + len(high)))
+            inside = slice(here.start - left, here.stop - left)
+            ground = np.maximum(low[inside], ground_line(mark)[here])
+            there[:, here] |= (rows >= high[inside]) & (rows <= ground)
+    return there
+
+
 def on_vehicle(clip: str, x: float, y: float) -> bool:
-    """Is this spot covered by a parked vehicle? The ground there is under it or right behind it."""
-    return _within(clip, "solid", x, y)
+    """Is this spot covered by a parked vehicle, or under it, or right behind it?"""
+    there, x, y = _vehicles(clip), round(x), round(y)
+    return 0 <= y < there.shape[0] and 0 <= x < there.shape[1] and bool(there[y, x])
