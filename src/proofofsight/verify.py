@@ -95,7 +95,7 @@ def main() -> int:
         return 1
     for split in scored_splits():
         if report.path_of(split).exists():
-            print(f"{split}: every number matches; verdict {json.loads(report.path_of(split).read_text())['verdict']}")
+            print(f"{split}: every number matches; verdict {report.headline(json.loads(report.path_of(split).read_text()))}")
     print("verify: ok")
     return 0
 

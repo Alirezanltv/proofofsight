@@ -93,11 +93,12 @@ def render(n: dict, camera: str) -> str:
     a = n["gap_check"]
     same, before, after = size_fix()
     lost = ", ".join(n["zones_without_enough_donors"]) or "none"
+    t, why = n["shared_moments"], report.fragile_reason(n)
     changes = "; ".join(f"{word} {s[k]['real_drop'] * 100:.0f} / {s[k]['synthetic_drop'] * 100:.0f}, "
                         f"{s[k]['drop_correlation']:.2f}" for k, word in CHANGED.items())
     return f"""# Do pasted people reveal a camera's blind zones?
 
-**Verdict: {n["verdict"]}.** {MEANING[n["verdict"]]}
+{f"**This result is fragile.** {why}{chr(10)}{chr(10)}" if why else ""}**Verdict: {n["verdict"]}{", but fragile" if why else ""}.** {MEANING[n["verdict"]]}
 
 Tested on {m["zones"]} zones of {cameras} {where} cameras, scored once under the rules in [PREREGISTRATION.md](PREREGISTRATION.md). "Recall" is the share of labelled people the detector found.
 
@@ -116,6 +117,7 @@ Tested on {m["zones"]} zones of {cameras} {where} cameras, scored once under the
 ## Also measured, not part of the verdict
 
 - **Leaving out one camera at a time:** pooled correlation {spread}.{apart}
+- **Nobody counted twice** (time slots shared by all cameras on a place, and each pasted person, drawn together): pooled {_ci(t["pooled_ci"])}, inside cameras {_ci(t["within_ci"])}, against height {_ci(t["advantage_ci"])}. The verdict would be {t["verdict"]}{", so it is fragile" if why else ", the same"}. {t["tracks_in_shared_slots"]:,} of {t["tracks"]:,} real tracks come from slots that two or more cameras share; the {t["donors"]} donors were judged by eye to be {t["different_people"]} different people.
 - **Re-centred intervals** (the approved ones run low when correlations are high): pooled {_ci(m["centred_ci"]["pooled"])}, inside cameras {_ci(m["centred_ci"]["within"])}, against height {_ci(m["centred_ci"]["advantage"])}.
 - **Best correlation the real data allows:** {n["ceiling"]["ceiling"]:.2f}.
 - **Without mostly hidden people:** {h["pooled_without"]:.2f} over {h["zones_left"]} zones. On average {dropped["real"]:.0%} of real and {dropped["synthetic"]:.0%} of pasted people per zone were more than half hidden by fixed objects.
@@ -132,7 +134,7 @@ Per-zone figures are in [results/{n["split"]}.json](results/{n["split"]}.json).
 - One detector (RT-DETRv2 R18), public daytime footage, {cameras} cameras at one site. This says nothing about live performance or other detectors.
 - Labels cover only people in labelled activities, and count tracks, not individuals. The same actors return.
 - Pasted people stand at empty spots and moments; real people also bend, sit, stand in groups and hide behind each other. Counting only people who were alone, unhidden and upright on both sides leaves a gap of {(a["pasted_simple"] - a["real_simple"]) * 100:.0f} points instead of {(a["pasted"] - a["real"]) * 100:.0f} (the {a["zones"]} zones where this can be compared). **The gap is unexplained.** Correcting the size of pasted people did not reduce it: on the {same} development zones usable both times it was {before:.1f} points before and is {after:.1f} now.
-- Three groups of cameras film the same area, partly at the same time: G299 and G330; G336, G341 and G436; G505 and G506. About a third of the scored real tracks come from such shared time slots, so some real people count in two cameras, and the intervals may be somewhat too narrow.
+- Several cameras film the same place at the same time, so some real people count in two or more cameras, and some donors are the same person filmed twice. The intervals in the table treat them all as separate, so they may be too narrow. "Nobody counted twice" above shows what is left without that.
 
 Footage and labels: Multiview Extended Video with Activities (MEVA), mevadata.org, licensed CC-BY-4.0. Rebuild from the clips with `uv run python -m proofofsight.run rebuild`.
 """

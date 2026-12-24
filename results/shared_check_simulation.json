@@ -1,0 +1,89 @@
+{
+ "what": "Simulated held-out studies on the final 90 zones with their real time slots and donors, made-up scores, tracks truly independent. How often the stricter check changes the verdict by chance, and interval widths (pooled, inside cameras, against height).",
+ "cases": [
+  {
+   "reading": "spread as measured, pooled follows",
+   "runs": 400,
+   "fragile": 0.0275,
+   "changes": {
+    "INCONCLUSIVE -> INCONCLUSIVE": 0.4925,
+    "FAIL -> FAIL": 0.2125,
+    "NO STATIC ADVANTAGE -> NO STATIC ADVANTAGE": 0.2075,
+    "PASS -> PASS": 0.06,
+    "FAIL -> INCONCLUSIVE": 0.015,
+    "PASS -> NO STATIC ADVANTAGE": 0.0075,
+    "INCONCLUSIVE -> FAIL": 0.0025,
+    "PASS -> INCONCLUSIVE": 0.0025
+   },
+   "width_usual": [
+    0.31,
+    0.409,
+    0.376
+   ],
+   "width_strict": [
+    0.328,
+    0.454,
+    0.396
+   ],
+   "share_wider": [
+    0.94,
+    1.0,
+    0.94
+   ]
+  },
+  {
+   "reading": "pooled as measured, cameras differ more than measured",
+   "runs": 400,
+   "fragile": 0.1125,
+   "changes": {
+    "PASS -> PASS": 0.53,
+    "NO STATIC ADVANTAGE -> NO STATIC ADVANTAGE": 0.23,
+    "INCONCLUSIVE -> INCONCLUSIVE": 0.1275,
+    "PASS -> INCONCLUSIVE": 0.06,
+    "PASS -> NO STATIC ADVANTAGE": 0.035,
+    "NO STATIC ADVANTAGE -> INCONCLUSIVE": 0.0175
+   },
+   "width_usual": [
+    0.191,
+    0.421,
+    0.289
+   ],
+   "width_strict": [
+    0.213,
+    0.477,
+    0.317
+   ],
+   "share_wider": [
+    0.98,
+    1.0,
+    0.98
+   ]
+  },
+  {
+   "reading": "pooled and spread as measured, within-camera follows",
+   "runs": 400,
+   "fragile": 0.0525,
+   "changes": {
+    "PASS -> PASS": 0.7725,
+    "NO STATIC ADVANTAGE -> NO STATIC ADVANTAGE": 0.1625,
+    "PASS -> NO STATIC ADVANTAGE": 0.0525,
+    "INCONCLUSIVE -> INCONCLUSIVE": 0.0125
+   },
+   "width_usual": [
+    0.21,
+    0.313,
+    0.34
+   ],
+   "width_strict": [
+    0.229,
+    0.354,
+    0.363
+   ],
+   "share_wider": [
+    0.96,
+    1.0,
+    0.94
+   ]
+  }
+ ]
+}

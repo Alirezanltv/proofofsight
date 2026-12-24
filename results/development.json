@@ -49,6 +49,37 @@
    "G424": 0.714471
   }
  },
+ "shared_moments": {
+  "pooled_ci": [
+   0.508678,
+   0.890844
+  ],
+  "within_ci": [
+   -0.152027,
+   0.823065
+  ],
+  "advantage_ci": [
+   -0.138955,
+   0.700363
+  ],
+  "verdict": "INCONCLUSIVE",
+  "rules": {
+   "1 pooled correlation": true,
+   "2 within cameras": false,
+   "3 beats height": false,
+   "4 placebo": true,
+   "5 identity": true
+  },
+  "fragile": false,
+  "time_slots": 30,
+  "tracks": 1506,
+  "tracks_in_shared_slots": 0,
+  "donors": 75,
+  "different_people": 66,
+  "zones_with_fewer_than_5_people": [
+   "G423/2,3"
+  ]
+ },
  "placebo": {
   "count": 1152,
   "units": 1152,

@@ -304,7 +304,7 @@ Correcting the sizes did not reduce it. On the 26 development zones usable every
 
 ### Chance of each verdict, with the real layout and development's values
 
-This replaces the table at the top, which used 64 zones and guesses. It uses the final 90 zones, their real track counts, the donor of every planned placement, and the recalls, spreads and noise measured on development. Each row is 1,000 simulated studies, good to about 3 points. Both controls are assumed to hold, and tracks are assumed independent, which is not quite true (see Known limits). `python -m proofofsight.chances` repeats it.
+This replaces the table at the top, which used 64 zones and guesses. It uses the final 90 zones, their real track counts, the donor of every planned placement, and the recalls, spreads and noise measured on development. Each row is 1,000 simulated studies, good to about 3 points. Both controls are assumed to hold, and tracks are assumed independent, which is not true for all (see Known limits). `python -m proofofsight.chances` repeats it.
 
 Development's numbers do not fit together: with 0.40 inside cameras and the spread between cameras seen there, the pooled correlation should be about 0.53, not 0.77. One of the three must be off, and five cameras cannot tell which. So each reading is shown.
 
@@ -405,6 +405,29 @@ The result before is kept in `results/development_before_head_fix.json`.
 
 **In the first gate case the larger layout gains less than the decision table shows:** about 7 points with the values used then, and about 3 with today's, because development's pooled correlation fell from 0.81 to 0.77. The other gate case still gains 27 to 28 points. This was known only after preparation. The layout stays, as decided. Figures: `results/layout_final_check.json`.
 
+## Stricter check: nobody counted twice
+
+You asked for this on 2026-12-24, before any held-out result. It is reported and never part of the verdict. Layout, pass rules and the verdict's intervals did not change; every earlier development number is the same as before.
+
+**Places.** Cameras that can see the same people at the same time form one place. I checked this on frames of the same second. My earlier pairs were too narrow: G336 shows people beside the bus station that G341, G505 and G506 film up close, G331 is the inside of that building, and the glass doors in G421 open onto the entrance G638 films. The places are the gym (G299, G330), the bus station and its grounds (G336, G341, G436, G505, G506, G331) and the school entrance (G421, G638). Every other camera is a place of its own.
+
+**What is drawn.** The zones are drawn exactly as for the verdict. Clips of one place that overlap in time at all form one time slot, and whole slots are drawn once for all cameras of the place. Pasted people are drawn once per place. `same_person.json` lists 28 people behind 75 donors, judged by eye from the clips at the same place on the same day; in doubt they count as the same. A zone where nobody is drawn is left out of that resample.
+
+**Fragile.** If the verdict read from these intervals differs, the first lines of REPORT.md and every printed summary say that the result is fragile, and why. The code writes the sentence, and `verify` fails if REPORT.md lacks it.
+
+| | Verdict's intervals | Nobody counted twice |
+|---|---|---|
+| Development, pooled 0.77 | 0.56 to 0.89 | 0.51 to 0.89 |
+| Development, within cameras 0.40 | -0.07 to 0.75 | -0.15 to 0.82 |
+| Development, better than height by 0.29 | -0.11 to 0.71 | -0.14 to 0.70 |
+| Verdict | INCONCLUSIVE | INCONCLUSIVE, so not fragile |
+
+No two development cameras form one place, so there the check only joins people within one camera (30 time slots; 75 donors are 66 people). Sharing between cameras is tested with made-up people whose answer is known (`tests/test_shared.py`): 40 people filmed by two cameras must give the certainty of 40, not of 80. That test caught an error in my first version, which drew tracks a second time inside the slots and so still treated a shared person as partly separate.
+
+On the held-out layout, with made-up scores and no detector, the check runs through and its intervals are 5 to 13% wider on average. If people were truly independent, it would still call 3 to 11% of results fragile by chance (400 simulated studies per case, `results/shared_check_simulation.json`).
+
+**Limits.** Who is the same person was judged by eye, on small figures in places. People who return in another time slot, on another day or at another place still count as separate. A zone filmed in only one to three slots (13 of 90) gets little spread of its own; it is left out when none of its slots is drawn.
+
 ## Also reported, never part of the verdict
 
 - Pooled correlation with each held-out camera left out in turn, with G299 and G330 left out together, with G336, G341 and G436 left out together, and with G505 and G506 left out together.
@@ -435,7 +458,7 @@ The result before is kept in `results/development_before_head_fix.json`.
 
 ## Known limits
 
-- **Some real people are counted in two cameras.** Cameras on the same area share scored time slots: G299 and G330 three (2018-03-09 10:35, 03-11 17:20, 03-12 10:25), G336 and G436 three (03-07 11:05 and 17:30, 03-13 17:25), G505 and G506 one (03-07 17:30). G341 shares slots too but has no usable zone. In the final layout 2,322 of 6,559 scored real tracks (35%) come from such slots, against 204 of 3,442 (6%) before; on G299 and G330 it is about half. This came with the larger layout and was noticed after preparation. The intervals treat these tracks as independent, so they may be somewhat too narrow. The results without each group of cameras are reported.
+- **Some people count more than once in the verdict's intervals.** 3,760 of 6,559 scored real tracks (57%) come from time slots that another camera of the same place also scores. This grew with the larger layout. (I first reported 35%, with places that were too narrow.) The 137 donors of the usable zones were judged to be 101 different people. Three usable zones have 5 or more donors but fewer than 5 different people: G421 2,2 (3), G421 3,2 (4) and G638 1,3 (4). They stay usable, because the rule counts labelled tracks and the layout is final. The verdict's intervals may be too narrow; see the stricter check.
 - Labels identify tracks, not people. The same actors return in many clips.
 - Fixed-object masks come from background images, so objects that move, such as opening doors and cars that drive off, are only partly covered. The reverse also happens: an object that leaves during a clip stays marked for the whole clip. Real recall does not use the marks, pasted people only stand where the scene still matches the background, and in the identity control such a mark can only leave a person out. Only two figures outside the verdict can be touched: at most 1.2% of 35,459 real frames on 16 cameras could change sides in "mostly hidden", and at most 3.5% in the gap check.
 - **The gap between pasted and real recall is unexplained.** Pasted people stand where and when it is empty. Real people also bend, sit, stand in groups and hide behind each other. But counting only people who were alone, unhidden and upright (box at least 1.8 times as tall as wide) on both sides does not shrink the gap on development cameras, so these differences do not account for it. Correcting the size of pasted people did not reduce it either. The report gives both figures. The cause is not known.

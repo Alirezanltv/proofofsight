@@ -20,6 +20,10 @@ class Zone:
     real: np.ndarray  # one score per real track
     synthetic: np.ndarray  # one score per placement
     donors: np.ndarray  # donor id of each placement
+    # Only for the stricter check, which counts nobody twice:
+    place: str | None = None  # cameras that film the same place share this name
+    moments: np.ndarray | None = None  # time slot of each real track, shared by the cameras of a place
+    people: np.ndarray | None = None  # person behind each placement, the same for all their donors
 
 
 def unit_scores(rows, key) -> dict:
@@ -48,6 +52,14 @@ def within_camera(x, y, cameras: np.ndarray) -> np.ndarray:
             total = total + here.sum() * spearman(x[..., here], y[..., here])
             weight += here.sum()
     return total / weight if weight else np.full(np.shape(x)[:-1], np.nan)
+
+
+def _pick_zones(cameras: np.ndarray, n: int, rng) -> np.ndarray:
+    picks = np.empty((n, len(cameras)), int)
+    for camera in np.unique(cameras):
+        index = np.flatnonzero(cameras == camera)
+        picks[:, index] = index[rng.integers(0, len(index), (n, len(index)))]
+    return picks
 
 
 def _donor_weights(zones: list[Zone], n: int, rng) -> list[np.ndarray]:
@@ -83,10 +95,7 @@ def bootstrap(zones: list[Zone], n: int = RESAMPLES, seed: int = cfg.SEED) -> di
     """Resamples zones within cameras, whole tracks within zones, and donors within cameras."""
     rng = np.random.default_rng(seed)
     cameras = np.array([z.camera for z in zones])
-    picks = np.empty((n, len(zones)), int)
-    for camera in np.unique(cameras):
-        index = np.flatnonzero(cameras == camera)
-        picks[:, index] = index[rng.integers(0, len(index), (n, len(index)))]
+    picks = _pick_zones(cameras, n, rng)
     synthetic = np.stack(_donor_weights(zones, n, rng), 1)[np.arange(n)[:, None], picks]
     real = np.empty(picks.shape)
     for i, z in enumerate(zones):
@@ -99,6 +108,61 @@ def bootstrap(zones: list[Zone], n: int = RESAMPLES, seed: int = cfg.SEED) -> di
         "pooled": pooled,
         "within": within_camera(synthetic, real, cameras),
         "advantage": pooled - spearman(height, real),
+    }
+
+
+def _spearman_where(x, y, seen) -> np.ndarray:
+    """Spearman over the last axis, using only the entries that were seen."""
+    a, b = (rankdata(np.where(seen, v, np.inf), axis=-1) for v in (x, y))  # unseen ones rank last
+    count = np.maximum(seen.sum(-1, keepdims=True), 1)
+    a, b = ((v - (v * seen).sum(-1, keepdims=True) / count) * seen for v in (a, b))
+    scale = np.sqrt((a * a).sum(-1) * (b * b).sum(-1))
+    return np.divide((a * b).sum(-1), scale, out=np.zeros_like(scale), where=scale > 1e-9)
+
+
+def _shared_draws(zones: list[Zone], n: int, rng) -> tuple[np.ndarray, np.ndarray]:
+    """Real and pasted recall of every zone when each place draws its time slots and people once.
+
+    Everybody in a drawn slot comes along, in all cameras of the place, so somebody filmed by two
+    of them is drawn or left out in both. The same goes for a pasted person. NaN: nobody drawn.
+    """
+    out = np.full((2, n, len(zones)), np.nan)
+    for place in dict.fromkeys(z.place for z in zones):
+        here = [i for i, z in enumerate(zones) if z.place == place]
+        for kind, (scores, units) in enumerate((("real", "moments"), ("synthetic", "people"))):
+            names = {u: k for k, u in enumerate(sorted({u for i in here for u in getattr(zones[i], units)}))}
+            times = rng.multinomial(len(names), np.full(len(names), 1 / len(names)), size=n)
+            for i in here:
+                which = np.array([names[u] for u in getattr(zones[i], units)])
+                count = times @ np.bincount(which, minlength=len(names))
+                total = times @ np.bincount(which, getattr(zones[i], scores), minlength=len(names))
+                np.divide(total, count, out=out[kind, :, i], where=count > 0)
+    return out[0], out[1]
+
+
+def shared_bootstrap(zones: list[Zone], n: int = RESAMPLES, seed: int = cfg.SEED) -> dict:
+    """The stricter check. The same zone draws as `bootstrap`, but nobody is independent evidence twice.
+
+    A zone where nobody was drawn is left out of that resample. As in rule 2, a camera counts
+    inside cameras only while 5 zones are left.
+    """
+    cameras = np.array([z.camera for z in zones])
+    picks = _pick_zones(cameras, n, np.random.default_rng(seed))
+    line = np.arange(n)[:, None]
+    real, synthetic = (v[line, picks] for v in _shared_draws(zones, n, np.random.default_rng([seed, 1])))
+    height, seen = np.array([z.height for z in zones])[picks], ~(np.isnan(real) | np.isnan(synthetic))
+    pooled = _spearman_where(synthetic, real, seen)
+    total, weight = np.zeros(n), np.zeros(n)
+    for camera in np.unique(cameras):
+        here = cameras == camera
+        left = seen[:, here].sum(1)
+        left = np.where(left >= 5, left, 0)
+        total += left * _spearman_where(synthetic[:, here], real[:, here], seen[:, here])
+        weight += left
+    return {
+        "pooled": pooled,
+        "within": np.divide(total, weight, out=np.zeros(n), where=weight > 0),
+        "advantage": pooled - _spearman_where(height, real, seen),
     }
 
 

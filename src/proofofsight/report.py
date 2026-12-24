@@ -3,6 +3,7 @@
 import argparse
 import json
 from collections import defaultdict
+from dataclasses import replace
 
 import numpy as np
 
@@ -10,6 +11,7 @@ from . import config as cfg
 from . import manifest, stats, trials
 from .composite import _covered
 from .controls import SECONDARY
+from .labels import camera_of
 from .objects import hidden_share
 
 RESULTS = cfg.ROOT / "results"
@@ -17,6 +19,13 @@ MOSTLY_HIDDEN = 0.5
 FALSE_REASSURANCE = (0.6, 0.3)  # pasted recall at least, real recall at most
 UPRIGHT = 1.8  # box height over width
 SHARED_VIEWS = (("G299", "G330"), ("G336", "G341", "G436"), ("G505", "G506"))  # cameras that film the same area
+
+
+# For the stricter check: cameras that can see the same people at the same time, even from afar or
+# through a glass door. Any other camera is a place of its own.
+PLACES = {"gym": ("G299", "G330"), "bus station": ("G336", "G341", "G436", "G505", "G506", "G331"),
+          "school entrance": ("G421", "G638")}
+SAME_PERSON = cfg.ROOT / "same_person.json"  # donors judged by eye to be one person; in doubt, the same
 
 
 def _scores(rows, threshold=cfg.IOU_HIT, name="detections") -> dict:
@@ -144,6 +153,82 @@ def _gap_check(real, synthetic, keep) -> dict:
     return out | {"zones": len(zones)}
 
 
+def place_of(camera: str) -> str:
+    return next((p for p, cameras in PLACES.items() if camera in cameras), camera)
+
+
+def moments(clips) -> dict[str, str]:
+    """{clip: name of its time slot}. Clips of one place that overlap in time at all are one slot."""
+    out, last = {}, {}
+    for clip in sorted(clips, key=lambda c: c.split(".")[:3]):
+        day, begin, end = clip.split(".")[:3]
+        place = place_of(camera_of(clip))
+        name, until = last.get((place, day), (None, ""))
+        if name is None or begin >= until:
+            name, until = clip, ""
+        last[place, day] = (name, max(until, end))
+        out[clip] = name
+    return out
+
+
+def with_moments(zones, real) -> list[stats.Zone]:
+    """Adds to each zone what the stricter check needs: place, time slots and people."""
+    keep, units = {(z.camera, z.zone) for z in zones}, defaultdict(dict)
+    for r in real:
+        if (r["camera"], r["zone"]) in keep:
+            units[r["camera"], r["zone"]].setdefault(r["unit"], r["clip"])  # the order build_zones uses
+    slot = moments({c for u in units.values() for c in u.values()})
+    same = {d: f"person {k}" for k, p in enumerate(json.loads(SAME_PERSON.read_text())) for d in p["donors"]}
+    return [replace(z, place=place_of(z.camera),
+                    moments=np.array([slot[c] for c in units[z.camera, z.zone].values()]),
+                    people=np.array([same.get(d, d) for d in z.donors])) for z in zones]
+
+
+def _shared(zones, main, placebo, identity, resamples: int) -> dict:
+    """The verdict if nobody could count as independent evidence twice. Never replaces the verdict."""
+    draws = stats.shared_bootstrap(zones, resamples)
+    strict = {f"{k}_ci": stats.interval(v) for k, v in draws.items()}
+    word, rules = stats.verdict(main | strict, placebo["extra"], identity["agreement"])
+    seen = defaultdict(set)
+    for z in zones:
+        for m in z.moments:
+            seen[m].add(z.camera)
+    return strict | {
+        "verdict": word, "rules": {k: bool(v) for k, v in rules.items()},
+        "fragile": word != stats.verdict(main, placebo["extra"], identity["agreement"])[0],
+        "time_slots": len(seen), "tracks": sum(len(z.real) for z in zones),
+        "tracks_in_shared_slots": sum(len(seen[m]) > 1 for z in zones for m in z.moments),
+        "donors": len({d for z in zones for d in z.donors}),
+        "different_people": len({(z.place, p) for z in zones for p in z.people}),
+        "zones_with_fewer_than_5_people": ["/".join((z.camera, z.zone)) for z in zones
+                                           if len(set(z.people)) < cfg.MIN_DONORS]}
+
+
+def fragile_reason(n: dict) -> str:
+    """Empty if the verdict holds under the stricter check. Otherwise what changes, and why."""
+    s, m, why = n["shared_moments"], n["main"], []
+    if not s["fragile"]:
+        return ""
+    span = lambda pair: f"{pair[0]:.2f} to {pair[1]:.2f}"
+    parts = (("pooled correlation", "pooled_ci"), ("correlation inside cameras", "within_ci"),
+             ("advantage over height", "advantage_ci"))
+    for (rule, before), (name, key) in zip(list(n["rules"].items())[:3], parts):
+        if before != s["rules"][rule]:
+            why.append(f"the interval of the {name} moves from {span(m[key])} to {span(s[key])}, "
+                       f"so rule {rule[0]} {'now holds' if s['rules'][rule] else 'no longer holds'}")
+    if "FAIL" in (n["verdict"], s["verdict"]):
+        why.append(f"the upper end of the pooled interval moves from {m['pooled_ci'][1]:.2f} to "
+                   f"{s['pooled_ci'][1]:.2f}, and FAIL needs it below 0.6")
+    return (f"The verdict {n['verdict']} becomes {s['verdict']} when people who may have been filmed more than "
+            f"once in the same place and time slot no longer count as separate evidence: {'; '.join(why)}.")
+
+
+def headline(n: dict) -> str:
+    """The verdict for any summary. It says so when the result is fragile, and why."""
+    why = fragile_reason(n)
+    return f"{n['verdict']}, but FRAGILE. {why}" if why else n["verdict"]
+
+
 def compute(split: str, resamples: int = stats.RESAMPLES) -> dict:
     raw = {n: trials.load(split, n) for n in ("real", "reencoded", "synthetic", "placebo", "identity")}
     cameras = {c: v for c, v in manifest.load()["cameras"].items() if v["split"] == split}
@@ -156,6 +241,7 @@ def compute(split: str, resamples: int = stats.RESAMPLES) -> dict:
     placebo = _pairs(raw["placebo"], "placebo")
     identity = _pairs(raw["identity"], "identity")
     word, rules = stats.verdict(main, placebo["extra"], identity["agreement"])
+    shared = _shared(with_moments(zones, real), main, placebo, identity, resamples)
     loose = _scores(real, 0.3)
     apart = {}
     for group in SHARED_VIEWS:
@@ -170,6 +256,7 @@ def compute(split: str, resamples: int = stats.RESAMPLES) -> dict:
         "verdict": word,
         "rules": {k: bool(v) for k, v in rules.items()},
         "main": main,
+        "shared_moments": shared,
         "placebo": placebo,
         "identity": identity,
         "zones": [{"camera": z.camera, "zone": z.zone, "height": z.height, "tracks": len(z.real),
@@ -214,7 +301,8 @@ def main() -> None:
     parser.add_argument("split", choices=("development", "held_out"))
     n = write(parser.parse_args().split)
     m = n["main"]
-    print(n["verdict"], n["rules"])
+    print(headline(n), n["rules"])
+    print({"stricter check": n["shared_moments"]})
     print({k: m[k] for k in m if k != "leave_one_out"})
     print({k: n[k] for k in ("placebo", "identity", "zones_without_enough_donors", "donors_per_camera")})
 

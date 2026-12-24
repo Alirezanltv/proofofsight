@@ -8,7 +8,7 @@ import hashlib
 import json
 import time
 
-from . import composite, controls, manifest, objects, trials
+from . import composite, controls, manifest, objects, report, trials
 from . import config as cfg
 from .footage import BACKGROUND
 
@@ -94,6 +94,7 @@ def prepared() -> dict:
             "donor list": hashlib.sha256("\n".join(donors).encode()).hexdigest(),
             "donor cutouts": _sha(p for c in names for p in (composite.DONORS / c).iterdir()),
             "rejected donors": _sha([composite.REJECTED]),
+            "same-person list": _sha([report.SAME_PERSON]),
             "fixed-object masks": _sha([objects.FILE]),
             "background images": _sha(BACKGROUND / f"{k}.png" for k in clips),
             "label tracks": _sha(manifest.TRACKS / f"{k}.json" for k in clips),
@@ -157,6 +158,7 @@ def held_out_run() -> None:
             print(stage, "done", flush=True)
     detect.record(ledger)
     page.write("held_out")
+    print(report.headline(json.loads(report.path_of("held_out").read_text())))
 
 
 def rebuild() -> int:

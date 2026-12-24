@@ -1,0 +1,245 @@
+[
+ {
+  "place": "gym",
+  "seen": "slim man with a beard, all in black",
+  "donors": [
+   "2018-03-11.11-50-00.11-55-00.school.G299#0",
+   "2018-03-11.11-50-00.11-55-00.school.G299#202"
+  ]
+ },
+ {
+  "place": "gym",
+  "seen": "white scarf, long black coat",
+  "donors": [
+   "2018-03-11.14-15-00.14-19-59.school.G330#110",
+   "2018-03-11.16-20-00.16-25-00.school.G330#163"
+  ]
+ },
+ {
+  "place": "gym",
+  "seen": "black cap, black clothes; 330/11 uncertain",
+  "donors": [
+   "2018-03-11.16-15-00.16-20-00.school.G330#95",
+   "2018-03-11.16-15-00.16-20-00.school.G330#112",
+   "2018-03-11.16-15-00.16-20-00.school.G330#114",
+   "2018-03-11.16-20-00.16-25-00.school.G330#34"
+  ]
+ },
+ {
+  "place": "gym",
+  "seen": "grey sweater, black trousers",
+  "donors": [
+   "2018-03-11.16-15-00.16-20-00.school.G330#0",
+   "2018-03-11.16-20-00.16-25-00.school.G330#164"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "maroon vest with grey sleeves",
+  "donors": [
+   "2018-03-07.17-00-01.17-05-01.bus.G505#43",
+   "2018-03-07.17-00-01.17-05-01.bus.G505#2",
+   "2018-03-07.17-00-01.17-05-01.hospital.G436#34"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "dark coat and red backpack; uncertain",
+  "donors": [
+   "2018-03-07.17-00-01.17-05-01.bus.G505#5",
+   "2018-03-07.17-00-01.17-05-01.hospital.G436#35"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "safety vest, long dark hair, black trousers; 506/11 uncertain",
+  "donors": [
+   "2018-03-07.16-50-01.16-55-01.hospital.G436#9",
+   "2018-03-07.16-50-01.16-55-01.hospital.G436#20",
+   "2018-03-07.17-00-01.17-05-01.hospital.G436#0",
+   "2018-03-07.17-35-00.17-40-00.bus.G506#5"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "safety vest, grey sleeves; uncertain",
+  "donors": [
+   "2018-03-07.16-50-01.16-55-01.hospital.G436#7",
+   "2018-03-07.16-50-01.16-55-01.hospital.G436#0",
+   "2018-03-07.17-00-01.17-05-01.hospital.G436#38"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "red jacket, black backpack",
+  "donors": [
+   "2018-03-07.17-35-00.17-40-00.bus.G506#29",
+   "2018-03-07.17-35-00.17-40-00.bus.G506#30"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "black jacket, grey trousers, green shoes",
+  "donors": [
+   "2018-03-13.16-00-00.16-05-00.bus.G331#3",
+   "2018-03-13.16-00-00.16-05-00.bus.G331#4",
+   "2018-03-13.16-00-00.16-05-00.bus.G331#6"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "black and white tracksuit",
+  "donors": [
+   "2018-03-13.17-10-03.17-15-03.school.G336#59",
+   "2018-03-13.17-10-03.17-15-03.school.G336#69"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "black jacket with a badge, grey trousers",
+  "donors": [
+   "2018-03-13.17-10-03.17-15-03.school.G336#50",
+   "2018-03-13.17-10-03.17-15-03.school.G336#68"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "teal jacket",
+  "donors": [
+   "2018-03-13.17-10-03.17-15-02.hospital.G436#71",
+   "2018-03-13.17-10-03.17-15-03.school.G336#94"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "brown jacket, blue jeans; uncertain",
+  "donors": [
+   "2018-03-13.17-10-03.17-15-02.hospital.G436#49",
+   "2018-03-13.17-10-03.17-15-03.school.G336#95"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "dark figure seen from far; uncertain",
+  "donors": [
+   "2018-03-13.17-10-03.17-15-02.hospital.G436#106",
+   "2018-03-13.17-10-03.17-15-02.hospital.G436#165",
+   "2018-03-13.17-10-03.17-15-03.school.G336#98"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "dark jacket with a badge; uncertain",
+  "donors": [
+   "2018-03-13.16-15-00.16-20-00.bus.G505#2",
+   "2018-03-13.16-15-00.16-20-00.bus.G505#8"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "blonde, denim shirt, khaki trousers",
+  "donors": [
+   "2018-03-15.14-55-00.15-00-00.bus.G331#33",
+   "2018-03-15.15-15-00.15-20-00.bus.G331#79",
+   "2018-03-15.15-15-00.15-20-00.bus.G331#32"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "blue coat, white hair, pink shoes; 506/08 uncertain",
+  "donors": [
+   "2018-03-15.15-15-00.15-20-00.bus.G331#3",
+   "2018-03-15.15-45-00.15-50-00.bus.G331#3",
+   "2018-03-15.15-45-01.15-50-01.bus.G506#1"
+  ]
+ },
+ {
+  "place": "bus station",
+  "seen": "black T-shirt, blue backpack",
+  "donors": [
+   "2018-03-15.15-45-01.15-50-01.bus.G506#57",
+   "2018-03-15.15-45-01.15-50-01.bus.G506#58"
+  ]
+ },
+ {
+  "place": "school entrance",
+  "seen": "leaning on the wall by the door",
+  "donors": [
+   "2018-03-07.11-10-01.11-15-01.school.G421#123",
+   "2018-03-07.11-10-01.11-15-01.school.G421#109",
+   "2018-03-07.11-10-01.11-15-01.school.G421#124"
+  ]
+ },
+ {
+  "place": "school entrance",
+  "seen": "dark jacket, coat over the arm; uncertain",
+  "donors": [
+   "2018-03-07.10-55-01.11-00-01.school.G421#84",
+   "2018-03-07.10-55-01.11-00-01.school.G421#21"
+  ]
+ },
+ {
+  "place": "school entrance",
+  "seen": "long dark coat with a hood",
+  "donors": [
+   "2018-03-11.17-25-01.17-30-01.school.G638#22",
+   "2018-03-11.17-25-01.17-30-01.school.G638#23"
+  ]
+ },
+ {
+  "place": "school entrance",
+  "seen": "black hooded jacket, taking photos; uncertain",
+  "donors": [
+   "2018-03-13.15-50-00.15-55-00.school.G638#56",
+   "2018-03-13.15-50-00.15-55-00.school.G638#57"
+  ]
+ },
+ {
+  "place": "school entrance",
+  "seen": "black jacket, red shoes",
+  "donors": [
+   "2018-03-15.15-05-00.15-10-00.school.G638#17",
+   "2018-03-15.15-55-00.16-00-00.school.G638#2"
+  ]
+ },
+ {
+  "place": "school entrance",
+  "seen": "grey T-shirt, cap",
+  "donors": [
+   "2018-03-15.14-50-00.14-55-00.school.G638#29",
+   "2018-03-15.15-05-00.15-10-00.school.G638#21"
+  ]
+ },
+ {
+  "place": "G423",
+  "seen": "black and white tracksuit; 423/04 uncertain",
+  "donors": [
+   "2018-03-12.10-10-01.10-15-01.school.G423#41",
+   "2018-03-12.10-10-01.10-15-01.school.G423#60",
+   "2018-03-12.10-10-01.10-15-01.school.G423#57",
+   "2018-03-12.11-10-01.11-15-01.school.G423#48",
+   "2018-03-12.11-10-01.11-15-01.school.G423#41"
+  ]
+ },
+ {
+  "place": "G423",
+  "seen": "grey shirt, grey trousers; 423/06 uncertain",
+  "donors": [
+   "2018-03-12.10-50-01.10-55-01.school.G423#39",
+   "2018-03-12.10-10-01.10-15-01.school.G423#61",
+   "2018-03-12.10-30-01.10-35-01.school.G423#17",
+   "2018-03-12.10-10-01.10-15-01.school.G423#48"
+  ]
+ },
+ {
+  "place": "G424",
+  "seen": "red vest over black clothes",
+  "donors": [
+   "2018-03-13.15-50-02.15-55-02.school.G424#1",
+   "2018-03-13.15-50-02.15-55-02.school.G424#14",
+   "2018-03-13.17-05-03.17-10-03.school.G424#12",
+   "2018-03-13.17-05-03.17-10-03.school.G424#15",
+   "2018-03-13.17-05-03.17-10-03.school.G424#21"
+  ]
+ }
+]
