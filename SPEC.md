@@ -133,8 +133,8 @@ Compositor fixes may respond only to visible defects or failed controls, never t
 - **Identity:** real people in scored clips who pass the donor rules. Each is cut out, replaced by the empty background, and pasted back in place. Agreement is the share of people whose hit or miss matches the unedited, re-encoded clip.
 - **Whole people only.** Every cutout, development and held-out, must show one whole person, standing or walking, with nothing attached. Seated people are rejected because they would float without their seat.
 - **Turns.** Donors take turns within a zone. One who fails at 20 spots, for example by walking out of the zone, loses that turn.
-- **Placements.** 30 per zone, or as many as fit when a zone is almost never empty (G421 2,2 has 22 and 3,2 has 26).
-- **Usable zones are settled before scoring.** A zone whose placements come from fewer than 5 distinct donors is dropped and listed. After the changes below: 29 of 32 development zones (G419 2,2 and 3,2 and G420 4,2 are nearly all closed door) and **56 of 64 held-out zones**. Dropped held-out zones: G341 3,1, 3,2, 4,1 and 5,0 (3 donors), G638 1,3 (2) and 3,2 (4), G421 1,3 (2) and G331 2,3 (4). **56 is below 60, so the rule above calls for the two reserve cameras.** That is not done yet.
+- **Placements.** 30 per zone, or as many as fit when a zone is almost never empty (G421 1,2 has 28, 2,2 has 13 and 3,2 has 23).
+- **Usable zones are settled before scoring.** A zone whose placements come from fewer than 5 distinct donors is dropped and listed. After the changes below: 28 of 32 development zones (dropped: G419 2,2 and 3,2 and G420 4,2, nearly all closed door, and G423 3,3 with 4 donors) and **51 of 64 held-out zones**. Dropped held-out zones: all 4 of G341 (only 2 donors on the camera), all 5 of G638 (4 donors on the camera), G421 1,2 (4), 1,3 (2) and 2,2 (4), and G331 2,3 (1). **51 is below 60, so the rule above calls for the two reserve cameras.** That is not done yet.
 
 ### Compositor changes, each for a visible defect
 
@@ -164,52 +164,77 @@ It took three rounds. In the first I looked at every camera in overview but zoom
 
 In the third, a fresh reviewer viewed all 96 zones, zoomed in on parts of 13 cameras (not G331), and found errors in the second: chair bases too high in G299 and G330, the G336 shelter drawn as a solid block, doors marked in G341 and G421, and smaller ones in six cameras. All were fixed, and the reviewer confirmed the fixes.
 
-Counts are against the masks of the first development result. An object can have several outlines, and a field of chairs counts once.
+The table gives all mask changes up to now, including those of the next section, against the masks of the first development result. A zone counts as changed if the hidden share of at least one scored person, real or pasted, moved by more than 1 percentage point. The same object drawn for several clips counts once.
 
-| Camera | Outlines added or redrawn | Outlines removed or replaced | Zones where someone's hidden share changed | What |
+| Camera | Outlines added or redrawn | Outlines removed or replaced | Zones changed | What |
 |---|---|---|---|---|
-| G419 | 3 | 2 | 5 of 6: 2,2; 3,2; 3,3; 4,2; 4,3 | Railing bars found in all light; the doors' fixed centre post |
-| G420 | 6 | 1 | 4 of 6: 1,3; 2,2; 3,2; 4,2 | Door frames and the wall beside the door; railing bars |
-| G423 | 8 | 3 | 5 of 6: 2,1; 2,2; 2,3; 3,2; 3,3 | Bins, coats on chairs and boxes, per clip; coats that were drawn in the wrong place |
-| G424 | 31 | 0 | 3 of 6: 4,0; 5,0; 5,1 | Lamp posts, bus shelter with planters, parked cars, traffic cones, bench |
-| G340 | 18 | 0 | 2 of 2: 2,0; 3,0 | Two shelters, signs, tree trunks, a parked car |
-| G328 | 29 | 6 | 4 of 6: 2,2; 3,2; 4,2; 4,3 | Bus shelter, lamp post, sign, tree, picnic table; parked cars that were missing or drawn in part |
-| G299 | 23 | 1 | 7 of 10: 1,1; 2,1; 3,1; 4,1; 4,2; 5,1; 5,2 | Chair rows given the right base; tables, carts, hoop, rack, bins |
-| G330 | 31 | 13 | 12 of 14: 0,1; 0,2; 1,1; 1,2; 2,1; 2,2; 3,1; 3,2; 4,1; 4,2; 5,1; 5,2 | Chair rows given the right base; tables, hoop, speakers, bins; three marks that were not chairs removed |
-| G336 | 20 | 2 | 3 of 8: 2,1; 3,1; 4,1 | Shelter redrawn as roof, posts and panels instead of a block; lamp post, cones, bins, a car |
-| G341 | 11 | 2 | 4 of 4: 3,1; 3,2; 4,1; 5,0 | Benches, bins, tree and column edges; the double door opened |
-| G436 | 43 | 6 | 8 of 9: 0,0; 0,1; 1,0; 1,1; 2,0; 3,0; 4,0; 5,0 | Lamp posts redrawn for each day; saplings, fence, tree trunks, shrubs, cones; a ghost car removed |
-| G421 | 35 | 0 | 8 of 9: 0,1; 1,1; 1,2; 1,3; 2,1; 2,2; 3,1; 4,1 | Sofas, tables, counters, door frames, coats and bags |
-| G331 | 5 | 1 | 1 of 5: 1,1 | One chair redrawn, because a seated person was included |
-| G638 | 6 | 2 | 1 of 5: 5,2 | Dark faces of the steel tower, one edge that covered paving, the left face of a wall |
+| G419 | 51 | 8 | 5 of 6: 2,3; 3,2; 3,3; 4,2; 4,3 | Stair wall, post, handrails and railing bars traced by hand; door posts |
+| G420 | 72 | 9 | 6 of 6: 1,3; 2,2; 3,2; 3,3; 4,2; 4,3 | Railings as rails and bars instead of a block; door frames |
+| G423 | 61 | 13 | 5 of 6: 2,1; 2,2; 2,3; 3,2; 3,3 | Tables with legs, bins, boxes, coats and chairs, for each clip |
+| G424 | 43 | 4 | 4 of 6: 2,0; 4,0; 5,0; 5,1 | Lamp posts, bus shelter, booth, buses, parked cars, traffic cones |
+| G340 | 39 | 5 | 2 of 2: 2,0; 3,0 | Two shelters with bins and bench, signs, trunks, parked cars |
+| G328 | 50 | 5 | 4 of 6: 2,2; 3,2; 4,2; 4,3 | Lamp posts, shelters, spruce, cones, parked cars, for each clip |
+| G299 | 229 | 76 | 9 of 10: 1,1; 1,2; 2,1; 3,1; 3,2; 4,1; 4,2; 5,1; 5,2 | Chair rows with the right base; tables, carts, hoop, rack |
+| G330 | 435 | 131 | 14 of 14: 0,1; 0,2; 0,3; 1,1; 1,2; 1,3; 2,1; 2,2; 3,1; 3,2; 4,1; 4,2; 5,1; 5,2 | Platform rails, benches and chair rows; tables, hoop, speakers |
+| G336 | 47 | 16 | 4 of 8: 2,1; 3,1; 3,2; 4,1 | Shelter as roof, posts and panels; lamp posts, cones, cars |
+| G341 | 71 | 50 | 4 of 4: 3,1; 3,2; 4,1; 5,0 | Benches, columns, canopy, bins, tree edges, cars |
+| G436 | 72 | 20 | 8 of 9: 0,0; 0,1; 1,0; 1,1; 2,0; 3,0; 4,0; 5,0 | Lamp posts for each day; saplings, fence, trunks, shrubs, cones |
+| G421 | 407 | 86 | 9 of 9: 0,1; 1,1; 1,2; 1,3; 2,1; 2,2; 3,1; 3,2; 4,1 | Sofas, tables with legs, chairs, counters, door frames, plants, bags |
+| G331 | 19 | 15 | 4 of 5: 1,1; 2,1; 3,1; 4,1 | All benches, partition wall, cash machine, sign, chairs |
+| G638 | 37 | 25 | 4 of 5: 1,2; 2,1; 3,2; 5,2 | Steel tower, bins, bicycles, bushes, walls |
 
-Donor clips keep their old marks, because their cutouts were already chosen and checked. Placements do not depend on these marks, so no zone or placement changed.
+Cutouts were already chosen and checked, so donors stay the listed people at the listed frames whatever changes in the marks.
 
 ### Sizes, feet, doors and cutouts, after you found defects in the 40 composites
 
 You saw people taller than the door beside them, feet above the floor and rough cutouts. I had looked at the same sheet and missed them. This again came after the development correlation was known, so the results before it are kept in `results/development_before_scale_fix.json`.
 
-**Audit.** Every placement on all 14 cameras was compared with real labelled people whose feet were close by: at most 160 pixels (half a zone) to the side, and rows within 5% of the person's height, widened to 10% and 15% until 5 tracks were found. Where that gave fewer than 5, the fitted line below was used. Labels only, no detector. A placement passes at 0.8 to 1.25 times the real height. Before: 131 of 2,838 outside. After: 14 of 2,826, listed in `audit_sizes.json` with all 131. Nine of the 14 are on the G330 bleachers, where most neighbours sit. `python -m proofofsight.audit` repeats it.
+**Audit.** Every placement on all 14 cameras was compared with real people who were labelled standing close by: at most 160 pixels (half a zone) to the side, and rows within 5% of the person's height, widened to 10% and 15% until 5 tracks were found. All three scored frames count and the worst one is kept. Labels only, no detector. A placement passes at 0.8 to 1.25 times the real height. Where fewer than 5 people were near, it is reported as "not checkable" instead of passed.
 
-The first version of the audit looked up to 480 pixels to the side. On G419, which is tilted, those people stand at another depth, so the reach was cut to 160 pixels for every camera. That was decided by looking at real people at the same spots, before any new detection.
+| Camera | Outside before | Outside after | Not checkable before | Not checkable after |
+|---|---|---|---|---|
+| G419 | 25 of 180 | 1 of 180 | 2 | 0 |
+| G420 | 0 of 150 | 0 of 150 | 8 | 15 |
+| G423 | 5 of 180 | 0 of 180 | 0 | 0 |
+| G424 | 7 of 180 | 0 of 180 | 69 | 76 |
+| G340 | 7 of 60 | 0 of 60 | 32 | 31 |
+| G328 | 2 of 180 | 0 of 180 | 106 | 104 |
+| G299 | 8 of 300 | 0 of 300 | 21 | 17 |
+| G330 | 55 of 420 | 13 of 420 | 12 | 4 |
+| G336 | 1 of 240 | 0 of 240 | 78 | 71 |
+| G341 | 5 of 120 | 0 of 120 | 35 | 32 |
+| G436 | 7 of 270 | 0 of 270 | 168 | 177 |
+| G421 | 15 of 258 | 0 of 244 | 0 | 0 |
+| G331 | 10 of 150 | 0 of 150 | 50 | 44 |
+| G638 | 15 of 150 | 0 of 150 | 77 | 75 |
+| **All** | **162 of 2838** | **14 of 2824** | 658 | 646 |
+
+The 14 that remain are listed in `audit_sizes.json`. 13 are on G330 zones 0,1 and 0,2, where a platform, steps and the gym floor meet, and one is on the G419 stairs. People at the same image spot stand at different depths there, so the comparison itself is unreliable. A fresh reviewer confirmed this. `python -m proofofsight.audit` repeats the audit.
+
+Two earlier versions of the audit were too weak and are not used: the first looked 480 pixels to the side, which is another depth on the tilted G419, and the second counted seated people as standing. Both were replaced before any new detection.
 
 | Seen | Cause | Change, the same on every camera |
 |---|---|---|
-| Pasted people too tall, up to 1.5 times on G340 | Two parts. Size was taken from the median of the 15 nearest labelled people; where labels are few or lie to one side of the spot, that median belongs to another depth. And how tall a donor looked against the people around them where they were filmed was carried into every paste, with any error in that median | Height grows in a straight line with the foot row on flat ground, so a robust line is fitted through the 50 nearest labelled people and read at the spot. It was chosen by predicting real heights with one track left out at a time: errors beyond the range fell from 5.1% to 3.1%. Every pasted person now gets exactly that height, whatever they looked like where they were filmed |
+| Pasted people too tall or too small, up to 1.5 times on G340 | Three parts. Size was taken from the median of the 15 nearest labelled people; where labels are few or lie to one side of the spot, that median belongs to another depth. How tall a donor looked against the people around them where they were filmed was carried into every paste. And seated people's labels counted as standing height | Height grows in a straight line with the foot row on flat ground, so a robust line is fitted through the 50 nearest people labelled standing (label at least 2.2 times as tall as wide) and read at the spot. It was chosen by predicting real heights with one track left out at a time: predictions of standing height outside the 0.8 to 1.25 range fell from 2.2% to 0.6% when seated people were left out. Every pasted person gets exactly that height |
 | Feet slightly above the floor | Labels are drawn a little loose, and each donor hung by their own label | Soles are put where real soles usually are on that camera |
-| Someone standing on a closed door on G419 | Real people were labelled in the open doorway | The doors are marked "no standing", as on G420 and G421. The rule now looks at the soles in all three scored frames |
-| Legs in front of the bins at the G340 shelter | The bins were missing from the masks | Bins, bench and centre post added |
+| People standing on closed doors and walls (G419, G423, G421, G638, G341) | Real people were labelled in the open doorway, or the marks stopped short of the wall's foot | Doors and walls are marked "no standing" along the line where they meet the floor, for each clip. The rule looks at the soles in all three scored frames |
+| Legs in front of the bins at the G340 shelter, and other masks 5 to 10 pixels off | Objects missing from the masks or drawn loosely | Marks of all 14 cameras redrawn from the background images, see the table above |
+| Three people pasted over a real seated person on G331 | Someone who stays all clip becomes part of the background image, so the "is it empty" check missed them | Such people are marked "occupied" and nobody is pasted over them |
+| Someone in front of a slanted G331 bench drawn behind it | One base row for a bench that stands at an angle | A base can now follow the bench's front legs |
+| People pasted inside parked cars on G424, G340 and G328 | Real people had stood there in clips without that car | Where a parked vehicle covers the soles, a real person must have been labelled there in the same clip |
+
+Fresh reviewers looked for these faults on all 14 cameras without the detector, twice. The second time, sizes, feet, doors and staying people were clean, and the faults in the last two rows of the table were found and fixed. Known and left as they are: on G330 5 of 420 people on the platform are 15 to 20% too short; the lower panels of the G336 shelter let a faint shape through but hide pasted legs fully (12 of 30 in zone 4,1); some donors have a thin pale or blue rim.
 
 **Standard for cutouts.** It judges the outline only. Every cutout, including those rejected before, was judged again in the three scored frames, brightened alike. Reject if in any of them:
 
 1. *Missing:* a head, arm, hand, leg or foot that the original shows is cut off, or a hole or bite takes away more than about one hand of the person.
 2. *Extra:* something that is not the person, or what they wear or carry, is included and is larger than about one hand. A thin rim of ground is allowed.
 3. *Torn:* the edge breaks into spikes, strips or shreds longer than about one hand.
-4. *Not one whole person standing or walking:* two people merged, someone seated, lying or riding, or no person.
+4. *Not one whole person standing or walking:* two people merged, someone seated, lying, crouching or riding (bicycle, skateboard), or no person.
 
-Nobody is rejected for being dark, small, blurred, low in contrast or hard to see, or for clothes, pose or things carried. If the picture is too small or blurred to tell whether 1 to 3 happened, the cutout stays. Every rejection is logged with its reason in `rejected_donors.json`; the donors in use are listed in `donors.json`.
+Nobody is rejected for being dark, small, blurred, low in contrast or hard to see, or for clothes, pose or things carried. If the picture is too small or blurred to tell whether 1 to 3 happened, the cutout stays. Every rejection is logged with its reason in `rejected_donors.json`; the 186 donors in use are listed in `donors.json`, with the exact frames that were judged.
 
-- **Identity on held-out cameras:** everyone whom the labels allow, at up to 2 moments per person at least 5 seconds apart, instead of 10 people per zone. This was your request for at least 500 pastes: with 171, chance alone could push a good result below 95%. One moment per person gives 473.
+- **Identity on held-out cameras:** everyone whom the labels allow, at up to 2 moments per person at least 5 seconds apart, instead of 10 people per zone. This was your request for at least 500 pastes: with 171, chance alone could push a good result below 95%. One moment per person gave 473 when this was decided. There are now 675 pastes of 513 tracks.
 - **Freeze:** `run freeze` writes `frozen.json` with the zones and a hash of each prepared input, including label tracks and background images. The held-out run stops if anything differs from it, or if PREREGISTRATION.md does not record the same hashes.
 
 ## Also reported, never part of the verdict

@@ -115,7 +115,7 @@ Per-zone figures are in [results/{n["split"]}.json](results/{n["split"]}.json).
 
 - One detector (RT-DETRv2 R18), public daytime footage, {cameras} cameras at one site. This says nothing about live performance or other detectors.
 - Labels cover only people in labelled activities, and count tracks, not individuals. The same actors return.
-- Pasted people stand at empty spots and moments; real people also bend, sit, stand in groups and hide behind each other. Counting only people who were alone, unhidden and upright on both sides leaves a gap of {(a["pasted_simple"] - a["real_simple"]) * 100:.0f} points instead of {(a["pasted"] - a["real"]) * 100:.0f} (the {a["zones"]} zones where this can be compared). **What is left is unexplained.**
+- Pasted people stand at empty spots and moments; real people also bend, sit, stand in groups and hide behind each other. Counting only people who were alone, unhidden and upright on both sides leaves a gap of {(a["pasted_simple"] - a["real_simple"]) * 100:.0f} points instead of {(a["pasted"] - a["real"]) * 100:.0f} (the {a["zones"]} zones where this can be compared). **The cause of the gap is not known.**
 - G336, G341 and G436 film the same area, partly at the same time, so some real people count in more than one of them. G299 and G330 share a hall, but their scored clips are from different times.
 
 Footage and labels: Multiview Extended Video with Activities (MEVA), mevadata.org, licensed CC-BY-4.0. Rebuild from the clips with `uv run python -m proofofsight.run rebuild`.
