@@ -63,12 +63,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--splits", nargs="+", default=["development", "held_out"])
     parser.add_argument("--cameras", nargs="+", help="only these cameras")
+    parser.add_argument("--new", action="store_true", help="decode only clips that were not checked before")
     args = parser.parse_args()
     BACKGROUND.mkdir(parents=True, exist_ok=True)
     cameras = {k: v for k, v in manifest.load()["cameras"].items() if (k in args.cameras if args.cameras else v["split"] in args.splits)}
     clips = [c["clip"] for v in cameras.values() for c in v["clips"]]
+    old = json.loads(REPORT.read_text()) if REPORT.exists() else {}
+    facts = {c: old[c] for c in clips if args.new and c in old and (BACKGROUND / f"{c}.png").exists()}
     with ProcessPoolExecutor(5) as pool:
-        facts = {f["clip"]: f for f in pool.map(check, clips)}
+        facts |= {f["clip"]: f for f in pool.map(check, [c for c in clips if c not in facts])}
     problems = []
     for camera, info in cameras.items():
         names = [c["clip"] for c in info["clips"]]
@@ -87,7 +90,6 @@ def main() -> None:
             if max(abs(fact["shift"][0]), abs(fact["shift"][1])) > 15 or fact["shift"][2] < 0.1:
                 problems.append(f"{name}: viewpoint differs {fact['shift']}")
         print(camera, [(n[5:16], *facts[n]["shift"]) for n in names], flush=True)
-    old = json.loads(REPORT.read_text()) if REPORT.exists() else {}
     REPORT.write_text(json.dumps(old | facts, indent=1))
     print(f"{len(clips)} clips decoded fully;", problems or "no problems")
 
