@@ -1747,149 +1747,159 @@
    "outside": []
   },
   "G299": {
-   "placements": 300,
-   "not_checkable": 17,
+   "placements": 450,
+   "not_checkable": 50,
    "outside": []
   },
   "G330": {
-   "placements": 420,
-   "not_checkable": 4,
+   "placements": 480,
+   "not_checkable": 6,
    "outside": [
     {
-     "unit": "G330/0,1/01",
-     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#34",
-     "x": 62,
+     "unit": "G330/0,1/02",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#163",
+     "x": 242,
      "y": 509,
-     "pasted": 141,
-     "real": 108,
-     "nearby_people": 10,
-     "ratio": 1.31
+     "pasted": 94,
+     "real": 118,
+     "nearby_people": 5,
+     "ratio": 0.795
     },
     {
-     "unit": "G330/0,1/07",
-     "donor": "2018-03-11.16-15-00.16-20-00.school.G330#95",
-     "x": 70,
-     "y": 507,
-     "pasted": 138,
-     "real": 108,
-     "nearby_people": 8,
-     "ratio": 1.284
+     "unit": "G330/0,1/05",
+     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#202",
+     "x": 66,
+     "y": 511,
+     "pasted": 142,
+     "real": 94,
+     "nearby_people": 18,
+     "ratio": 1.519
     },
     {
-     "unit": "G330/0,1/13",
-     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#182",
-     "x": 64,
-     "y": 525,
-     "pasted": 140,
-     "real": 108,
-     "nearby_people": 10,
-     "ratio": 1.298
+     "unit": "G330/0,1/09",
+     "donor": "2018-03-11.16-15-00.16-20-00.school.G330#114",
+     "x": 66,
+     "y": 515,
+     "pasted": 145,
+     "real": 96,
+     "nearby_people": 24,
+     "ratio": 1.498
     },
     {
-     "unit": "G330/0,1/19",
-     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
-     "x": 218,
-     "y": 514,
-     "pasted": 93,
-     "real": 119,
-     "nearby_people": 7,
-     "ratio": 0.779
+     "unit": "G330/0,1/16",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#12",
+     "x": 112,
+     "y": 512,
+     "pasted": 121,
+     "real": 94,
+     "nearby_people": 18,
+     "ratio": 1.292
     },
     {
-     "unit": "G330/0,1/21",
-     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#203",
-     "x": 200,
-     "y": 513,
-     "pasted": 89,
-     "real": 119,
-     "nearby_people": 7,
-     "ratio": 0.751
+     "unit": "G330/0,1/18",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#164",
+     "x": 46,
+     "y": 519,
+     "pasted": 154,
+     "real": 106,
+     "nearby_people": 24,
+     "ratio": 1.449
     },
     {
      "unit": "G330/0,1/23",
-     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#245",
-     "x": 62,
-     "y": 517,
-     "pasted": 144,
-     "real": 113,
-     "nearby_people": 18,
-     "ratio": 1.278
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
+     "x": 48,
+     "y": 520,
+     "pasted": 148,
+     "real": 96,
+     "nearby_people": 9,
+     "ratio": 1.546
+    },
+    {
+     "unit": "G330/0,1/26",
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#202",
+     "x": 46,
+     "y": 518,
+     "pasted": 153,
+     "real": 106,
+     "nearby_people": 23,
+     "ratio": 1.447
+    },
+    {
+     "unit": "G330/0,1/27",
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#200",
+     "x": 60,
+     "y": 518,
+     "pasted": 147,
+     "real": 104,
+     "nearby_people": 26,
+     "ratio": 1.422
+    },
+    {
+     "unit": "G330/0,1/28",
+     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#202",
+     "x": 212,
+     "y": 514,
+     "pasted": 90,
+     "real": 119,
+     "nearby_people": 5,
+     "ratio": 0.753
+    },
+    {
+     "unit": "G330/0,1/29",
+     "donor": "2018-03-11.16-15-00.16-20-00.school.G330#112",
+     "x": 70,
+     "y": 511,
+     "pasted": 140,
+     "real": 91,
+     "nearby_people": 17,
+     "ratio": 1.536
     },
     {
      "unit": "G330/0,2/02",
-     "donor": "2018-03-11.16-15-00.16-20-00.school.G330#0",
-     "x": 198,
-     "y": 568,
-     "pasted": 174,
-     "real": 138,
-     "nearby_people": 6,
-     "ratio": 1.258
-    },
-    {
-     "unit": "G330/0,2/05",
-     "donor": "2018-03-12.10-45-00.10-50-00.school.G330#202",
-     "x": 174,
-     "y": 567,
-     "pasted": 172,
-     "real": 124,
-     "nearby_people": 21,
-     "ratio": 1.387
+     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#12",
+     "x": 203,
+     "y": 671,
+     "pasted": 231,
+     "real": 176,
+     "nearby_people": 14,
+     "ratio": 1.319
     },
     {
      "unit": "G330/0,2/06",
-     "donor": "2018-03-11.14-15-00.14-19-59.school.G330#110",
-     "x": 190,
-     "y": 557,
-     "pasted": 159,
-     "real": 116,
-     "nearby_people": 21,
-     "ratio": 1.368
-    },
-    {
-     "unit": "G330/0,2/10",
-     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#163",
-     "x": 184,
-     "y": 558,
-     "pasted": 161,
-     "real": 121,
-     "nearby_people": 19,
-     "ratio": 1.334
-    },
-    {
-     "unit": "G330/0,2/15",
-     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#35",
-     "x": 165,
-     "y": 561,
-     "pasted": 180,
-     "real": 144,
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#197",
+     "x": 194,
+     "y": 552,
+     "pasted": 150,
+     "real": 118,
      "nearby_people": 20,
-     "ratio": 1.254
+     "ratio": 1.266
     },
     {
      "unit": "G330/0,2/17",
-     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#34",
-     "x": 202,
-     "y": 671,
-     "pasted": 229,
-     "real": 174,
-     "nearby_people": 10,
-     "ratio": 1.313
-    },
-    {
-     "unit": "G330/0,2/24",
-     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#163",
-     "x": 184,
-     "y": 558,
+     "donor": "2018-03-11.16-20-00.16-25-00.school.G330#35",
+     "x": 181,
+     "y": 552,
      "pasted": 161,
      "real": 121,
-     "nearby_people": 19,
-     "ratio": 1.334
+     "nearby_people": 23,
+     "ratio": 1.33
+    },
+    {
+     "unit": "G330/0,2/25",
+     "donor": "2018-03-11.16-15-00.16-20-00.school.G330#0",
+     "x": 167,
+     "y": 559,
+     "pasted": 178,
+     "real": 137,
+     "nearby_people": 16,
+     "ratio": 1.3
     }
    ]
   },
   "G336": {
-   "placements": 240,
-   "not_checkable": 71,
+   "placements": 450,
+   "not_checkable": 115,
    "outside": []
   },
   "G341": {
@@ -1898,33 +1908,33 @@
    "outside": []
   },
   "G436": {
-   "placements": 270,
-   "not_checkable": 167,
+   "placements": 330,
+   "not_checkable": 141,
    "outside": []
   },
   "G421": {
-   "placements": 244,
-   "not_checkable": 0,
+   "placements": 330,
+   "not_checkable": 1,
    "outside": []
   },
   "G331": {
-   "placements": 150,
-   "not_checkable": 44,
+   "placements": 180,
+   "not_checkable": 46,
    "outside": []
   },
   "G638": {
-   "placements": 150,
-   "not_checkable": 75,
+   "placements": 240,
+   "not_checkable": 60,
    "outside": []
   },
   "G505": {
-   "placements": 120,
-   "not_checkable": 62,
+   "placements": 180,
+   "not_checkable": 129,
    "outside": []
   },
   "G506": {
    "placements": 150,
-   "not_checkable": 57,
+   "not_checkable": 48,
    "outside": []
   }
  }

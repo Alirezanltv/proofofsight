@@ -1,0 +1,286 @@
+{
+ "what": "The five planning cases on the old 60 zones and on the final 90, same method, simulated after preparation. 'decision' uses development's values when the layout was chosen, 'now' the values after the headless G340 cutout was rejected. Information only: the layout was already final.",
+ "runs_per_case": 2000,
+ "cases": [
+  {
+   "values": "now",
+   "reading": "pooled",
+   "within": 0.39811999318639385,
+   "old_60": {
+    "PASS": 0.059,
+    "NO STATIC ADVANTAGE": 0.2115,
+    "FAIL": 0.1415,
+    "INCONCLUSIVE": 0.588
+   },
+   "old_60_pooled_within_height": [
+    0.537,
+    0.401,
+    0.481
+   ],
+   "final_90": {
+    "PASS": 0.0745,
+    "NO STATIC ADVANTAGE": 0.1815,
+    "FAIL": 0.1885,
+    "INCONCLUSIVE": 0.5555
+   },
+   "final_90_pooled_within_height": [
+    0.539,
+    0.404,
+    0.48
+   ],
+   "inconclusive_drop_points": 3.25
+  },
+  {
+   "values": "now",
+   "reading": "spread",
+   "within": 0.39811999318639385,
+   "old_60": {
+    "PASS": 0.42,
+    "NO STATIC ADVANTAGE": 0.174,
+    "FAIL": 0.003,
+    "INCONCLUSIVE": 0.403
+   },
+   "old_60_pooled_within_height": [
+    0.765,
+    0.395,
+    0.476
+   ],
+   "final_90": {
+    "PASS": 0.646,
+    "NO STATIC ADVANTAGE": 0.223,
+    "FAIL": 0.002,
+    "INCONCLUSIVE": 0.129
+   },
+   "final_90_pooled_within_height": [
+    0.769,
+    0.392,
+    0.48
+   ],
+   "inconclusive_drop_points": 27.4
+  },
+  {
+   "values": "now",
+   "reading": "pooled",
+   "within": 0.45,
+   "old_60": {
+    "PASS": 0.089,
+    "NO STATIC ADVANTAGE": 0.2915,
+    "FAIL": 0.0825,
+    "INCONCLUSIVE": 0.537
+   },
+   "old_60_pooled_within_height": [
+    0.57,
+    0.437,
+    0.482
+   ],
+   "final_90": {
+    "PASS": 0.1215,
+    "NO STATIC ADVANTAGE": 0.2855,
+    "FAIL": 0.115,
+    "INCONCLUSIVE": 0.478
+   },
+   "final_90_pooled_within_height": [
+    0.574,
+    0.443,
+    0.486
+   ],
+   "inconclusive_drop_points": 5.9
+  },
+  {
+   "values": "now",
+   "reading": "spread",
+   "within": 0.45,
+   "old_60": {
+    "PASS": 0.5185,
+    "NO STATIC ADVANTAGE": 0.229,
+    "FAIL": 0.001,
+    "INCONCLUSIVE": 0.2515
+   },
+   "old_60_pooled_within_height": [
+    0.764,
+    0.44,
+    0.473
+   ],
+   "final_90": {
+    "PASS": 0.722,
+    "NO STATIC ADVANTAGE": 0.219,
+    "FAIL": 0.0005,
+    "INCONCLUSIVE": 0.0585
+   },
+   "final_90_pooled_within_height": [
+    0.77,
+    0.445,
+    0.475
+   ],
+   "inconclusive_drop_points": 19.3
+  },
+  {
+   "values": "now",
+   "reading": "within",
+   "within": null,
+   "old_60": {
+    "PASS": 0.6895,
+    "NO STATIC ADVANTAGE": 0.2955,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.015
+   },
+   "old_60_pooled_within_height": [
+    0.767,
+    0.71,
+    0.482
+   ],
+   "final_90": {
+    "PASS": 0.8475,
+    "NO STATIC ADVANTAGE": 0.1445,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.008
+   },
+   "final_90_pooled_within_height": [
+    0.772,
+    0.718,
+    0.486
+   ],
+   "inconclusive_drop_points": 0.7
+  },
+  {
+   "values": "decision",
+   "reading": "pooled",
+   "within": 0.3981,
+   "old_60": {
+    "PASS": 0.0725,
+    "NO STATIC ADVANTAGE": 0.3,
+    "FAIL": 0.0835,
+    "INCONCLUSIVE": 0.544
+   },
+   "old_60_pooled_within_height": [
+    0.575,
+    0.397,
+    0.507
+   ],
+   "final_90": {
+    "PASS": 0.1145,
+    "NO STATIC ADVANTAGE": 0.3085,
+    "FAIL": 0.106,
+    "INCONCLUSIVE": 0.471
+   },
+   "final_90_pooled_within_height": [
+    0.581,
+    0.399,
+    0.509
+   ],
+   "inconclusive_drop_points": 7.3
+  },
+  {
+   "values": "decision",
+   "reading": "spread",
+   "within": 0.3981,
+   "old_60": {
+    "PASS": 0.4515,
+    "NO STATIC ADVANTAGE": 0.17,
+    "FAIL": 0.0005,
+    "INCONCLUSIVE": 0.378
+   },
+   "old_60_pooled_within_height": [
+    0.8,
+    0.399,
+    0.506
+   ],
+   "final_90": {
+    "PASS": 0.7175,
+    "NO STATIC ADVANTAGE": 0.188,
+    "FAIL": 0.0005,
+    "INCONCLUSIVE": 0.094
+   },
+   "final_90_pooled_within_height": [
+    0.805,
+    0.403,
+    0.514
+   ],
+   "inconclusive_drop_points": 28.4
+  },
+  {
+   "values": "decision",
+   "reading": "pooled",
+   "within": 0.45,
+   "old_60": {
+    "PASS": 0.143,
+    "NO STATIC ADVANTAGE": 0.388,
+    "FAIL": 0.039,
+    "INCONCLUSIVE": 0.43
+   },
+   "old_60_pooled_within_height": [
+    0.615,
+    0.446,
+    0.513
+   ],
+   "final_90": {
+    "PASS": 0.192,
+    "NO STATIC ADVANTAGE": 0.414,
+    "FAIL": 0.039,
+    "INCONCLUSIVE": 0.355
+   },
+   "final_90_pooled_within_height": [
+    0.62,
+    0.452,
+    0.516
+   ],
+   "inconclusive_drop_points": 7.5
+  },
+  {
+   "values": "decision",
+   "reading": "spread",
+   "within": 0.45,
+   "old_60": {
+    "PASS": 0.5515,
+    "NO STATIC ADVANTAGE": 0.203,
+    "FAIL": 0.001,
+    "INCONCLUSIVE": 0.2445
+   },
+   "old_60_pooled_within_height": [
+    0.795,
+    0.443,
+    0.501
+   ],
+   "final_90": {
+    "PASS": 0.773,
+    "NO STATIC ADVANTAGE": 0.191,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.036
+   },
+   "final_90_pooled_within_height": [
+    0.802,
+    0.451,
+    0.508
+   ],
+   "inconclusive_drop_points": 20.85
+  },
+  {
+   "values": "decision",
+   "reading": "within",
+   "within": null,
+   "old_60": {
+    "PASS": 0.7805,
+    "NO STATIC ADVANTAGE": 0.213,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.0065
+   },
+   "old_60_pooled_within_height": [
+    0.799,
+    0.742,
+    0.502
+   ],
+   "final_90": {
+    "PASS": 0.896,
+    "NO STATIC ADVANTAGE": 0.102,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.002
+   },
+   "final_90_pooled_within_height": [
+    0.801,
+    0.743,
+    0.504
+   ],
+   "inconclusive_drop_points": 0.45
+  }
+ ]
+}

@@ -1,44 +1,45 @@
 {
- "zones": 60,
+ "zones": 90,
  "zones_per_camera": {
-  "G299": 10,
-  "G330": 14,
-  "G331": 4,
-  "G336": 8,
-  "G421": 6,
-  "G436": 9,
-  "G505": 4,
-  "G506": 5
+  "G299": 15,
+  "G330": 16,
+  "G331": 5,
+  "G336": 15,
+  "G421": 10,
+  "G436": 10,
+  "G505": 6,
+  "G506": 5,
+  "G638": 8
  },
- "zones_that_count_for_rule_2": 52,
- "cameras_that_count_for_rule_2": 6,
+ "zones_that_count_for_rule_2": 90,
+ "cameras_that_count_for_rule_2": 9,
  "runs": 1000,
  "measured": {
   "real": {
-   "recall": 0.458,
-   "logit": -0.4194,
-   "noise": 0.5364,
-   "between_sd": 1.1618,
-   "within_sd": 1.7527
+   "recall": 0.4896,
+   "logit": -0.2443,
+   "noise": 0.5333,
+   "between_sd": 1.0579,
+   "within_sd": 1.802
   },
   "synthetic": {
-   "recall": 0.6429,
-   "logit": 0.9969,
-   "noise": 0.8391,
-   "between_sd": 1.7493,
-   "within_sd": 1.8372
+   "recall": 0.6893,
+   "logit": 1.3052,
+   "noise": 0.8252,
+   "between_sd": 1.4326,
+   "within_sd": 1.8843
   },
   "pooled": [
-   0.806,
-   0.5127,
-   0.4625
+   0.7747,
+   0.4828,
+   0.4248
   ],
   "within": [
    0.3981,
    0.5175,
    0.3064
   ],
-  "donor_sd": 0.9497
+  "donor_sd": 0.9845
  },
  "scenarios": [
   {
@@ -46,20 +47,20 @@
    "within_set_to": 0.398,
    "height_shift": 0,
    "shown_on_average": {
-    "pooled": 0.579,
-    "within": 0.405,
-    "height": 0.5
+    "pooled": 0.533,
+    "within": 0.396,
+    "height": 0.484
    },
    "chance": {
-    "PASS": 0.087,
-    "NO STATIC ADVANTAGE": 0.277,
-    "FAIL": 0.077,
-    "INCONCLUSIVE": 0.559
+    "PASS": 0.065,
+    "NO STATIC ADVANTAGE": 0.197,
+    "FAIL": 0.217,
+    "INCONCLUSIVE": 0.521
    },
    "rules_1_to_3_met": [
-    0.447,
-    0.707,
-    0.139
+    0.267,
+    0.934,
+    0.113
    ]
   },
   {
@@ -67,20 +68,20 @@
    "within_set_to": 0.398,
    "height_shift": -0.15,
    "shown_on_average": {
-    "pooled": 0.583,
-    "within": 0.408,
-    "height": 0.353
+    "pooled": 0.531,
+    "within": 0.386,
+    "height": 0.328
    },
    "chance": {
-    "PASS": 0.243,
-    "NO STATIC ADVANTAGE": 0.139,
-    "FAIL": 0.075,
-    "INCONCLUSIVE": 0.543
+    "PASS": 0.171,
+    "NO STATIC ADVANTAGE": 0.073,
+    "FAIL": 0.214,
+    "INCONCLUSIVE": 0.542
    },
    "rules_1_to_3_met": [
-    0.461,
-    0.717,
-    0.416
+    0.249,
+    0.913,
+    0.394
    ]
   },
   {
@@ -88,20 +89,20 @@
    "within_set_to": 0.398,
    "height_shift": 0.15,
    "shown_on_average": {
-    "pooled": 0.575,
-    "within": 0.402,
-    "height": 0.658
+    "pooled": 0.542,
+    "within": 0.406,
+    "height": 0.637
    },
    "chance": {
-    "PASS": 0.013,
-    "NO STATIC ADVANTAGE": 0.362,
-    "FAIL": 0.092,
-    "INCONCLUSIVE": 0.533
+    "PASS": 0.008,
+    "NO STATIC ADVANTAGE": 0.272,
+    "FAIL": 0.188,
+    "INCONCLUSIVE": 0.532
    },
    "rules_1_to_3_met": [
-    0.438,
-    0.7,
-    0.013
+    0.285,
+    0.948,
+    0.008
    ]
   },
   {
@@ -109,20 +110,20 @@
    "within_set_to": 0.45,
    "height_shift": 0,
    "shown_on_average": {
-    "pooled": 0.608,
-    "within": 0.444,
-    "height": 0.499
+    "pooled": 0.573,
+    "within": 0.442,
+    "height": 0.484
    },
    "chance": {
-    "PASS": 0.149,
-    "NO STATIC ADVANTAGE": 0.35,
-    "FAIL": 0.052,
-    "INCONCLUSIVE": 0.449
+    "PASS": 0.13,
+    "NO STATIC ADVANTAGE": 0.286,
+    "FAIL": 0.124,
+    "INCONCLUSIVE": 0.46
    },
    "rules_1_to_3_met": [
-    0.571,
-    0.808,
-    0.191
+    0.418,
+    0.973,
+    0.171
    ]
   },
   {
@@ -130,209 +131,209 @@
    "within_set_to": 0.45,
    "height_shift": -0.15,
    "shown_on_average": {
-    "pooled": 0.612,
-    "within": 0.445,
-    "height": 0.355
+    "pooled": 0.588,
+    "within": 0.459,
+    "height": 0.332
    },
    "chance": {
-    "PASS": 0.33,
-    "NO STATIC ADVANTAGE": 0.19,
-    "FAIL": 0.048,
-    "INCONCLUSIVE": 0.432
+    "PASS": 0.361,
+    "NO STATIC ADVANTAGE": 0.09,
+    "FAIL": 0.078,
+    "INCONCLUSIVE": 0.471
    },
    "rules_1_to_3_met": [
-    0.578,
-    0.821,
-    0.478
-   ]
-  },
-  {
-   "reading": "spread as measured, pooled follows",
-   "within_set_to": 0.45,
-   "height_shift": 0.15,
-   "shown_on_average": {
-    "pooled": 0.613,
-    "within": 0.456,
-    "height": 0.66
-   },
-   "chance": {
-    "PASS": 0.013,
-    "NO STATIC ADVANTAGE": 0.519,
-    "FAIL": 0.039,
-    "INCONCLUSIVE": 0.429
-   },
-   "rules_1_to_3_met": [
-    0.59,
-    0.827,
-    0.015
-   ]
-  },
-  {
-   "reading": "pooled and spread as measured, within-camera follows",
-   "within_set_to": null,
-   "height_shift": 0,
-   "shown_on_average": {
-    "pooled": 0.807,
-    "within": 0.748,
-    "height": 0.511
-   },
-   "chance": {
-    "PASS": 0.785,
-    "NO STATIC ADVANTAGE": 0.204,
-    "FAIL": 0.0,
-    "INCONCLUSIVE": 0.011
-   },
-   "rules_1_to_3_met": [
-    0.989,
-    1.0,
-    0.788
-   ]
-  },
-  {
-   "reading": "pooled and spread as measured, within-camera follows",
-   "within_set_to": null,
-   "height_shift": -0.15,
-   "shown_on_average": {
-    "pooled": 0.799,
-    "within": 0.744,
-    "height": 0.358
-   },
-   "chance": {
-    "PASS": 0.944,
-    "NO STATIC ADVANTAGE": 0.046,
-    "FAIL": 0.0,
-    "INCONCLUSIVE": 0.01
-   },
-   "rules_1_to_3_met": [
-    0.99,
-    1.0,
-    0.952
-   ]
-  },
-  {
-   "reading": "pooled and spread as measured, within-camera follows",
-   "within_set_to": null,
-   "height_shift": 0.15,
-   "shown_on_average": {
-    "pooled": 0.8,
-    "within": 0.742,
-    "height": 0.654
-   },
-   "chance": {
-    "PASS": 0.354,
-    "NO STATIC ADVANTAGE": 0.635,
-    "FAIL": 0.0,
-    "INCONCLUSIVE": 0.011
-   },
-   "rules_1_to_3_met": [
-    0.989,
-    1.0,
-    0.356
-   ]
-  },
-  {
-   "reading": "pooled as measured, cameras differ more than measured",
-   "within_set_to": 0.398,
-   "height_shift": 0,
-   "shown_on_average": {
-    "pooled": 0.806,
-    "within": 0.393,
-    "height": 0.499
-   },
-   "chance": {
-    "PASS": 0.449,
-    "NO STATIC ADVANTAGE": 0.149,
-    "FAIL": 0.0,
-    "INCONCLUSIVE": 0.402
-   },
-   "rules_1_to_3_met": [
+    0.452,
     0.983,
-    0.606,
-    0.722
+    0.587
    ]
   },
   {
-   "reading": "pooled as measured, cameras differ more than measured",
-   "within_set_to": 0.398,
-   "height_shift": -0.15,
-   "shown_on_average": {
-    "pooled": 0.801,
-    "within": 0.393,
-    "height": 0.353
-   },
-   "chance": {
-    "PASS": 0.533,
-    "NO STATIC ADVANTAGE": 0.06,
-    "FAIL": 0.001,
-    "INCONCLUSIVE": 0.406
-   },
-   "rules_1_to_3_met": [
-    0.979,
-    0.602,
-    0.862
-   ]
-  },
-  {
-   "reading": "pooled as measured, cameras differ more than measured",
-   "within_set_to": 0.398,
+   "reading": "spread as measured, pooled follows",
+   "within_set_to": 0.45,
    "height_shift": 0.15,
    "shown_on_average": {
-    "pooled": 0.805,
-    "within": 0.398,
-    "height": 0.66
+    "pooled": 0.568,
+    "within": 0.442,
+    "height": 0.629
    },
    "chance": {
-    "PASS": 0.259,
-    "NO STATIC ADVANTAGE": 0.358,
-    "FAIL": 0.0,
-    "INCONCLUSIVE": 0.383
+    "PASS": 0.01,
+    "NO STATIC ADVANTAGE": 0.372,
+    "FAIL": 0.12,
+    "INCONCLUSIVE": 0.498
    },
    "rules_1_to_3_met": [
-    0.977,
-    0.626,
-    0.398
+    0.384,
+    0.973,
+    0.014
    ]
   },
   {
-   "reading": "pooled as measured, cameras differ more than measured",
-   "within_set_to": 0.45,
+   "reading": "pooled and spread as measured, within-camera follows",
+   "within_set_to": null,
    "height_shift": 0,
    "shown_on_average": {
-    "pooled": 0.807,
-    "within": 0.441,
-    "height": 0.5
+    "pooled": 0.77,
+    "within": 0.716,
+    "height": 0.488
    },
    "chance": {
-    "PASS": 0.569,
-    "NO STATIC ADVANTAGE": 0.201,
+    "PASS": 0.84,
+    "NO STATIC ADVANTAGE": 0.148,
     "FAIL": 0.0,
-    "INCONCLUSIVE": 0.23
+    "INCONCLUSIVE": 0.012
    },
    "rules_1_to_3_met": [
-    0.986,
-    0.775,
-    0.73
+    0.988,
+    1.0,
+    0.842
+   ]
+  },
+  {
+   "reading": "pooled and spread as measured, within-camera follows",
+   "within_set_to": null,
+   "height_shift": -0.15,
+   "shown_on_average": {
+    "pooled": 0.771,
+    "within": 0.716,
+    "height": 0.338
+   },
+   "chance": {
+    "PASS": 0.977,
+    "NO STATIC ADVANTAGE": 0.016,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.007
+   },
+   "rules_1_to_3_met": [
+    0.993,
+    1.0,
+    0.982
+   ]
+  },
+  {
+   "reading": "pooled and spread as measured, within-camera follows",
+   "within_set_to": null,
+   "height_shift": 0.15,
+   "shown_on_average": {
+    "pooled": 0.776,
+    "within": 0.719,
+    "height": 0.637
+   },
+   "chance": {
+    "PASS": 0.382,
+    "NO STATIC ADVANTAGE": 0.612,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.006
+   },
+   "rules_1_to_3_met": [
+    0.994,
+    1.0,
+    0.382
    ]
   },
   {
    "reading": "pooled as measured, cameras differ more than measured",
-   "within_set_to": 0.45,
-   "height_shift": -0.15,
+   "within_set_to": 0.398,
+   "height_shift": 0,
    "shown_on_average": {
-    "pooled": 0.798,
-    "within": 0.437,
-    "height": 0.351
+    "pooled": 0.768,
+    "within": 0.393,
+    "height": 0.48
    },
    "chance": {
-    "PASS": 0.634,
-    "NO STATIC ADVANTAGE": 0.094,
-    "FAIL": 0.0,
-    "INCONCLUSIVE": 0.272
+    "PASS": 0.637,
+    "NO STATIC ADVANTAGE": 0.23,
+    "FAIL": 0.003,
+    "INCONCLUSIVE": 0.13
    },
    "rules_1_to_3_met": [
     0.966,
-    0.743,
-    0.85
+    0.893,
+    0.72
+   ]
+  },
+  {
+   "reading": "pooled as measured, cameras differ more than measured",
+   "within_set_to": 0.398,
+   "height_shift": -0.15,
+   "shown_on_average": {
+    "pooled": 0.771,
+    "within": 0.401,
+    "height": 0.319
+   },
+   "chance": {
+    "PASS": 0.815,
+    "NO STATIC ADVANTAGE": 0.072,
+    "FAIL": 0.004,
+    "INCONCLUSIVE": 0.109
+   },
+   "rules_1_to_3_met": [
+    0.964,
+    0.914,
+    0.906
+   ]
+  },
+  {
+   "reading": "pooled as measured, cameras differ more than measured",
+   "within_set_to": 0.398,
+   "height_shift": 0.15,
+   "shown_on_average": {
+    "pooled": 0.771,
+    "within": 0.401,
+    "height": 0.628
+   },
+   "chance": {
+    "PASS": 0.398,
+    "NO STATIC ADVANTAGE": 0.496,
+    "FAIL": 0.002,
+    "INCONCLUSIVE": 0.104
+   },
+   "rules_1_to_3_met": [
+    0.963,
+    0.926,
+    0.433
+   ]
+  },
+  {
+   "reading": "pooled as measured, cameras differ more than measured",
+   "within_set_to": 0.45,
+   "height_shift": 0,
+   "shown_on_average": {
+    "pooled": 0.771,
+    "within": 0.447,
+    "height": 0.473
+   },
+   "chance": {
+    "PASS": 0.73,
+    "NO STATIC ADVANTAGE": 0.211,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.059
+   },
+   "rules_1_to_3_met": [
+    0.969,
+    0.972,
+    0.759
+   ]
+  },
+  {
+   "reading": "pooled as measured, cameras differ more than measured",
+   "within_set_to": 0.45,
+   "height_shift": -0.15,
+   "shown_on_average": {
+    "pooled": 0.767,
+    "within": 0.44,
+    "height": 0.33
+   },
+   "chance": {
+    "PASS": 0.849,
+    "NO STATIC ADVANTAGE": 0.08,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.071
+   },
+   "rules_1_to_3_met": [
+    0.966,
+    0.962,
+    0.897
    ]
   },
   {
@@ -340,20 +341,20 @@
    "within_set_to": 0.45,
    "height_shift": 0.15,
    "shown_on_average": {
-    "pooled": 0.802,
-    "within": 0.461,
-    "height": 0.655
+    "pooled": 0.771,
+    "within": 0.453,
+    "height": 0.627
    },
    "chance": {
-    "PASS": 0.372,
-    "NO STATIC ADVANTAGE": 0.43,
-    "FAIL": 0.001,
-    "INCONCLUSIVE": 0.197
+    "PASS": 0.414,
+    "NO STATIC ADVANTAGE": 0.523,
+    "FAIL": 0.002,
+    "INCONCLUSIVE": 0.061
    },
    "rules_1_to_3_met": [
-    0.975,
-    0.819,
-    0.432
+    0.968,
+    0.964,
+    0.434
    ]
   }
  ]
