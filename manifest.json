@@ -10,63 +10,93 @@
    "split": "held_out",
    "zones": {
     "1,1": {
-     "tracks": 25,
-     "median_height": 108.0,
-     "donors_tall_enough": 392,
+     "tracks": 124,
+     "median_height": 100.25,
+     "donors_tall_enough": 721,
      "usable": true
     },
     "1,2": {
-     "tracks": 23,
-     "median_height": 268.0,
-     "donors_tall_enough": 16,
+     "tracks": 29,
+     "median_height": 261.0,
+     "donors_tall_enough": 52,
+     "usable": true
+    },
+    "1,3": {
+     "tracks": 20,
+     "median_height": 355.5,
+     "donors_tall_enough": 9,
+     "usable": true
+    },
+    "2,0": {
+     "tracks": 40,
+     "median_height": 88.0,
+     "donors_tall_enough": 841,
      "usable": true
     },
     "2,1": {
-     "tracks": 70,
-     "median_height": 121.5,
-     "donors_tall_enough": 324,
+     "tracks": 201,
+     "median_height": 105.0,
+     "donors_tall_enough": 673,
      "usable": true
     },
     "2,2": {
-     "tracks": 21,
-     "median_height": 272.0,
-     "donors_tall_enough": 14,
+     "tracks": 29,
+     "median_height": 269.5,
+     "donors_tall_enough": 47,
+     "usable": true
+    },
+    "2,3": {
+     "tracks": 22,
+     "median_height": 344.0,
+     "donors_tall_enough": 15,
+     "usable": true
+    },
+    "3,0": {
+     "tracks": 68,
+     "median_height": 81.0,
+     "donors_tall_enough": 916,
      "usable": true
     },
     "3,1": {
-     "tracks": 121,
-     "median_height": 122.0,
-     "donors_tall_enough": 322,
+     "tracks": 178,
+     "median_height": 119.0,
+     "donors_tall_enough": 538,
      "usable": true
     },
     "3,2": {
-     "tracks": 29,
+     "tracks": 33,
      "median_height": 227.0,
-     "donors_tall_enough": 43,
+     "donors_tall_enough": 81,
+     "usable": true
+    },
+    "4,0": {
+     "tracks": 22,
+     "median_height": 66.5,
+     "donors_tall_enough": 977,
      "usable": true
     },
     "4,1": {
-     "tracks": 220,
-     "median_height": 109.25,
-     "donors_tall_enough": 384,
+     "tracks": 342,
+     "median_height": 98.5,
+     "donors_tall_enough": 738,
      "usable": true
     },
     "4,2": {
-     "tracks": 32,
-     "median_height": 190.25,
-     "donors_tall_enough": 86,
+     "tracks": 42,
+     "median_height": 205.25,
+     "donors_tall_enough": 100,
      "usable": true
     },
     "5,1": {
-     "tracks": 131,
-     "median_height": 116.0,
-     "donors_tall_enough": 353,
+     "tracks": 162,
+     "median_height": 118.75,
+     "donors_tall_enough": 538,
      "usable": true
     },
     "5,2": {
-     "tracks": 38,
-     "median_height": 211.5,
-     "donors_tall_enough": 50,
+     "tracks": 45,
+     "median_height": 213.5,
+     "donors_tall_enough": 86,
      "usable": true
     }
    },
@@ -136,6 +166,38 @@
      "key": "drops-123-r13/2018-03-11/13/2018-03-11.13-50-00.13-55-00.school.G299.r13.avi",
      "size": 143868760,
      "etag": "44830f6dca6acf1c455ad10ec99f571c-18"
+    },
+    {
+     "clip": "2018-03-12.10-20-00.10-25-00.school.G299",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-12/10/2018-03-12.10-20-00.10-25-00.school.G299.r13.avi",
+     "size": 186567108,
+     "etag": "019fe5723f0e9c2f81bc689b9741f2eb-23"
+    },
+    {
+     "clip": "2018-03-12.10-05-00.10-10-00.school.G299",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-12/10/2018-03-12.10-05-00.10-10-00.school.G299.r13.avi",
+     "size": 196620322,
+     "etag": "0ce9be75c1196c675f740487c4e72ea1-24"
+    },
+    {
+     "clip": "2018-03-12.10-10-00.10-15-00.school.G299",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-12/10/2018-03-12.10-10-00.10-15-00.school.G299.r13.avi",
+     "size": 203660158,
+     "etag": "e88fc0b52ba149f7fd9e03fe56f69e71-25"
+    },
+    {
+     "clip": "2018-03-12.10-25-00.10-30-00.school.G299",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-12/10/2018-03-12.10-25-00.10-30-00.school.G299.r13.avi",
+     "size": 190578396,
+     "etag": "aace92a810ccf5086c490c1310515063-23"
     }
    ]
   },
@@ -143,87 +205,99 @@
    "split": "held_out",
    "zones": {
     "0,1": {
-     "tracks": 52,
-     "median_height": 105.5,
-     "donors_tall_enough": 524,
+     "tracks": 77,
+     "median_height": 101.0,
+     "donors_tall_enough": 1090,
      "usable": true
     },
     "0,2": {
-     "tracks": 51,
+     "tracks": 55,
      "median_height": 144.0,
-     "donors_tall_enough": 231,
+     "donors_tall_enough": 537,
      "usable": true
     },
     "0,3": {
      "tracks": 35,
      "median_height": 324.0,
-     "donors_tall_enough": 11,
+     "donors_tall_enough": 19,
      "usable": true
     },
     "1,1": {
-     "tracks": 66,
-     "median_height": 111.0,
-     "donors_tall_enough": 483,
+     "tracks": 144,
+     "median_height": 102.75,
+     "donors_tall_enough": 1071,
      "usable": true
     },
     "1,2": {
-     "tracks": 113,
-     "median_height": 152.0,
-     "donors_tall_enough": 183,
+     "tracks": 195,
+     "median_height": 157.0,
+     "donors_tall_enough": 390,
      "usable": true
     },
     "1,3": {
-     "tracks": 43,
-     "median_height": 249.0,
-     "donors_tall_enough": 22,
+     "tracks": 46,
+     "median_height": 252.25,
+     "donors_tall_enough": 43,
      "usable": true
     },
     "2,1": {
-     "tracks": 159,
-     "median_height": 103.0,
-     "donors_tall_enough": 539,
+     "tracks": 323,
+     "median_height": 98.5,
+     "donors_tall_enough": 1111,
      "usable": true
     },
     "2,2": {
-     "tracks": 47,
-     "median_height": 153.0,
-     "donors_tall_enough": 179,
+     "tracks": 185,
+     "median_height": 157.5,
+     "donors_tall_enough": 385,
      "usable": true
     },
     "3,1": {
-     "tracks": 231,
-     "median_height": 103.0,
-     "donors_tall_enough": 539,
+     "tracks": 324,
+     "median_height": 105.0,
+     "donors_tall_enough": 1054,
      "usable": true
     },
     "3,2": {
-     "tracks": 57,
-     "median_height": 176.0,
-     "donors_tall_enough": 110,
+     "tracks": 92,
+     "median_height": 181.0,
+     "donors_tall_enough": 212,
+     "usable": true
+    },
+    "3,3": {
+     "tracks": 20,
+     "median_height": 329.5,
+     "donors_tall_enough": 17,
      "usable": true
     },
     "4,1": {
-     "tracks": 143,
-     "median_height": 115.0,
-     "donors_tall_enough": 450,
+     "tracks": 223,
+     "median_height": 121.0,
+     "donors_tall_enough": 849,
      "usable": true
     },
     "4,2": {
-     "tracks": 39,
-     "median_height": 199.0,
-     "donors_tall_enough": 67,
+     "tracks": 94,
+     "median_height": 187.25,
+     "donors_tall_enough": 172,
+     "usable": true
+    },
+    "4,3": {
+     "tracks": 21,
+     "median_height": 339.0,
+     "donors_tall_enough": 15,
      "usable": true
     },
     "5,1": {
-     "tracks": 24,
+     "tracks": 37,
      "median_height": 125.0,
-     "donors_tall_enough": 361,
+     "donors_tall_enough": 777,
      "usable": true
     },
     "5,2": {
-     "tracks": 47,
-     "median_height": 223.0,
-     "donors_tall_enough": 35,
+     "tracks": 64,
+     "median_height": 208.5,
+     "donors_tall_enough": 100,
      "usable": true
     }
    },
@@ -293,6 +367,38 @@
      "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-15-00.16-20-00.school.G330.r13.avi",
      "size": 165519316,
      "etag": "77d901ad0010a2a68a4cf4d0f8fbec77-20"
+    },
+    {
+     "clip": "2018-03-11.17-25-00.17-30-00.school.G330",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-11/17/2018-03-11.17-25-00.17-30-00.school.G330.r13.avi",
+     "size": 165603622,
+     "etag": "568b3efbce6713cd1ccf3a7cf25bb058-20"
+    },
+    {
+     "clip": "2018-03-13.16-30-00.16-35-00.school.G330",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-13/16/2018-03-13.16-30-00.16-35-00.school.G330.r13.avi",
+     "size": 167254310,
+     "etag": "f3cdfbfcdc48f2479d8edc60134a4aba-20"
+    },
+    {
+     "clip": "2018-03-09.10-35-00.10-39-59.school.G330",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-09/10/2018-03-09.10-35-00.10-39-59.school.G330.r13.avi",
+     "size": 212029678,
+     "etag": "fdb2637212245f28c310d316c3fea756-26"
+    },
+    {
+     "clip": "2018-03-11.17-20-00.17-25-00.school.G330",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-11/17/2018-03-11.17-20-00.17-25-00.school.G330.r13.avi",
+     "size": 184259132,
+     "etag": "70d2f7f6864d8ea18a71d9716b296cac-22"
     }
    ]
   },
@@ -300,51 +406,93 @@
    "split": "held_out",
    "zones": {
     "0,2": {
-     "tracks": 36,
-     "median_height": 114.5,
-     "donors_tall_enough": 66,
+     "tracks": 47,
+     "median_height": 114.0,
+     "donors_tall_enough": 68,
+     "usable": true
+    },
+    "0,3": {
+     "tracks": 23,
+     "median_height": 133.0,
+     "donors_tall_enough": 10,
+     "usable": true
+    },
+    "1,0": {
+     "tracks": 20,
+     "median_height": 23.5,
+     "donors_tall_enough": 273,
+     "usable": true
+    },
+    "1,1": {
+     "tracks": 33,
+     "median_height": 37.0,
+     "donors_tall_enough": 239,
      "usable": true
     },
     "1,2": {
-     "tracks": 53,
-     "median_height": 110.0,
-     "donors_tall_enough": 106,
+     "tracks": 66,
+     "median_height": 111.0,
+     "donors_tall_enough": 96,
+     "usable": true
+    },
+    "1,3": {
+     "tracks": 21,
+     "median_height": 127.0,
+     "donors_tall_enough": 19,
+     "usable": true
+    },
+    "2,0": {
+     "tracks": 27,
+     "median_height": 23.0,
+     "donors_tall_enough": 277,
      "usable": true
     },
     "2,1": {
-     "tracks": 54,
-     "median_height": 36.5,
-     "donors_tall_enough": 240,
+     "tracks": 111,
+     "median_height": 36.0,
+     "donors_tall_enough": 250,
      "usable": true
     },
     "2,2": {
-     "tracks": 84,
-     "median_height": 104.75,
+     "tracks": 119,
+     "median_height": 105.0,
      "donors_tall_enough": 137,
      "usable": true
     },
+    "2,3": {
+     "tracks": 23,
+     "median_height": 124.0,
+     "donors_tall_enough": 28,
+     "usable": true
+    },
     "3,1": {
-     "tracks": 44,
-     "median_height": 28.5,
+     "tracks": 80,
+     "median_height": 29.0,
      "donors_tall_enough": 268,
      "usable": true
     },
     "3,2": {
-     "tracks": 111,
-     "median_height": 104.0,
-     "donors_tall_enough": 145,
+     "tracks": 130,
+     "median_height": 103.0,
+     "donors_tall_enough": 150,
      "usable": true
     },
     "4,1": {
-     "tracks": 25,
+     "tracks": 29,
      "median_height": 23.0,
      "donors_tall_enough": 277,
      "usable": true
     },
     "4,2": {
-     "tracks": 23,
+     "tracks": 31,
      "median_height": 105.0,
      "donors_tall_enough": 137,
+     "usable": true
+    },
+    "5,1": {
+     "tracks": 34,
+     "median_height": 26.0,
+     "donors_tall_enough": 269,
      "usable": true
     }
    },
@@ -390,6 +538,38 @@
      "key": "drops-123-r13/2018-03-13/16/2018-03-13.16-10-03.16-15-03.school.G336.r13.avi",
      "size": 284856420,
      "etag": "f283bfe635ab31c1efdd7ce6dec2bc4f-34"
+    },
+    {
+     "clip": "2018-03-13.17-30-03.17-35-03.school.G336",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-13/17/2018-03-13.17-30-03.17-35-03.school.G336.r13.avi",
+     "size": 286031516,
+     "etag": "7a96c30753649932ece3d4d3992b73f9-35"
+    },
+    {
+     "clip": "2018-03-07.17-35-00.17-40-00.school.G336",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-07/17/2018-03-07.17-35-00.17-40-00.school.G336.r13.avi",
+     "size": 186951374,
+     "etag": "781cf7fa3a7a2f55b7a43a30fb50db08-23"
+    },
+    {
+     "clip": "2018-03-13.17-15-03.17-20-03.school.G336",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-13/17/2018-03-13.17-15-03.17-20-03.school.G336.r13.avi",
+     "size": 263129664,
+     "etag": "eaba49b3022fdf13b0194208564c6253-32"
+    },
+    {
+     "clip": "2018-03-07.11-05-06.11-10-05.school.G336",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-07/11/2018-03-07.11-05-06.11-10-05.school.G336.r13.avi",
+     "size": 221644386,
+     "etag": "bfe39989d4549a40c5de7fd9f6f405ec-27"
     }
    ]
   },
@@ -472,55 +652,67 @@
     "0,0": {
      "tracks": 22,
      "median_height": 29.0,
-     "donors_tall_enough": 223,
+     "donors_tall_enough": 273,
      "usable": true
     },
     "0,1": {
      "tracks": 26,
      "median_height": 83.0,
-     "donors_tall_enough": 25,
+     "donors_tall_enough": 33,
+     "usable": true
+    },
+    "0,2": {
+     "tracks": 22,
+     "median_height": 101.75,
+     "donors_tall_enough": 6,
      "usable": true
     },
     "1,0": {
      "tracks": 22,
      "median_height": 27.0,
-     "donors_tall_enough": 223,
+     "donors_tall_enough": 273,
      "usable": true
     },
     "1,1": {
-     "tracks": 25,
+     "tracks": 49,
      "median_height": 83.0,
-     "donors_tall_enough": 25,
+     "donors_tall_enough": 33,
      "usable": true
     },
     "2,0": {
-     "tracks": 30,
-     "median_height": 28.5,
-     "donors_tall_enough": 223,
+     "tracks": 32,
+     "median_height": 29.5,
+     "donors_tall_enough": 271,
      "usable": true
     },
     "2,1": {
-     "tracks": 86,
-     "median_height": 69.0,
-     "donors_tall_enough": 42,
+     "tracks": 172,
+     "median_height": 70.0,
+     "donors_tall_enough": 61,
      "usable": true
     },
     "3,0": {
-     "tracks": 53,
+     "tracks": 93,
      "median_height": 41.0,
-     "donors_tall_enough": 124,
+     "donors_tall_enough": 148,
+     "usable": true
+    },
+    "3,1": {
+     "tracks": 25,
+     "median_height": 66.5,
+     "donors_tall_enough": 64,
      "usable": true
     },
     "4,0": {
-     "tracks": 48,
-     "median_height": 40.5,
-     "donors_tall_enough": 124,
+     "tracks": 113,
+     "median_height": 41.0,
+     "donors_tall_enough": 148,
      "usable": true
     },
     "5,0": {
-     "tracks": 44,
+     "tracks": 60,
      "median_height": 36.0,
-     "donors_tall_enough": 195,
+     "donors_tall_enough": 233,
      "usable": true
     }
    },
@@ -574,6 +766,38 @@
      "key": "drops-123-r13/2018-03-07/17/2018-03-07.17-00-01.17-05-01.hospital.G436.r13.avi",
      "size": 177320482,
      "etag": "41eeff071af21f27fdd3a7331efcab7c-22"
+    },
+    {
+     "clip": "2018-03-13.17-25-03.17-30-03.hospital.G436",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-13/17/2018-03-13.17-25-03.17-30-03.hospital.G436.r13.avi",
+     "size": 285353880,
+     "etag": "12ef0b97da28e9a1fd00c9f9c3e1a9c8-35"
+    },
+    {
+     "clip": "2018-03-07.11-05-00.11-10-00.hospital.G436",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-07/11/2018-03-07.11-05-00.11-10-00.hospital.G436.r13.avi",
+     "size": 239625560,
+     "etag": "36eae084fdbad44c055d0a3c63391b23-29"
+    },
+    {
+     "clip": "2018-03-13.16-10-02.16-15-02.hospital.G436",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-13/16/2018-03-13.16-10-02.16-15-02.hospital.G436.r13.avi",
+     "size": 268025284,
+     "etag": "fae1bde7cdf9c8498d554131efd7b46a-32"
+    },
+    {
+     "clip": "2018-03-07.11-00-00.11-05-00.hospital.G436",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-07/11/2018-03-07.11-00-00.11-05-00.hospital.G436.r13.avi",
+     "size": 261900312,
+     "etag": "980c239551aa493994c5a2e6caf19bed-32"
     }
    ]
   },
@@ -581,57 +805,69 @@
    "split": "held_out",
    "zones": {
     "0,1": {
-     "tracks": 91,
-     "median_height": 196.0,
-     "donors_tall_enough": 222,
+     "tracks": 138,
+     "median_height": 197.0,
+     "donors_tall_enough": 295,
+     "usable": true
+    },
+    "0,2": {
+     "tracks": 23,
+     "median_height": 257.0,
+     "donors_tall_enough": 209,
      "usable": true
     },
     "1,1": {
-     "tracks": 93,
-     "median_height": 193.5,
-     "donors_tall_enough": 229,
+     "tracks": 132,
+     "median_height": 199.25,
+     "donors_tall_enough": 293,
      "usable": true
     },
     "1,2": {
-     "tracks": 45,
-     "median_height": 306.0,
-     "donors_tall_enough": 104,
+     "tracks": 80,
+     "median_height": 308.0,
+     "donors_tall_enough": 147,
      "usable": true
     },
     "1,3": {
-     "tracks": 23,
-     "median_height": 576.5,
-     "donors_tall_enough": 12,
+     "tracks": 31,
+     "median_height": 603.5,
+     "donors_tall_enough": 13,
      "usable": true
     },
     "2,1": {
-     "tracks": 82,
-     "median_height": 200.75,
-     "donors_tall_enough": 213,
+     "tracks": 148,
+     "median_height": 200.0,
+     "donors_tall_enough": 293,
      "usable": true
     },
     "2,2": {
-     "tracks": 46,
-     "median_height": 309.0,
-     "donors_tall_enough": 100,
+     "tracks": 89,
+     "median_height": 312.0,
+     "donors_tall_enough": 138,
      "usable": true
     },
     "3,1": {
-     "tracks": 47,
-     "median_height": 240.0,
-     "donors_tall_enough": 153,
+     "tracks": 65,
+     "median_height": 239.0,
+     "donors_tall_enough": 223,
      "usable": true
     },
     "3,2": {
-     "tracks": 32,
-     "median_height": 362.75,
-     "donors_tall_enough": 53,
+     "tracks": 43,
+     "median_height": 353.0,
+     "donors_tall_enough": 86,
      "usable": true
     },
     "4,1": {
-     "tracks": 33,
-     "median_height": 287.0,
-     "donors_tall_enough": 123,
+     "tracks": 46,
+     "median_height": 289.25,
+     "donors_tall_enough": 176,
+     "usable": true
+    },
+    "4,2": {
+     "tracks": 20,
+     "median_height": 374.0,
+     "donors_tall_enough": 76,
      "usable": true
     }
    },
@@ -685,6 +921,38 @@
      "key": "drops-123-r13/2018-03-07/11/2018-03-07.10-55-01.11-00-01.school.G421.r13.avi",
      "size": 162927962,
      "etag": "9990b38c22013c0a233b320b036c122b-20"
+    },
+    {
+     "clip": "2018-03-15.15-40-00.15-45-00.school.G421",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/15/2018-03-15.15-40-00.15-45-00.school.G421.r13.avi",
+     "size": 150694868,
+     "etag": "9f3ae72c97c9fc08d70dfaf74ecf1d86-18"
+    },
+    {
+     "clip": "2018-03-13.17-25-00.17-29-46.school.G421",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-13/17/2018-03-13.17-25-00.17-29-46.school.G421.r13.avi",
+     "size": 110871222,
+     "etag": "bc89630d019ac10dd2fcceb840167634-14"
+    },
+    {
+     "clip": "2018-03-13.17-05-00.17-10-00.school.G421",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-13/17/2018-03-13.17-05-00.17-10-00.school.G421.r13.avi",
+     "size": 164973360,
+     "etag": "b14c8d66305eab373d16c701b2a673bd-20"
+    },
+    {
+     "clip": "2018-03-15.15-45-00.15-50-00.school.G421",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/15/2018-03-15.15-45-00.15-50-00.school.G421.r13.avi",
+     "size": 130348200,
+     "etag": "af19b4cc1f7b37d89d9be4cdd10523c3-16"
     }
    ]
   },
@@ -692,33 +960,39 @@
    "split": "held_out",
    "zones": {
     "1,1": {
-     "tracks": 33,
-     "median_height": 191.0,
-     "donors_tall_enough": 105,
+     "tracks": 42,
+     "median_height": 192.25,
+     "donors_tall_enough": 176,
      "usable": true
     },
     "2,1": {
-     "tracks": 54,
+     "tracks": 63,
      "median_height": 209.0,
-     "donors_tall_enough": 85,
+     "donors_tall_enough": 143,
      "usable": true
     },
     "2,3": {
-     "tracks": 21,
-     "median_height": 421.0,
-     "donors_tall_enough": 14,
+     "tracks": 23,
+     "median_height": 424.5,
+     "donors_tall_enough": 27,
      "usable": true
     },
     "3,1": {
-     "tracks": 47,
-     "median_height": 212.0,
-     "donors_tall_enough": 84,
+     "tracks": 79,
+     "median_height": 213.0,
+     "donors_tall_enough": 135,
      "usable": true
     },
     "4,1": {
-     "tracks": 34,
-     "median_height": 241.5,
-     "donors_tall_enough": 61,
+     "tracks": 54,
+     "median_height": 231.5,
+     "donors_tall_enough": 119,
+     "usable": true
+    },
+    "4,2": {
+     "tracks": 23,
+     "median_height": 349.5,
+     "donors_tall_enough": 47,
      "usable": true
     }
    },
@@ -780,6 +1054,62 @@
      "key": "drops-123-r13/2018-03-13/16/2018-03-13.16-00-00.16-05-00.bus.G331.r13.avi",
      "size": 73379118,
      "etag": "7d8ec4538af246fc14eff779dded6d7e-9"
+    },
+    {
+     "clip": "2018-03-15.14-50-00.14-55-00.bus.G331",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/14/2018-03-15.14-50-00.14-55-00.bus.G331.r13.avi",
+     "size": 112414584,
+     "etag": "65a7dcba3984110f87284550362e6e69-14"
+    },
+    {
+     "clip": "2018-03-15.15-40-00.15-45-00.bus.G331",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/15/2018-03-15.15-40-00.15-45-00.bus.G331.r13.avi",
+     "size": 93577416,
+     "etag": "68510ec14c19fe1971ed7ccc63d1a0eb-12"
+    },
+    {
+     "clip": "2018-03-13.15-55-00.16-00-00.bus.G331",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-13/16/2018-03-13.15-55-00.16-00-00.bus.G331.r13.avi",
+     "size": 77891198,
+     "etag": "f18fb91d80a0348624c81f97f86285d9-10"
+    },
+    {
+     "clip": "2018-03-15.15-50-00.15-55-00.bus.G331",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/15/2018-03-15.15-50-00.15-55-00.bus.G331.r13.avi",
+     "size": 77328300,
+     "etag": "3cd9860b1114e8c28e58c12a498f7831-10"
+    },
+    {
+     "clip": "2018-03-11.16-40-00.16-45-00.bus.G331",
+     "role": "donor",
+     "added": true,
+     "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-40-00.16-45-00.bus.G331.r13.avi",
+     "size": 92097892,
+     "etag": "a28a203e24102fd0ef8d12ddb011e3dd-11"
+    },
+    {
+     "clip": "2018-03-11.16-10-00.16-15-00.bus.G331",
+     "role": "donor",
+     "added": true,
+     "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-10-00.16-15-00.bus.G331.r13.avi",
+     "size": 72867366,
+     "etag": "f2c4c4e283acac94c237368badfa4dbb-9"
+    },
+    {
+     "clip": "2018-03-15.15-35-00.15-40-00.bus.G331",
+     "role": "donor",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/15/2018-03-15.15-35-00.15-40-00.bus.G331.r13.avi",
+     "size": 81030914,
+     "etag": "20b00f5194e0b46c87d1979dc305d808-10"
     }
    ]
   },
@@ -787,33 +1117,51 @@
    "split": "held_out",
    "zones": {
     "1,2": {
-     "tracks": 24,
-     "median_height": 121.0,
-     "donors_tall_enough": 20,
+     "tracks": 43,
+     "median_height": 122.5,
+     "donors_tall_enough": 95,
      "usable": true
     },
     "1,3": {
-     "tracks": 23,
-     "median_height": 154.0,
-     "donors_tall_enough": 10,
+     "tracks": 36,
+     "median_height": 153.5,
+     "donors_tall_enough": 26,
      "usable": true
     },
     "2,1": {
-     "tracks": 84,
-     "median_height": 97.0,
-     "donors_tall_enough": 96,
+     "tracks": 112,
+     "median_height": 101.0,
+     "donors_tall_enough": 329,
+     "usable": true
+    },
+    "2,2": {
+     "tracks": 27,
+     "median_height": 123.0,
+     "donors_tall_enough": 94,
+     "usable": true
+    },
+    "3,1": {
+     "tracks": 21,
+     "median_height": 90.0,
+     "donors_tall_enough": 381,
      "usable": true
     },
     "3,2": {
-     "tracks": 41,
+     "tracks": 59,
      "median_height": 117.0,
-     "donors_tall_enough": 29,
+     "donors_tall_enough": 136,
+     "usable": true
+    },
+    "5,1": {
+     "tracks": 20,
+     "median_height": 64.0,
+     "donors_tall_enough": 405,
      "usable": true
     },
     "5,2": {
-     "tracks": 24,
+     "tracks": 46,
      "median_height": 97.25,
-     "donors_tall_enough": 93,
+     "donors_tall_enough": 343,
      "usable": true
     }
    },
@@ -867,6 +1215,102 @@
      "key": "drops-123-r13/2018-03-15/15/2018-03-15.15-15-00.15-20-00.school.G638.r13.avi",
      "size": 204025522,
      "etag": "ae52b004de4fbab42378b45e5f710fac-25"
+    },
+    {
+     "clip": "2018-03-15.15-45-00.15-50-00.school.G638",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/15/2018-03-15.15-45-00.15-50-00.school.G638.r13.avi",
+     "size": 206296692,
+     "etag": "7fe4c9223d7666c54c5631e3ceb262fd-25"
+    },
+    {
+     "clip": "2018-03-11.17-10-01.17-15-01.school.G638",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-11/17/2018-03-11.17-10-01.17-15-01.school.G638.r13.avi",
+     "size": 187505056,
+     "etag": "3be2e5d784ab642acc4998a15ba5cb42-23"
+    },
+    {
+     "clip": "2018-03-15.15-10-00.15-15-00.school.G638",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/15/2018-03-15.15-10-00.15-15-00.school.G638.r13.avi",
+     "size": 209386154,
+     "etag": "3de9a6357769fcd9922643270f6a1bd1-25"
+    },
+    {
+     "clip": "2018-03-15.14-55-00.15-00-00.school.G638",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/15/2018-03-15.14-55-00.15-00-00.school.G638.r13.avi",
+     "size": 211267160,
+     "etag": "1307c1abed05c560f62d513328b05299-26"
+    },
+    {
+     "clip": "2018-03-15.14-50-00.14-55-00.school.G638",
+     "role": "donor",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/14/2018-03-15.14-50-00.14-55-00.school.G638.r13.avi",
+     "size": 190112066,
+     "etag": "ba50f263a832177083b82415f97878b6-23"
+    },
+    {
+     "clip": "2018-03-15.15-30-00.15-35-00.school.G638",
+     "role": "donor",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/15/2018-03-15.15-30-00.15-35-00.school.G638.r13.avi",
+     "size": 207833494,
+     "etag": "6e406ecea9358b80c9b29fef06b29e81-25"
+    },
+    {
+     "clip": "2018-03-13.15-50-00.15-55-00.school.G638",
+     "role": "donor",
+     "added": true,
+     "key": "drops-123-r13/2018-03-13/15/2018-03-13.15-50-00.15-55-00.school.G638.r13.avi",
+     "size": 181510310,
+     "etag": "4564da4f152545c6a78ae5b035f7fe8c-22"
+    },
+    {
+     "clip": "2018-03-11.17-25-01.17-30-01.school.G638",
+     "role": "donor",
+     "added": true,
+     "key": "drops-123-r13/2018-03-11/17/2018-03-11.17-25-01.17-30-01.school.G638.r13.avi",
+     "size": 170591078,
+     "etag": "22a93e2f906738acd56e08734ffc29dd-21"
+    },
+    {
+     "clip": "2018-03-13.15-55-00.16-00-00.school.G638",
+     "role": "donor",
+     "added": true,
+     "key": "drops-123-r13/2018-03-13/16/2018-03-13.15-55-00.16-00-00.school.G638.r13.avi",
+     "size": 192265526,
+     "etag": "9a35a56a7b4fe1177ea04f49db664732-23"
+    },
+    {
+     "clip": "2018-03-15.15-00-00.15-05-00.school.G638",
+     "role": "donor",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/15/2018-03-15.15-00-00.15-05-00.school.G638.r13.avi",
+     "size": 187464544,
+     "etag": "b737fd067ab54be6ecb97562ecd02629-23"
+    },
+    {
+     "clip": "2018-03-15.15-55-00.16-00-00.school.G638",
+     "role": "donor",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/16/2018-03-15.15-55-00.16-00-00.school.G638.r13.avi",
+     "size": 188815102,
+     "etag": "83e786613fb3163ca790820d960ebe8f-23"
+    },
+    {
+     "clip": "2018-03-11.11-35-01.11-40-01.school.G638",
+     "role": "donor",
+     "added": true,
+     "key": "drops-123-r13/2018-03-11/11/2018-03-11.11-35-01.11-40-01.school.G638.r13.avi",
+     "size": 195643418,
+     "etag": "cd89f51d17005181560b5348111b6fe6-24"
     }
    ]
   },
@@ -874,27 +1318,39 @@
    "split": "held_out",
    "zones": {
     "1,0": {
-     "tracks": 26,
+     "tracks": 27,
      "median_height": 62.0,
      "donors_tall_enough": 71,
      "usable": true
     },
     "2,1": {
-     "tracks": 26,
-     "median_height": 204.75,
+     "tracks": 31,
+     "median_height": 204.0,
      "donors_tall_enough": 59,
      "usable": true
     },
+    "3,0": {
+     "tracks": 33,
+     "median_height": 53.0,
+     "donors_tall_enough": 72,
+     "usable": true
+    },
+    "4,0": {
+     "tracks": 20,
+     "median_height": 52.0,
+     "donors_tall_enough": 72,
+     "usable": true
+    },
     "5,0": {
-     "tracks": 24,
-     "median_height": 36.0,
-     "donors_tall_enough": 71,
+     "tracks": 33,
+     "median_height": 39.0,
+     "donors_tall_enough": 89,
      "usable": true
     },
     "5,1": {
-     "tracks": 21,
-     "median_height": 47.5,
-     "donors_tall_enough": 71,
+     "tracks": 25,
+     "median_height": 48.0,
+     "donors_tall_enough": 82,
      "usable": true
     }
    },
@@ -940,6 +1396,46 @@
      "key": "drops-123-r13/2018-03-15/15/2018-03-15.15-45-00.15-50-00.bus.G505.r13.avi",
      "size": 143973964,
      "etag": "5afcf9e1d177b6b0c43a11a8ab1e71e2-18"
+    },
+    {
+     "clip": "2018-03-07.11-00-01.11-05-01.bus.G505",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-07/11/2018-03-07.11-00-01.11-05-01.bus.G505.r13.avi",
+     "size": 198909050,
+     "etag": "51100c70a15f95fe5cc23f661566d53f-24"
+    },
+    {
+     "clip": "2018-03-07.17-35-01.17-40-01.bus.G505",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-07/17/2018-03-07.17-35-01.17-40-01.bus.G505.r13.avi",
+     "size": 123122972,
+     "etag": "1bbd800af35115a4870053b5b5ac8f2f-15"
+    },
+    {
+     "clip": "2018-03-07.16-55-01.17-00-01.bus.G505",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-07/17/2018-03-07.16-55-01.17-00-01.bus.G505.r13.avi",
+     "size": 128300268,
+     "etag": "0bc24274b08836c5528944ae28c6c38e-16"
+    },
+    {
+     "clip": "2018-03-09.10-35-01.10-40-01.bus.G505",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-09/10/2018-03-09.10-35-01.10-40-01.bus.G505.r13.avi",
+     "size": 164654486,
+     "etag": "bd0d1b6b2bb3ab6402f577641b17eada-20"
+    },
+    {
+     "clip": "2018-03-13.16-15-00.16-20-00.bus.G505",
+     "role": "donor",
+     "added": true,
+     "key": "drops-123-r13/2018-03-13/16/2018-03-13.16-15-00.16-20-00.bus.G505.r13.avi",
+     "size": 141058716,
+     "etag": "503047e7e079c3975a89f84e36da8868-17"
     }
    ]
   },
@@ -949,30 +1445,30 @@
     "0,0": {
      "tracks": 20,
      "median_height": 33.5,
-     "donors_tall_enough": 105,
+     "donors_tall_enough": 133,
      "usable": true
     },
     "2,1": {
-     "tracks": 54,
-     "median_height": 228.0,
-     "donors_tall_enough": 13,
+     "tracks": 62,
+     "median_height": 227.0,
+     "donors_tall_enough": 17,
      "usable": true
     },
     "4,0": {
-     "tracks": 55,
-     "median_height": 52.0,
-     "donors_tall_enough": 92,
+     "tracks": 83,
+     "median_height": 57.5,
+     "donors_tall_enough": 97,
      "usable": true
     },
     "4,1": {
-     "tracks": 25,
-     "median_height": 177.0,
-     "donors_tall_enough": 29,
+     "tracks": 38,
+     "median_height": 172.5,
+     "donors_tall_enough": 37,
      "usable": true
     },
     "5,0": {
-     "tracks": 42,
-     "median_height": 52.5,
+     "tracks": 78,
+     "median_height": 59.5,
      "donors_tall_enough": 90,
      "usable": true
     }
@@ -1027,6 +1523,38 @@
      "key": "drops-123-r13/2018-03-07/17/2018-03-07.17-35-00.17-40-00.bus.G506.r13.avi",
      "size": 141195384,
      "etag": "7865b414deedcca733a55143e43c5eac-17"
+    },
+    {
+     "clip": "2018-03-15.14-50-01.14-55-01.bus.G506",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/14/2018-03-15.14-50-01.14-55-01.bus.G506.r13.avi",
+     "size": 148353636,
+     "etag": "950a7201dea255d573fe16e760919455-18"
+    },
+    {
+     "clip": "2018-03-15.15-00-01.15-05-01.bus.G506",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/15/2018-03-15.15-00-01.15-05-01.bus.G506.r13.avi",
+     "size": 162748544,
+     "etag": "4ad30865d8571ccea7ff5ddab6a62490-20"
+    },
+    {
+     "clip": "2018-03-15.15-05-01.15-10-01.bus.G506",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-15/15/2018-03-15.15-05-01.15-10-01.bus.G506.r13.avi",
+     "size": 150619612,
+     "etag": "5d89211846147749b66f20ebb4e925ff-18"
+    },
+    {
+     "clip": "2018-03-07.11-05-01.11-10-01.bus.G506",
+     "role": "scored",
+     "added": true,
+     "key": "drops-123-r13/2018-03-07/11/2018-03-07.11-05-01.11-10-01.bus.G506.r13.avi",
+     "size": 151742298,
+     "etag": "256711ac3487bcb6db7dd2899fbbe918-19"
     }
    ]
   },

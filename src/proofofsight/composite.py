@@ -46,21 +46,27 @@ class Heights:
     NEAREST = 50
 
     def __init__(self, camera: str):
-        points = []
-        for clip in clips_of(camera, "scored") + clips_of(camera, "donor"):
-            for track in manifest.load_tracks(clip):
-                good = [b for t in track["keyframes"]
-                        if not is_cut_off(b := track["boxes"][t], cfg.frame_height(camera))
-                        and b[1] >= cfg.EDGE  # cut off at the top: not their whole height
-                        and b[3] - b[1] >= UPRIGHT * (b[2] - b[0])]
-                if good:
-                    points.append((*foot(good[len(good) // 2]), good[len(good) // 2][3] - good[len(good) // 2][1]))
-        self.points, self.known = np.array(points, float), {}
+        clips = clips_of(camera, "scored") + clips_of(camera, "donor")
+        self.points, self.known = standing_points(camera, map(manifest.load_tracks, clips)), {}
 
     def at(self, x: float, y: float) -> float:
         if (x, y) not in self.known:
             self.known[x, y] = local_height(self.points, x, y, self.NEAREST)
         return self.known[x, y]
+
+
+def standing_points(camera: str, clips) -> np.ndarray:
+    """(foot x, foot y, height) of every standing person in these clips' tracks, once per track."""
+    points = []
+    for tracks in clips:
+        for track in tracks:
+            good = [b for t in track["keyframes"]
+                    if not is_cut_off(b := track["boxes"][t], cfg.frame_height(camera))
+                    and b[1] >= cfg.EDGE  # cut off at the top: not their whole height
+                    and b[3] - b[1] >= UPRIGHT * (b[2] - b[0])]
+            if good:
+                points.append((*foot(good[len(good) // 2]), good[len(good) // 2][3] - good[len(good) // 2][1]))
+    return np.array(points, float)
 
 
 def local_height(points: np.ndarray, x: float, y: float, nearest: int) -> float:

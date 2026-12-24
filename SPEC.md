@@ -326,6 +326,22 @@ Development's numbers do not fit together: with 0.40 inside cameras and the spre
 
 "Height alone" is the correlation of person height with real recall. "Within cameras" and "Pooled" are what the simulated studies show on average.
 
+## Deviation: the larger held-out layout, after a missed planning gate
+
+You asked for a larger held-out layout only if a simulation showed that INCONCLUSIVE drops by at least 10 points in both cases with a within-camera correlation of 0.40. In one case it dropped 28.4 points. **In the other it dropped 9.96: the gate was missed.** That is within the simulation's own error of about 1.4 points. You overrode the gate on 2026-12-24, before any held-out result was seen: no held-out clip had been given to a detector. **No pass rule changed.** This is the last layout change, whatever the development numbers show.
+
+| If this holds on held-out cameras (60 zones, then about 87) | PASS | NO STATIC ADVANTAGE | FAIL | INCONCLUSIVE | Drop |
+|---|---|---|---|---|---|
+| **Within 0.40, pooled about 0.58 (gate)** | 9.0 to 13.2% | 28.6 to 32.3% | 7.5 to 9.7% | 54.9 to 44.9% | **9.96** |
+| **Within 0.40, pooled 0.81 (gate)** | 43.6 to 69.6% | 15.3 to 17.6% | 0.1 to 0.1% | 41.1 to 12.7% | **28.4** |
+| Within 0.45, pooled about 0.61 | 14.3 to 19.0% | 37.5 to 40.0% | 4.1 to 4.8% | 44.0 to 36.2% | 7.8 |
+| Within 0.45, pooled 0.81 | 57.6 to 77.4% | 19.5 to 18.4% | 0.0 to 0.0% | 22.9 to 4.2% | 18.7 |
+| Pooled 0.81, within about 0.75 | 79.7 to 90.5% | 19.7 to 9.3% | 0.0 to 0.0% | 0.6 to 0.2% | 0.4 |
+
+**Found after the override, before the download:** the estimate had used another camera's heights for G638, which made its donors look taller than they were (6.9 usable zones expected there instead of 6.3). Corrected, the two gate cases drop 9.85 and 27.1 points. All figures are in `results/layout_gate.json`.
+
+**What changed.** Nine held-out cameras go from 4 to 8 scored clips. G638, G331 and G505 also get 8, 3 and 1 more donor clips. G341 gets nothing, because only 2 of its 61 candidates passed the cutout standard. `larger.py` chooses the clips from labels only: the clips already chosen stay, and the extra scored clips follow the rule that chose the first ones. The download cap went from 20 to 29 GB; the clips now take 28.25 GB. The new clips were prepared like the others.
+
 ## Also reported, never part of the verdict
 
 - Pooled correlation with each held-out camera left out in turn, with G299 and G330 left out together, with G336, G341 and G436 left out together, and with G505 and G506 left out together.

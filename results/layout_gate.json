@@ -1,0 +1,165 @@
+{
+ "rule": "go ahead only if INCONCLUSIVE drops by at least 10 points in both cases with within-camera 0.40",
+ "runs_per_case": 10000,
+ "decided_on": [
+  {
+   "reading": "spread as measured, pooled follows",
+   "within_set_to": 0.398,
+   "current": {
+    "PASS": 0.0899,
+    "NO STATIC ADVANTAGE": 0.2861,
+    "FAIL": 0.0755,
+    "INCONCLUSIVE": 0.5485
+   },
+   "larger": {
+    "PASS": 0.1315,
+    "NO STATIC ADVANTAGE": 0.3231,
+    "FAIL": 0.0965,
+    "INCONCLUSIVE": 0.4489
+   },
+   "larger_zones_10_50_90": [
+    86.0,
+    87.0,
+    88.0
+   ],
+   "inconclusive_drop_points": 9.96
+  },
+  {
+   "reading": "pooled as measured, cameras differ more than measured",
+   "within_set_to": 0.398,
+   "current": {
+    "PASS": 0.4358,
+    "NO STATIC ADVANTAGE": 0.1527,
+    "FAIL": 0.0006,
+    "INCONCLUSIVE": 0.4109
+   },
+   "larger": {
+    "PASS": 0.6957,
+    "NO STATIC ADVANTAGE": 0.1763,
+    "FAIL": 0.0006,
+    "INCONCLUSIVE": 0.1274
+   },
+   "larger_zones_10_50_90": [
+    86.0,
+    87.0,
+    88.0
+   ],
+   "inconclusive_drop_points": 28.35
+  },
+  {
+   "reading": "spread as measured, pooled follows",
+   "within_set_to": 0.45,
+   "current": {
+    "PASS": 0.1434,
+    "NO STATIC ADVANTAGE": 0.3755,
+    "FAIL": 0.0411,
+    "INCONCLUSIVE": 0.44
+   },
+   "larger": {
+    "PASS": 0.1902,
+    "NO STATIC ADVANTAGE": 0.3997,
+    "FAIL": 0.0484,
+    "INCONCLUSIVE": 0.3617
+   },
+   "larger_zones_10_50_90": [
+    86.0,
+    87.0,
+    88.0
+   ],
+   "inconclusive_drop_points": 7.83
+  },
+  {
+   "reading": "pooled as measured, cameras differ more than measured",
+   "within_set_to": 0.45,
+   "current": {
+    "PASS": 0.5757,
+    "NO STATIC ADVANTAGE": 0.1954,
+    "FAIL": 0.0003,
+    "INCONCLUSIVE": 0.2286
+   },
+   "larger": {
+    "PASS": 0.7742,
+    "NO STATIC ADVANTAGE": 0.184,
+    "FAIL": 0.0003,
+    "INCONCLUSIVE": 0.0415
+   },
+   "larger_zones_10_50_90": [
+    86.0,
+    87.0,
+    88.0
+   ],
+   "inconclusive_drop_points": 18.71
+  },
+  {
+   "reading": "pooled and spread as measured, within-camera follows",
+   "within_set_to": null,
+   "current": {
+    "PASS": 0.7973,
+    "NO STATIC ADVANTAGE": 0.197,
+    "FAIL": 0.0001,
+    "INCONCLUSIVE": 0.0056
+   },
+   "larger": {
+    "PASS": 0.9046,
+    "NO STATIC ADVANTAGE": 0.0935,
+    "FAIL": 0.0,
+    "INCONCLUSIVE": 0.0019
+   },
+   "larger_zones_10_50_90": [
+    86.0,
+    87.0,
+    88.0
+   ],
+   "inconclusive_drop_points": 0.37
+  }
+ ],
+ "corrected": {
+  "why": "the first estimate used another camera's heights for G638 (6.9 instead of 6.3 usable zones there)",
+  "cases": [
+   {
+    "reading": "spread as measured, pooled follows",
+    "within_set_to": 0.398,
+    "current": {
+     "PASS": 0.0899,
+     "NO STATIC ADVANTAGE": 0.2861,
+     "FAIL": 0.0755,
+     "INCONCLUSIVE": 0.5485
+    },
+    "larger": {
+     "PASS": 0.1288,
+     "NO STATIC ADVANTAGE": 0.3205,
+     "FAIL": 0.1007,
+     "INCONCLUSIVE": 0.45
+    },
+    "larger_zones_10_50_90": [
+     84.0,
+     87.0,
+     87.0
+    ],
+    "inconclusive_drop_points": 9.85
+   },
+   {
+    "reading": "pooled as measured, cameras differ more than measured",
+    "within_set_to": 0.398,
+    "current": {
+     "PASS": 0.4358,
+     "NO STATIC ADVANTAGE": 0.1527,
+     "FAIL": 0.0006,
+     "INCONCLUSIVE": 0.4109
+    },
+    "larger": {
+     "PASS": 0.6855,
+     "NO STATIC ADVANTAGE": 0.174,
+     "FAIL": 0.0008,
+     "INCONCLUSIVE": 0.1397
+    },
+    "larger_zones_10_50_90": [
+     84.0,
+     87.0,
+     87.0
+    ],
+    "inconclusive_drop_points": 27.12
+   }
+  ]
+ }
+}

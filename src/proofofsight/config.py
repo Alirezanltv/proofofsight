@@ -52,7 +52,7 @@ LINK_GAP = 30  # frames, one second
 LINK_IOU = 0.5
 LINK_HEIGHT = (0.8, 1.25)
 
-DOWNLOAD_CAP = 20_000_000_000
+DOWNLOAD_CAP = 29_000_000_000  # was 20 GB; raised by the user for the larger layout (larger.py)
 SEED = 20261223
 
 
