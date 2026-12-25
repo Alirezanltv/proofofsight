@@ -1,16 +1,19 @@
 # ProofOfSight: do pasted people reveal a camera's blind zones?
 
+No alerts from an AI camera can mean nothing happened, or that the camera stopped seeing.
+
 **Question:** if you paste synthetic people into footage from a fixed security camera, does a detector miss them in the same zones where it misses real people?
 
-**Verdict: INCONCLUSIVE.** Four of the five rules set in advance held, on 90 zones of 9 cameras. Across zones, detection of real and pasted people rose and fell together (correlation 0.77). But a control on the pasting failed: real people cut out and put back got the same answer 94.1% of the time, and 95% was needed.
+**Verdict: INCONCLUSIVE.** Four of the five rules set in advance held, on 90 zones of 9 cameras in the MEVA dataset, with the RT-DETRv2 R18 detector. Across zones, detection of real and pasted people rose and fell together (correlation 0.77). But a control on the pasting failed: real people cut out and put back got the same answer 94.1% of the time, and 95% was needed.
 
 ![Two maps of the same gym camera, with the share of real people and of pasted people found in each zone](results/heatmaps_held_out.png)
 
 ## Limits
 
+- Person height alone correlates 0.67 with real recall, against 0.77 for pasted people. That advantage passed its rule by only 0.003, and it fails the stricter check that counts nobody twice.
 - One detector, one site, public daytime footage. This says nothing about live performance.
 - Pasted people were found 21 points more often than real people. The reason is unknown.
-- Some real people were filmed by several cameras, so the intervals may be too narrow.
+- 57% of real tracks come from moments that more than one of these cameras filmed, so the intervals may be too narrow.
 - The preregistration date comes from the author's own commits. No third party timestamped it. The run log names that commit `4ea45e8`; it is now `866b22a` ([why](SPEC.md#commit-ids)).
 - The full 21 GB download and the full rebuild were not tested from a fresh clone.
 
