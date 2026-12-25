@@ -461,6 +461,16 @@ On the held-out layout, with made-up scores and no detector, the check runs thro
 
 EXPLORATORY.md compares pasted people with starting recall and person height as predictors of the recall lost to blur and darkening. The user asked for it after seeing the result. It uses published figures only and is never part of the verdict. It is the last analysis of phase 1.
 
+## Commit IDs
+
+Before publication, the author name and email were replaced in the first 27 commits, which gave each a new ID. Their files, messages, order and dates did not change. `HELD_OUT_RUN.json` is left as it was written, so it names the preregistration commit by its old ID:
+
+| | Old ID | New ID |
+|---|---|---|
+| Preregistration | `4ea45e8f8b54fb48f9e0e048273b5f7d71b1b84f` | `866b22a80aacd113ba586408d88c58f415af3508` |
+
+`PREREGISTRATION.md` still has the SHA-256 hash recorded there, `9f0b4f202192056ca5431bff76980abdce88d70a3d47f95f419c70157f179dd2`.
+
 ## Known limits
 
 - **Some people count more than once in the verdict's intervals.** 3,760 of 6,559 scored real tracks (57%) come from time slots that another camera of the same place also scores. This grew with the larger layout. (I first reported 35%, with places that were too narrow.) The 137 donors of the usable zones were judged to be 101 different people. Three usable zones have 5 or more donors but fewer than 5 different people: G421 2,2 (3), G421 3,2 (4) and G638 1,3 (4). They stay usable, because the rule counts labelled tracks and the layout is final. The verdict's intervals may be too narrow; see the stricter check.

@@ -11,7 +11,8 @@
 - One detector, one site, public daytime footage. This says nothing about live performance.
 - Pasted people were found 21 points more often than real people. The reason is unknown.
 - Some real people were filmed by several cameras, so the intervals may be too narrow.
-- The rules were committed here before the test, not registered elsewhere.
+- The preregistration date comes from the author's own commits. No third party timestamped it. The run log names that commit `4ea45e8`; it is now `866b22a` ([why](SPEC.md#commit-ids)).
+- The full 21 GB download and the full rebuild were not tested from a fresh clone.
 
 More: [result](REPORT.md), [rules](PREREGISTRATION.md), [plan and log](SPEC.md), [later analysis](EXPLORATORY.md).
 
